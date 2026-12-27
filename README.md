@@ -25,9 +25,22 @@ A **LPTC-IA Guard** integra três fundamentos em uma arquitetura determinística
 ### Principais recursos incluídos
 
 - **Livro completo (388 páginas A5 frente e verso)**: 12 módulos didáticos com selos `[Básico]` / `[Interm.]` / `[Avançado]`, 128 diagramas TikZ, 126 quadros *Em linguagem simples*, 123 exemplos cotidianos, 36 referências canônicas (linguística, matemática e computação) e **Apêndices A–F** (incluindo formalização matemática PhD, Glossário A–Z de bolso e Práxis Operacional).
+- **Skill reutilizável para Agentes de IA (`skills/lptc-ia-guard/`)**: empacota toda a metodologia do livro em formato `SKILL.md` + `references/` + `scripts/` executáveis, validada ponta a ponta em 5 cenários (PII + data inválida, Unicode invisível, *fail-closed* de polaridade, MCP + SHA-256 e protocolo estatístico).
 - **Motor Python determinístico + Red-Team (`codigo/`)**: biblioteca padrão Python (sem dependências pesadas), camada `guard_hardening.py` contra *prompt injection* multilíngue, caracteres invisíveis Unicode, homóglifos cirílicos, quebra de polaridade/exceções e PII brasileiro (**56/56 testes aprovados**).
 - **Protocolo experimental aberto (`protocolo_campo/` e `codigo/benchmark_protocol.py`)**: planilha duplo-cega para **120 casos estratificados**, instrumento de pré/pós-teste em sala de aula, cálculo de **Kappa de Cohen**, **teste pareado de Wilcoxon**, **bootstrap 95%** e exportador automático de tabela LaTeX.
 - **Servidor MCP e OpenAPI 3.1**: `lptc_guard_mcp_server.py` (JSON-RPC 2.0 via `stdio`) e `openapi_spec.json` prontos para agentes de IA.
+
+---
+
+## Skill reutilizável para Agentes de IA
+
+A pasta `skills/lptc-ia-guard/` transforma as habilidades do livro em uma **Agent Skill** pronta para Gemini, OpenCode e ambientes compatíveis com `SKILL.md`:
+
+- **`skills/lptc-ia-guard/SKILL.md`**: fluxo completo das 6 etapas (triagem G1–G4, Perfis H e IA/CSSA, validação semântica G5/G7, seleção condicionada G6 e saída/auditoria G8).
+- **`skills/lptc-ia-guard/references/regras_e_rubricas.md`**: consulta rápida das 12 regras (R01–R12), 8 guardrails e rubrica pedagógica de 4 níveis.
+- **`skills/lptc-ia-guard/scripts/`**: cópia autônoma dos scripts `guard.py`, `guard_hardening.py`, `benchmark_protocol.py` e `lptc_guard_mcp_server.py`.
+
+Para instalar em outro ambiente compatível, copie a pasta `skills/lptc-ia-guard/` para o diretório `skills/` do seu agente.
 
 ---
 
@@ -39,6 +52,16 @@ A **LPTC-IA Guard** integra três fundamentos em uma arquitetura determinística
 ├── publicar_github.sh
 ├── assets/
 │   └── livro_lptc_ia_preview.gif
+├── skills/
+│   └── lptc-ia-guard/
+│       ├── SKILL.md
+│       ├── references/
+│       │   └── regras_e_rubricas.md
+│       └── scripts/
+│           ├── guard.py
+│           ├── guard_hardening.py
+│           ├── benchmark_protocol.py
+│           └── lptc_guard_mcp_server.py
 ├── livro/
 │   ├── Livro_LPTC_IA_Guard_Obra_Unica_388p_Praxis_Completa_Frente_e_Verso.pdf
 │   └── latex/                 # Fonte LaTeX completa (LuaLaTeX / XeLaTeX)
