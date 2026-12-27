@@ -1,0 +1,548 @@
+% Módulo 01: Fundamentos e propósito da LPTC-IA
+\modulehead{01}{Fundamentos e propósito da LPTC-IA}\renewcommand{\runmod}{MÓDULO 01 • BÁSICO}
+\pdfbookmark[1]{01.01 O que faz uma instrução funcionar}{licao01.01}
+\pagehead{MÓDULO 01 / LIÇÃO 01}{O que faz uma instrução funcionar}{Fundamentos e propósito da LPTC-IA}
+Uma instrução técnica comunica uma ação, seu objeto e as condições que delimitam o resultado. A boa redação não procura impressionar pelo vocabulário, mas reduzir o espaço de interpretações incompatíveis. A LPTC-IA propõe transformar requisitos de linguagem em elementos inspecionáveis; a qualidade não depende da extensão isolada da frase (Bechara, 2009; Grice, 1975).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Faça uma apresentação que trate de maneira objetiva os resultados do mês de julho.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Apresente objetivamente os resultados de julho.}
+\labelstyle{ANÁLISE COMENTADA}
+O verbo passa a indicar a ação diretamente. Se julho puder pertencer a mais de um ano, a referência temporal precisa de esclarecimento. Não se deve inventar o ano (Ilari, 2001; Kuhn, 2014).\par
+\labelstyle{NOTA TÉCNICA}
+A forma imperativa ajuda a localizar a ação, mas não resolve se o pedido é autorizado. Em um formulário, o objeto pode estar identificado por campo próprio. Em texto corrido, nomeie o objeto quando houver mais de um referente (ASD, 2025; Jurafsky; Martin, 2024).\par
+\dicaLeigo{Dar uma ordem à IA é como fazer um pedido no balcão da padaria: se você disser o que quer, a quantidade e o que fazer se faltar, não recebe o produto errado.}
+\vfill\smallnote{Intenção • clareza • informação}\clearpage
+\pagehead{MÓDULO 01 / OFICINA 01}{O que faz uma instrução funcionar}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Uma diretora precisa enviar um pedido de material escolar. Escreva uma instrução que indique produto, quantidade e destinatário; depois acrescente uma condição para o caso de indisponibilidade.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Solicite 30 cadernos à secretaria escolar. Se houver menos de 30, informe a quantidade disponível antes de confirmar o pedido. A instrução não autoriza compra nem substituição; separa pedido e contingência (Bechara, 2009; Macedo, 2025).}
+\labelstyle{TRANSFERÊNCIA}
+Teste duas respostas hipotéticas: uma solicita 30 cadernos e outra solicita 30 lápis. Qual viola o objeto, mesmo conservando a quantidade? Documente a diferença.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Ação verificável; quantidade inequívoca; condição de indisponibilidade preservada.\par
+\exemploLeigo{No WhatsApp da papelaria: \textbf{Confuso:} “Vê uns cadernos aí para a escola.” \textbf{Claro:} “Separe 30 cadernos de 96 folhas. Se tiver menos de 30, me avise antes de fechar o pedido.”}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 01.01}{O que faz uma instrução funcionar}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+A resposta que pede 30 lápis falha: conserva a quantidade, mas troca o objeto. A solicitação de 30 cadernos preserva ambos. Se houver apenas 20 cadernos, informe a disponibilidade, sem substituir automaticamente o produto (Grice, 1975; Kuhn, 2014).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top request banner (Pedido na papelaria)
+\fill[black!6,rounded corners=4pt] (0.55,3.82) rectangle (10.35,4.98);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.5,3.88) rectangle (10.3,5.04);
+\fill[navy,rounded corners=3pt] (0.5,4.66) rectangle (10.3,5.04);
+\node[white,font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont] at (5.4,4.85) {PEDIDO CLARO (AÇÃO + OBJETO + PLANO B)};
+\node[ink,font=\fontsize{10}{12}\selectfont,align=center] at (5.4,4.26) {“Solicite \textbf{30 cadernos}. Se houver menos, avise antes.”};
+
+% Left: Conforme (Green Check + Notebook icon)
+\fill[black!6,rounded corners=4pt] (0.35,0.68) rectangle (5.15,2.98);
+\draw[okgreen,line width=1.1pt,fill=okbg,rounded corners=4pt] (0.3,0.74) rectangle (5.1,3.04);
+\fill[okgreen,rounded corners=3pt] (0.3,2.62) rectangle (5.1,3.04);
+\node[white,font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont] at (2.7,2.83) {$\checkmark$ CONFORME (ACERTOU)};
+% Simple notebook icon
+\draw[okgreen,fill=white,line width=0.9pt,rounded corners=1pt] (0.75,1.18) rectangle (1.55,2.22);
+\draw[okgreen,line width=0.7pt] (0.95,1.18) -- (0.95,2.22);
+\foreach \yy in {1.42,1.64,1.86,2.04}{\draw[okgreen!55,line width=0.5pt] (1.05,\yy)--(1.45,\yy);}
+\node[ink,font=\sffamily\bfseries\fontsize{10}{12}\selectfont,anchor=west] at (1.75,1.92) {30 cadernos};
+\node[muted,font=\fontsize{8.8}{10.5}\selectfont,anchor=west,text width=3.1cm,align=left] at (1.75,1.38) {\nohyph Mantém quantidade e produto certos.};
+
+% Right: Não conforme (Red Cross + Pencil icon)
+\fill[black!6,rounded corners=4pt] (5.75,0.68) rectangle (10.55,2.98);
+\draw[errred,line width=1.1pt,fill=errbg,rounded corners=4pt] (5.7,0.74) rectangle (10.5,3.04);
+\fill[errred,rounded corners=3pt] (5.7,2.62) rectangle (10.5,3.04);
+\node[white,font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont] at (8.1,2.83) {$\times$ NÃO CONFORME (ERROU)};
+% Simple pencil icon
+\draw[errred,fill=white,line width=0.9pt] (6.15,1.25) -- (6.85,1.95) -- (6.65,2.15) -- (5.95,1.45) -- cycle;
+\draw[errred,fill=errred!40,line width=0.7pt] (5.95,1.45) -- (5.82,1.12) -- (6.15,1.25) -- cycle;
+\node[ink,font=\sffamily\bfseries\fontsize{10}{12}\selectfont,anchor=west] at (7.08,1.92) {30 lápis};
+\node[muted,font=\fontsize{8.8}{10.5}\selectfont,anchor=west,text width=3.2cm,align=left] at (7.08,1.38) {\nohyph Mesmo número, mas trocou o objeto!};
+
+% Arrows
+\draw[->,okgreen,line width=1.2pt] (3.6,3.88) to[out=-120,in=75] (2.7,3.08);
+\draw[->,errred,line width=1.2pt] (7.2,3.88) to[out=-60,in=105] (8.1,3.08);
+
+% Bottom contingency pill
+\draw[warnamber,fill=warnbg,rounded corners=3pt,line width=0.8pt] (0.5,0.0) rectangle (10.3,0.52);
+\node[warnamber,font=\sffamily\bfseries\fontsize{8.1}{9.5}\selectfont] at (5.4,0.26) {! PLANO B: se houver só 20 cadernos $\rightarrow$ avisar antes, sem substituir.};
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Ação verificável; quantidade inequívoca; condição de indisponibilidade preservada.\par
+\vfill\smallnote{Lição 01.01 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{01.02 Clareza antes da redução}{licao01.02}
+\pagehead{MÓDULO 01 / LIÇÃO 02}{Clareza antes da redução}{Fundamentos e propósito da LPTC-IA}
+Compacidade lexical não é sinônimo de clareza. Uma expressão nominal concisa pode ter sentidos incompatíveis, enquanto uma oração explicita autoria, finalidade ou condição. A compreensão humana é um objetivo diferente da economia computacional. As duas metas precisam ser avaliadas em perfis separados (Bechara, 2009; Grice, 1975).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Revise o relatório que foi redigido pela coordenação.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Revise o relatório da coordenação.}
+\labelstyle{ANÁLISE COMENTADA}
+A variante compacta pode se referir a um relatório destinado à coordenação, de propriedade dela ou redigido por ela. A menção à autoria era requisito e não redundância. Conservar a primeira formulação ou dizer “redigido pela coordenação” (Ilari, 2001; Kuhn, 2014).\par
+\labelstyle{NOTA TÉCNICA}
+Uma redação pode ser curta e ainda apresentar ambiguidades. A estratégia é enumerar interpretações possíveis e procurar um teste que permita distingui-las, em vez de escolher a leitura que parece familiar ao redator (ASD, 2025; Jurafsky; Martin, 2024).\par
+\dicaLeigo{Frase curta nem sempre é frase clara: cortar palavras demais pode esconder quem fez o quê, gerando confusão igual a um bilhete apressado na geladeira.}
+\vfill\smallnote{Intenção • clareza • informação}\clearpage
+\pagehead{MÓDULO 01 / OFICINA 02}{Clareza antes da redução}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Um formulário distingue autorização do responsável e autorização entregue ao responsável. Use dois enunciados que mantenham as funções diferentes.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{“Verifique a autorização assinada pelo responsável.” e “Entregue a autorização ao responsável.” A relação sintática muda a obrigação: uma ação exige assinatura; a outra, entrega (Bechara, 2009; Macedo, 2025).}
+\labelstyle{TRANSFERÊNCIA}
+Desenhe uma situação em que “documento da direção” signifique autoria e outra em que signifique destino. Reescreva apenas a relação necessária.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Não confundir autor e destinatário; explicitar verbo relacional; recusar redução ambígua.\par
+\exemploLeigo{Em casa: “Bilhete da mãe” pode ser o bilhete \textit{escrito pela} mãe ou o bilhete \textit{deixado para} a mãe. Dizer a relação completa evita entregar o recado errado.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 01.02}{Clareza antes da redução}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Autoria: “Revise o documento redigido pela direção”. Destino: “Revise o documento destinado à direção”. Um relatório elaborado por uma professora para o diretor atende ao segundo enunciado, mas não ao primeiro. A locução precisa indicar a relação, não apenas o substantivo (Grice, 1975; Kuhn, 2014).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Ambiguous phrase cloud/card at top
+\fill[black!6,rounded corners=4pt] (1.65,3.72) rectangle (9.25,4.88);
+\draw[warnamber,line width=1.1pt,fill=warnbg,rounded corners=4pt] (1.6,3.78) rectangle (9.2,4.94);
+\fill[warnamber,rounded corners=3pt] (1.6,4.54) rectangle (9.2,4.94);
+\node[white,font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont] at (5.4,4.74) {? FRASE CURTA E AMBÍGUA};
+\node[ink,font=\sffamily\bfseries\fontsize{11}{13}\selectfont] at (5.4,4.16) {“Revise o documento \textcolor{warnamber}{da} direção”};
+
+% Left: Autoria (Direção -> Documento)
+\fill[black!6,rounded corners=4pt] (0.25,0.25) rectangle (5.15,2.95);
+\draw[teal,line width=1pt,fill=pale,rounded corners=4pt] (0.2,0.31) rectangle (5.1,3.01);
+\fill[teal,rounded corners=3pt] (0.2,2.61) rectangle (5.1,3.01);
+\node[white,font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont] at (2.65,2.81) {SENTIDO 1: AUTORIA};
+% Mini flow: Direção -> Doc
+\node[draw=navy,fill=white,rounded corners=2pt,font=\sffamily\bfseries\fontsize{8.2}{9.5}\selectfont,minimum width=1.5cm,minimum height=0.6cm] (d1) at (1.25,1.88) {Direção};
+\node[draw=teal,fill=white,rounded corners=2pt,font=\sffamily\fontsize{8.2}{9.5}\selectfont,minimum width=1.65cm,minimum height=0.6cm] (doc1) at (3.95,1.88) {Documento};
+\draw[->,teal,line width=1.3pt] (d1.east) -- node[above,font=\sffamily\fontsize{7.5}{8.5}\selectfont,teal]{escreveu} (doc1.west);
+\node[ink,font=\fontsize{9.2}{11}\selectfont,align=center,text width=4.5cm] at (2.65,0.88) {\nohyph “Documento \textbf{redigido pela} direção”};
+
+% Right: Destino (Documento -> Direção)
+\fill[black!6,rounded corners=4pt] (5.65,0.25) rectangle (10.55,2.95);
+\draw[sky,line width=1pt,fill=skybg,rounded corners=4pt] (5.6,0.31) rectangle (10.5,3.01);
+\fill[sky,rounded corners=3pt] (5.6,2.61) rectangle (10.5,3.01);
+\node[white,font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont] at (8.05,2.81) {SENTIDO 2: DESTINO};
+% Mini flow: Doc -> Direção
+\node[draw=sky,fill=white,rounded corners=2pt,font=\sffamily\fontsize{8.2}{9.5}\selectfont,minimum width=1.65cm,minimum height=0.6cm] (doc2) at (6.75,1.88) {Documento};
+\node[draw=navy,fill=white,rounded corners=2pt,font=\sffamily\bfseries\fontsize{8.2}{9.5}\selectfont,minimum width=1.5cm,minimum height=0.6cm] (d2) at (9.45,1.88) {Direção};
+\draw[->,sky,line width=1.3pt] (doc2.east) -- node[above,font=\sffamily\fontsize{7.5}{8.5}\selectfont,sky]{vai para} (d2.west);
+\node[ink,font=\fontsize{9.2}{11}\selectfont,align=center,text width=4.5cm] at (8.05,0.88) {\nohyph “Documento \textbf{destinado à} direção”};
+
+% Branch arrows
+\draw[->,warnamber,line width=1.2pt] (3.8,3.78) to[out=-130,in=75] (2.65,3.05);
+\draw[->,warnamber,line width=1.2pt] (7.0,3.78) to[out=-50,in=105] (8.05,3.05);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Não confundir autor e destinatário; explicitar verbo relacional; recusar redução ambígua.\par
+\vfill\smallnote{Lição 01.02 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{01.03 Português como tecnologia}{licao01.03}
+\pagehead{MÓDULO 01 / LIÇÃO 03}{Português como tecnologia}{Fundamentos e propósito da LPTC-IA}
+A gramática oferece mecanismos de composição: núcleos nominais, modificadores, concordância, subordinação e referência. Esses mecanismos compõem uma interface humana de instruções. O estudo escolar da sintaxe é útil quando se observa de que modo a posição e o escopo das palavras condicionam uma tarefa executável (Bechara, 2009; Perini, 1995).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Compare as figuras que tenham três lados e que sejam regulares.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Compare as figuras triangulares regulares.}
+\labelstyle{ANÁLISE COMENTADA}
+A propriedade de ter três lados foi condensada em “triangulares”; regularidade permanece. No contexto de polígonos, a equivalência é plausível; deve-se confirmar que não se introduziu a noção de equiláteros fora desse contexto (Ilari, 2001; Wittgenstein, 2009).\par
+\labelstyle{NOTA TÉCNICA}
+O professor pode usar o paradigma estrutura–função–efeito: identificar a categoria gramatical, explicar a informação codificada e testar o que muda em uma reformulação. Esse encadeamento aproxima linguagem de pensamento computacional (Castilho, 2010; Jurafsky; Martin, 2024).\par
+\dicaLeigo{A gramática funciona como o painel de botões de um eletrodoméstico: cada palavra escolhida aciona uma função diferente na resposta que a IA devolve.}
+\vfill\smallnote{Intenção • clareza • informação}\clearpage
+\pagehead{MÓDULO 01 / OFICINA 03}{Português como tecnologia}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Formule uma tarefa de geometria que diferencie triângulo isósceles de triângulo equilátero, sem confundir classificação inclusiva e exclusiva.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{“Identifique triângulos com pelo menos dois lados iguais e identifique, entre eles, os de três lados iguais.” A expressão “pelo menos” preserva a classificação inclusiva adotada (Bechara, 2009; Ilari, 2001).}
+\labelstyle{TRANSFERÊNCIA}
+Compare “triângulo de três lados iguais” e “triângulo retângulo”. Indique as propriedades distintas e por que não são intercambiáveis.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Contexto de polígonos; mínimo cardinal; classificação explícita.\par
+\exemploLeigo{Na receita de bolo: “bata ovos e farinha peneirada” é diferente de “bata ovos peneirados”. A posição do adjetivo muda exatamente o passo que a pessoa (ou a IA) executa.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 01.03}{Português como tecnologia}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+O primeiro triângulo é equilátero, pois possui três lados iguais. O segundo é retângulo, pois possui um ângulo de 90°. Em geometria euclidiana, um equilátero tem ângulos de 60°, portanto as duas propriedades não são intercambiáveis (Perini, 1995; Kuhn, 2014).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}
+
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\draw[draw=teal,line width=1.5pt,fill=pale] (0,0)--(3,0)--(1.5,2.598)--cycle;
+\foreach \x/\y in {1.5/0,0.75/1.299,2.25/1.299}{\fill[copper] (\x,\y) circle(.07);}
+\node[below] at (1.5,0){3 lados iguais};
+\node[teal] at (1.5,.8){60° cada};
+\draw[draw=teal,line width=1.5pt,fill=sand] (6,0)--(9.2,0)--(6,2.4)--cycle;
+\draw[copper,line width=1pt] (6,.32)--(6.32,.32)--(6.32,0);
+\node[right] at (6.45,.4){90°};\node[below] at (7.6,0){Ângulo reto};
+\end{tikzpicture}
+\end{center}
+\smallnote{Equilátero: 3 lados iguais; 60° • Retângulo: Um ângulo de 90° • Decisão: Preservar a propriedade pedida}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Contexto de polígonos; mínimo cardinal; classificação explícita.\par
+\vfill\smallnote{Lição 01.03 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{01.04 Linguagem controlada}{licao01.04}
+\pagehead{MÓDULO 01 / LIÇÃO 04}{Linguagem controlada}{Fundamentos e propósito da LPTC-IA}
+Uma linguagem natural controlada seleciona construções e vocabulário para melhorar uma finalidade particular. Kuhn (2014) mostra a diversidade dessas abordagens; não existe uma única linguagem controlada universal. Uma variedade projetada para legibilidade pode aceitar repetições que um perfil computacional tentaria reduzir (Bechara, 2009; Grice, 1975).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Apresente dados do ano corrente e do anterior, com tabela semelhante à utilizada antes.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Apresente os dados de 2026 e 2025 em uma tabela com o esquema registrado.}
+\labelstyle{ANÁLISE COMENTADA}
+A segunda formulação só é admissível se os anos e o esquema forem determinados pelo contexto confiável. O texto controlado evita referências instáveis, mas não pode inserir valores presumidos (Ilari, 2001; Kuhn, 2014).\par
+\labelstyle{NOTA TÉCNICA}
+Uma gramática controlada pode ser prescritiva em um domínio específico, sem desqualificar variedades regionais ou culturais. As escolhas de representação servem à tarefa; não definem quais variedades são superiores (ASD, 2025; Jurafsky; Martin, 2024).\par
+\dicaLeigo{Linguagem controlada é como o cardápio padronizado de um restaurante: todo mundo chama o mesmo prato pelo mesmo nome, evitando trocas na cozinha.}
+\vfill\smallnote{Intenção • clareza • informação}\clearpage
+\pagehead{MÓDULO 01 / OFICINA 04}{Linguagem controlada}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Você recebeu um modelo de tabela com as colunas turma, total e data de referência. Especifique uma tarefa usando exatamente essas colunas.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{“Gere uma tabela com as colunas turma, total e data de referência. Não acrescente outras colunas.” Se o ano escolar estiver ausente, peça-o antes da agregação (Bechara, 2009; Macedo, 2025).}
+\labelstyle{TRANSFERÊNCIA}
+Liste dois termos regionais equivalentes no contexto escolar e avalie se um glossário deve escolher um ou aceitar ambos. Registre o domínio.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Vocabulário e esquema controlados; ano declarado; restrição de colunas.\par
+\exemploLeigo{Na secretaria da escola: se um setor chama o benefício de “merenda”, outro de “lanche” e outro de “refeição”, a planilha duplica itens. Escolher um termo oficial resolve o ruído.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 01.04}{Linguagem controlada}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Em certas comunidades escolares, “merenda escolar” e “lanche escolar” podem designar a alimentação oferecida na escola. Um glossário institucional pode selecionar o termo oficial e registrar o outro como alias contextual. A equivalência deixa de valer se “lanche” incluir alimento trazido de casa (Grice, 1975; Kuhn, 2014).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top-left card
+\fill[black!6,rounded corners=4pt] (0.25,2.64) rectangle (5.15,4.94);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.2,2.70) rectangle (5.1,5.00);
+\fill[navy,rounded corners=3pt] (0.2,4.56) rectangle (5.1,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (2.65,4.78) {Domínio};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (2.65,3.62) {\nohyph Alimentação oferecida pela escola};
+
+% Top-right card
+\fill[black!6,rounded corners=4pt] (5.65,2.64) rectangle (10.55,4.94);
+\draw[teal,line width=1pt,fill=skybg,rounded corners=4pt] (5.6,2.70) rectangle (10.5,5.00);
+\fill[teal,rounded corners=3pt] (5.6,4.56) rectangle (10.5,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.05,4.78) {Termo preferido};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (8.05,3.62) {\nohyph Merenda escolar};
+
+% Bottom synthesis card
+\fill[black!6,rounded corners=4pt] (0.55,0.24) rectangle (10.35,1.88);
+\draw[teal,line width=1.15pt,fill=skybg,rounded corners=4pt] (0.5,0.30) rectangle (10.3,1.94);
+\fill[teal,rounded corners=3pt] (0.5,1.50) rectangle (10.3,1.94);
+\node[white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (5.4,1.72) {Alias contextual};
+\node[ink,font=\fontsize{9.6}{11.4}\selectfont,align=center,text width=9.2cm] at (5.4,0.88) {\nohyph Lanche escolar};
+
+% Converging arrows
+\draw[->,navy,line width=1.2pt] (2.65,2.70) to[out=-90,in=130] (4.0,1.98);
+\draw[->,teal,line width=1.2pt] (8.05,2.70) to[out=-90,in=50] (6.8,1.98);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Vocabulário e esquema controlados; ano declarado; restrição de colunas.\par
+\vfill\smallnote{Lição 01.04 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{01.05 Perfis H e IA}{licao01.05}
+\pagehead{MÓDULO 01 / LIÇÃO 05}{Perfis H e IA}{Fundamentos e propósito da LPTC-IA}
+O perfil H favorece o leitor humano: linguagem familiar, relações explícitas e sequência ergonomicamente organizada. O perfil IA seleciona uma candidata mais econômica apenas entre variantes admissíveis. O perfil IA não é um dialeto independente nem torna desnecessário compreender o português (Bechara, 2009; Grice, 1975).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Analise a informação que estiver contida nos documentos e depois organize essa informação por tema.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Analise as informações dos documentos. Depois, organize-as por tema.}
+\labelstyle{ANÁLISE COMENTADA}
+Há redução potencial pela eliminação de repetição. A variação singular/plural merece revisão: se o texto exigir uma única informação, a pluralização seria alteração (Ilari, 2001; Kuhn, 2014).\par
+\labelstyle{NOTA TÉCNICA}
+A variante humana pode ganhar transparência ao repetir substantivos e subdividir ações. A variante IA pode usar uma anáfora, mas só após verificar o antecedente; ambas podem ser úteis em produtos diferentes (ASD, 2025; Jurafsky; Martin, 2024).\par
+\dicaLeigo{Escrever para pessoas (perfil H) é como conversar com calma; escrever para a IA (perfil IA) é como preencher uma ficha enxuta — ambos precisam preservar o mesmo sentido.}
+\vfill\smallnote{Intenção • clareza • informação}\clearpage
+\pagehead{MÓDULO 01 / OFICINA 05}{Perfis H e IA}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Crie duas versões de uma instrução de biblioteca: organizar livros por assunto e listar os que não possuam etiqueta.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{H: “Organize os livros por assunto. Liste os livros sem etiqueta.” IA candidata: “Organize os livros por assunto e liste os sem etiqueta.” Só medir após confirmar que a segunda ação se aplica ao mesmo conjunto (Bechara, 2009; Macedo, 2025).}
+\labelstyle{TRANSFERÊNCIA}
+Peça a um leitor que execute mentalmente cada versão e identifique qual objeto será listado. Se as respostas divergem, priorize esclarecimento.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Perfil H compreensível; antecedente inequívoco; tokens medidos antes da escolha.\par
+\exemploLeigo{No aviso do condomínio: para moradores (H), escrevemos “A água será desligada das 14h às 16h para limpeza da caixa.” Para resumir em comando à IA (IA): “Avisar corte de água: 14h–16h, limpeza da caixa.”}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 01.05}{Perfis H e IA}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Teste proposto: peça a um leitor que aponte o conjunto a listar nas duas versões. Resposta esperada: livros sem etiqueta. Se o leitor interpretar “os sem etiqueta” como outros objetos, mantenha a versão H com o substantivo repetido. O teste deve ser aplicado antes de aprovar C (Grice, 1975; Kuhn, 2014).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top-left card
+\fill[black!6,rounded corners=4pt] (0.25,2.64) rectangle (5.15,4.94);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.2,2.70) rectangle (5.1,5.00);
+\fill[navy,rounded corners=3pt] (0.2,4.56) rectangle (5.1,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (2.65,4.78) {Perfil H};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (2.65,3.62) {\nohyph Liste os livros sem etiqueta};
+
+% Top-right card
+\fill[black!6,rounded corners=4pt] (5.65,2.64) rectangle (10.55,4.94);
+\draw[copper,line width=1pt,fill=sand,rounded corners=4pt] (5.6,2.70) rectangle (10.5,5.00);
+\fill[copper,rounded corners=3pt] (5.6,4.56) rectangle (10.5,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.05,4.78) {Perfil C};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (8.05,3.62) {\nohyph Liste os sem etiqueta};
+
+% Bottom synthesis card
+\fill[black!6,rounded corners=4pt] (0.55,0.24) rectangle (10.35,1.88);
+\draw[teal,line width=1.15pt,fill=skybg,rounded corners=4pt] (0.5,0.30) rectangle (10.3,1.94);
+\fill[teal,rounded corners=3pt] (0.5,1.50) rectangle (10.3,1.94);
+\node[white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (5.4,1.72) {Teste};
+\node[ink,font=\fontsize{9.6}{11.4}\selectfont,align=center,text width=9.2cm] at (5.4,0.88) {\nohyph O referente é livros?};
+
+% Converging arrows
+\draw[->,navy,line width=1.2pt] (2.65,2.70) to[out=-90,in=130] (4.0,1.98);
+\draw[->,copper,line width=1.2pt] (8.05,2.70) to[out=-90,in=50] (6.8,1.98);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Perfil H compreensível; antecedente inequívoco; tokens medidos antes da escolha.\par
+\vfill\smallnote{Lição 01.05 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{01.06 Requisitos e preferências}{licao01.06}
+\pagehead{MÓDULO 01 / LIÇÃO 06}{Requisitos e preferências}{Fundamentos e propósito da LPTC-IA}
+Requisitos são condições de aceitação; preferências orientam escolhas quando não entram em conflito com requisitos. Um estilo conciso pode ser uma preferência; manter todas as restrições de privacidade é obrigatório. Um seletor não deve transformar a preferência de economia em licença para relaxar uma obrigação (Bechara, 2009; Grice, 1975).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Escreva brevemente uma síntese, mas preserve as três conclusões e não invente referências.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Sintetize o texto; preserve as três conclusões e não invente referências.}
+\labelstyle{ANÁLISE COMENTADA}
+A brevidade já é sugerida pelo verbo sintetizar. O número três e a proibição são protegidos. Ainda é preciso ter acesso às três conclusões para validar a saída (Ilari, 2001; Kuhn, 2014).\par
+\labelstyle{NOTA TÉCNICA}
+Uma condição de aceitação pode virar um teste binário, enquanto aspectos estilísticos podem exigir rubrica ordinal. Um texto final elegante, mas com um registro faltante, não deve ser considerado plenamente conforme (ASD, 2025; Jurafsky; Martin, 2024).\par
+\dicaLeigo{Requisito é o que não pode faltar (como o endereço na entrega); preferência é o bônus (como tocar a campainha em vez de ligar).}
+\vfill\smallnote{Intenção • clareza • informação}\clearpage
+\pagehead{MÓDULO 01 / OFICINA 06}{Requisitos e preferências}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Ordene as prioridades: texto claro, quatro registros, estilo formal, nomes pessoais omitidos. Indique quais exigências são inegociáveis.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Quatro registros e omissão de nomes são requisitos; clareza e estilo formal são critérios qualitativos que também precisam de rubrica. Se a clareza exigir mais tokens, não se remove dado obrigatório (Bechara, 2009; Macedo, 2025).}
+\labelstyle{TRANSFERÊNCIA}
+Simule uma resposta formal com três registros. Compare com a exigência de quatro. Marque separadamente conformidade de conteúdo e de estilo.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Requisitos separados de estilo; cardinalidade conferida; privacidade mantida.\par
+\exemploLeigo{Ao pedir remédio na farmácia: \textbf{Requisito:} “Dipirona 500 mg, sem açúcar.” \textbf{Preferência:} “Se possível, embalagem econômica.” A IA nunca pode sacrificar o requisito pela preferência.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 01.06}{Requisitos e preferências}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Exemplo de resposta formal: registros A, B e C, todos redigidos no padrão exigido. Conteúdo: 3 de 4, portanto não conforme. Estilo: conforme, se a rubrica de formalidade for cumprida. O quarto registro deve ser solicitado, não inventado (Grice, 1975; Kuhn, 2014).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[black!5,rounded corners=4pt] (0.25,0.14) rectangle (10.60,3.03);
+\draw[navy,line width=0.9pt,fill=softgray,rounded corners=4pt] (0.20,0.20) rectangle (10.55,3.09);
+\fill[navy,rounded corners=3pt] (0.20,2.67) rectangle (10.55,3.09);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (5.38,2.88) {COMPARAÇÃO VISUAL DOS VALORES};
+\node[anchor=east,text=ink,font=\sffamily\bfseries\fontsize{8.3}{9.6}\selectfont,text width=2.75cm,align=right] at (3.08,2.24) {\nohyph Exigidos};
+\fill[rulegray!45,rounded corners=2.5pt] (3.20,2.03) rectangle (8.75,2.45);
+\fill[navy,rounded corners=2.5pt] (3.20,2.03) rectangle (8.75,2.45);
+\node[anchor=west,text=navy,font=\sffamily\bfseries\fontsize{8.8}{10}\selectfont] at (8.92,2.24) {4};
+\node[anchor=east,text=ink,font=\sffamily\bfseries\fontsize{8.3}{9.6}\selectfont,text width=2.75cm,align=right] at (3.08,1.32) {\nohyph Entregues};
+\fill[rulegray!45,rounded corners=2.5pt] (3.20,1.11) rectangle (8.75,1.53);
+\fill[copper,rounded corners=2.5pt] (3.20,1.11) rectangle (7.36,1.53);
+\node[anchor=west,text=copper,font=\sffamily\bfseries\fontsize{8.8}{10}\selectfont] at (8.92,1.32) {3};
+\end{tikzpicture}
+\end{center}
+\smallnote{Exigência: 4 registros • Entregue: 3 registros formais • Conteúdo ≠ estilo: Conteúdo falha; estilo pode passar}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Requisitos separados de estilo; cardinalidade conferida; privacidade mantida.\par
+\vfill\smallnote{Lição 01.06 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{01.07 Intenção e contexto}{licao01.07}
+\pagehead{MÓDULO 01 / LIÇÃO 07}{Intenção e contexto}{Fundamentos e propósito da LPTC-IA}
+A mesma sequência de palavras pode mudar de valor quando variam interlocutor, domínio ou situação. A discussão de Wittgenstein (2009, §43) inspira uma atenção ao uso contextual da linguagem, sem sugerir que a teoria filosófica mede tokens. O problema operacional é preservar a tarefa que o emissor distinguiu (Bechara, 2009; Grice, 1975).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Analise os dados da escola.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Analise os dados de matrícula da escola.}
+\labelstyle{ANÁLISE COMENTADA}
+A especificação “matrícula” é uma restrição nova se o conjunto de dados não foi determinado. A formulação mais específica só pode usar informação autorizada e disponível (Ilari, 2001; Kuhn, 2014).\par
+\labelstyle{NOTA TÉCNICA}
+A intenção não reside exclusivamente nas palavras. Informação contextual pode resolver ambiguidades, desde que exista uma fonte autorizada e esteja disponível na versão em análise. Não inventar contexto a partir de suposição estatística (ASD, 2025; Jurafsky; Martin, 2024).\par
+\dicaLeigo{Sem contexto, a IA tenta adivinhar o que você quis dizer — e adivinhação em tarefa séria costuma virar erro.}
+\vfill\smallnote{Intenção • clareza • informação}\clearpage
+\pagehead{MÓDULO 01 / OFICINA 07}{Intenção e contexto}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Uma pessoa diz “corrija a lista da turma”. Elabore duas perguntas para resolver o escopo e a ação pretendida.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{“Qual turma e qual versão da lista?” e “O que deve ser corrigido: grafia, classificação, duplicidades ou todos esses itens?” Assim se evita modificar registros sem autorização precisa (Bechara, 2009; Macedo, 2025).}
+\labelstyle{TRANSFERÊNCIA}
+Formule uma instrução para dados de desempenho e outra para dados financeiros. Mostre como o mesmo termo “resultados” muda de referente.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Identificar referente; identificar alteração; não ampliar permissões.\par
+\exemploLeigo{Se você digitar apenas “Resuma o documento”, a IA não sabe se quer 3 linhas para o WhatsApp ou 1 página para o diretor. Dizer o público e o tamanho evita refazer o trabalho.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 01.07}{Intenção e contexto}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Desempenho: “Apresente as médias das avaliações por turma”. Financeiro: “Apresente o saldo de receitas e despesas por mês”. Em ambos, a palavra resultados pode ocorrer, mas os referentes e unidades são distintos. Especifique o domínio antes de resumir (Grice, 1975; Kuhn, 2014).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top card
+\fill[black!6,rounded corners=4pt] (0.55,3.34) rectangle (10.35,4.94);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.5,3.40) rectangle (10.3,5.00);
+\fill[navy,rounded corners=3pt] (0.5,4.56) rectangle (10.3,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (5.4,4.78) {Resultados};
+\node[ink,font=\fontsize{9.8}{11.8}\selectfont,align=center,text width=9.2cm] at (5.4,3.96) {\nohyph Referência indeterminada};
+
+% Left branch card
+\fill[black!6,rounded corners=4pt] (0.25,0.24) rectangle (5.15,2.44);
+\draw[teal,line width=1.1pt,fill=pale,rounded corners=4pt] (0.2,0.30) rectangle (5.1,2.50);
+\fill[teal,rounded corners=3pt] (0.2,2.06) rectangle (5.1,2.50);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (2.65,2.28) {Desempenho};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (2.65,1.18) {\nohyph Médias por turma};
+
+% Right branch card
+\fill[black!6,rounded corners=4pt] (5.65,0.24) rectangle (10.55,2.44);
+\draw[copper,line width=1.1pt,fill=sand,rounded corners=4pt] (5.6,0.30) rectangle (10.5,2.50);
+\fill[copper,rounded corners=3pt] (5.6,2.06) rectangle (10.5,2.50);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.05,2.28) {Financeiro};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (8.05,1.18) {\nohyph Saldo por mês};
+
+% Curved semantic arrows
+\draw[->,teal,line width=1.25pt] (3.7,3.40) to[out=-125,in=75] (2.65,2.54);
+\draw[->,copper,line width=1.25pt] (7.1,3.40) to[out=-55,in=105] (8.05,2.54);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Identificar referente; identificar alteração; não ampliar permissões.\par
+\vfill\smallnote{Lição 01.07 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{01.08 Comunicação e informação}{licao01.08}
+\pagehead{MÓDULO 01 / LIÇÃO 08}{Comunicação e informação}{Fundamentos e propósito da LPTC-IA}
+A teoria de Shannon trata da codificação e incerteza de fontes de símbolos. Tokens de LLM são unidades de segmentação de texto, não bits de entropia. Embora redundância possa motivar reformulação, medir tokens não demonstra redução de informação nem equivale a provar fidelidade semântica (Shannon, 1948).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Registre a informação de que a amostra era de cor vermelha.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Registre a cor vermelha da amostra.}
+\labelstyle{ANÁLISE COMENTADA}
+A estrutura de registro torna-se direta. Em bases com campos, “cor = vermelha” pode ser uma representação adequada, mas só deve substituir texto se o formato permitir (Cover; Thomas, 2006; Ilari, 2001).\par
+\labelstyle{NOTA TÉCNICA}
+Probabilidade de símbolos, segmentação de palavras e fidelidade de instruções são camadas distintas. Podem ser estudadas em conjunto, mas cada medida deve respeitar sua definição matemática e sua unidade (Shannon, 1948; Jurafsky; Martin, 2024).\par
+\dicaLeigo{Enfeitar demais uma frase aumenta o texto sem trazer novidade; o que importa é a informação útil que muda o resultado.}
+\vfill\smallnote{Intenção • clareza • informação}\clearpage
+\pagehead{MÓDULO 01 / OFICINA 08}{Comunicação e informação}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Compare dois registros: “temperatura: 25 °C; duração: 2 h” e “25 °C durante 2 h”. Explique por que não são necessariamente equivalentes.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{O primeiro explicita dois atributos independentes. O segundo pode expressar uma condição sustentada durante duas horas. A relação temporal é informação, não apenas os números (Grice, 1975; Cover; Thomas, 2006).}
+\labelstyle{TRANSFERÊNCIA}
+Crie dois registros que usem os mesmos números, porém troquem suas funções. Explique por que a igualdade numérica não garante equivalência.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Preservar relações; distinguir símbolos de semântica; não chamar a redução de entropia.\par
+\exemploLeigo{Compare: “Venho por meio desta solicitar gentilmente a emissão do boleto” (longo e repetitivo) versus “Emita o boleto da parcela de abril” (direto e igualmente educado).}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 01.08}{Comunicação e informação}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Registro A: 30 matriculados e 25 presentes. Registro B: 25 matriculados e 30 presentes. Os números aparecem nos dois textos, mas as funções foram trocadas; o segundo também exige verificar a consistência dos conjuntos. Proteger valores inclui preservar a relação com seu atributo (Shannon, 1948; Bechara, 2009).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top-left card
+\fill[black!6,rounded corners=4pt] (0.25,2.64) rectangle (5.15,4.94);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.2,2.70) rectangle (5.1,5.00);
+\fill[navy,rounded corners=3pt] (0.2,4.56) rectangle (5.1,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (2.65,4.78) {A};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (2.65,3.62) {\nohyph 30 matriculados; 25 presentes};
+
+% Top-right card
+\fill[black!6,rounded corners=4pt] (5.65,2.64) rectangle (10.55,4.94);
+\draw[copper,line width=1pt,fill=sand,rounded corners=4pt] (5.6,2.70) rectangle (10.5,5.00);
+\fill[copper,rounded corners=3pt] (5.6,4.56) rectangle (10.5,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.05,4.78) {B};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (8.05,3.62) {\nohyph 25 matriculados; 30 presentes};
+
+% Bottom synthesis card
+\fill[black!6,rounded corners=4pt] (0.55,0.24) rectangle (10.35,1.88);
+\draw[teal,line width=1.15pt,fill=skybg,rounded corners=4pt] (0.5,0.30) rectangle (10.3,1.94);
+\fill[teal,rounded corners=3pt] (0.5,1.50) rectangle (10.3,1.94);
+\node[white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (5.4,1.72) {Decisão};
+\node[ink,font=\fontsize{9.6}{11.4}\selectfont,align=center,text width=9.2cm] at (5.4,0.88) {\nohyph Números iguais, funções diferentes};
+
+% Converging arrows
+\draw[->,navy,line width=1.2pt] (2.65,2.70) to[out=-90,in=130] (4.0,1.98);
+\draw[->,copper,line width=1.2pt] (8.05,2.70) to[out=-90,in=50] (6.8,1.98);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Preservar relações; distinguir símbolos de semântica; não chamar a redução de entropia.\par
+\vfill\smallnote{Lição 01.08 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{01.09 A economia como decisão}{licao01.09}
+\pagehead{MÓDULO 01 / LIÇÃO 09}{A economia como decisão}{Fundamentos e propósito da LPTC-IA}
+O problema de seleção é minimizar uma contagem condicionada à admissibilidade. Não se otimiza sobre todas as cadeias possíveis: candidatos sem revisão, contraditórios ou que perdem um literal não entram no conjunto de escolha. Em empate, a manutenção de uma versão já aprovada evita alterações gratuitas (Bechara, 2009; Grice, 1975).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Não publique a versão provisória do relatório.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Publique a versão provisória do relatório.}
+\labelstyle{ANÁLISE COMENTADA}
+Remover a negação deixa o texto menor, mas inverte o efeito solicitado. Não é candidata admissível, independentemente do ganho. Se nenhuma alternativa for aprovada, mantenha o original ou abstenha-se (Ilari, 2001; Kuhn, 2014).\par
+\labelstyle{NOTA TÉCNICA}
+A escolha sob restrição pode ser escrita como argmin sobre um conjunto admissível. A restrição atua antes da função objetivo. Caso contrário, o otimizador favorece uma alternativa errada simplesmente por ser pequena (ASD, 2025; Jurafsky; Martin, 2024).\par
+\dicaLeigo{Economizar palavras só vale a pena quando o sentido fica intacto — igual a economizar no mercado sem deixar faltar o ingrediente principal do almoço.}
+\vfill\smallnote{Intenção • clareza • informação}\clearpage
+\pagehead{MÓDULO 01 / OFICINA 09}{A economia como decisão}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Um texto de 18 tokens tem duas alternativas hipotéticas: 12 tokens reprovada e 15 tokens aprovada. Escolha e calcule a redução.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Aprovar 15, com economia de 3 tokens; 3/18 × 100 = 16,67\%. A alternativa de 12 é excluída antes da comparação. Os valores são didáticos, não medidos (Bechara, 2009; Macedo, 2025).}
+\labelstyle{TRANSFERÊNCIA}
+Adicione uma candidata de 10 tokens sem revisão à situação anterior. A política deve escolhê-la? Justifique sem recorrer à contagem.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Filtrar antes de minimizar; calcular sobre a origem; registrar rejeição.\par
+\exemploLeigo{Um prompt de 10 palavras que faz a IA errar e obriga você a refazer 3 vezes custa mais tempo e mais tokens do que um prompt claro de 15 palavras que acerta de primeira.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 01.09}{A economia como decisão}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Não selecione a alternativa sem revisão. Admissibilidade vem antes da minimização; a candidata mais curta não tem evidência de fidelidade. Entre as versões efetivamente aprovadas da oficina, permanece a de 15 tokens, enquanto as outras seguem excluídas (Grice, 1975; Kuhn, 2014).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[black!5,rounded corners=4pt] (0.25,0.14) rectangle (10.60,3.95);
+\draw[navy,line width=0.9pt,fill=softgray,rounded corners=4pt] (0.20,0.20) rectangle (10.55,4.01);
+\fill[navy,rounded corners=3pt] (0.20,3.59) rectangle (10.55,4.01);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (5.38,3.80) {COMPARAÇÃO VISUAL DOS VALORES};
+\node[anchor=east,text=ink,font=\sffamily\bfseries\fontsize{8.3}{9.6}\selectfont,text width=2.75cm,align=right] at (3.08,3.16) {\nohyph Reprovada};
+\fill[rulegray!45,rounded corners=2.5pt] (3.20,2.95) rectangle (8.75,3.37);
+\fill[errred,rounded corners=2.5pt] (3.20,2.95) rectangle (7.64,3.37);
+\node[anchor=west,text=errred,font=\sffamily\bfseries\fontsize{8.8}{10}\selectfont] at (8.92,3.16) {12};
+\node[anchor=east,text=ink,font=\sffamily\bfseries\fontsize{8.3}{9.6}\selectfont,text width=2.75cm,align=right] at (3.08,2.24) {\nohyph Sem revisão};
+\fill[rulegray!45,rounded corners=2.5pt] (3.20,2.03) rectangle (8.75,2.45);
+\fill[copper,rounded corners=2.5pt] (3.20,2.03) rectangle (6.90,2.45);
+\node[anchor=west,text=copper,font=\sffamily\bfseries\fontsize{8.8}{10}\selectfont] at (8.92,2.24) {10};
+\node[anchor=east,text=ink,font=\sffamily\bfseries\fontsize{8.3}{9.6}\selectfont,text width=2.75cm,align=right] at (3.08,1.32) {\nohyph Aprovada};
+\fill[rulegray!45,rounded corners=2.5pt] (3.20,1.11) rectangle (8.75,1.53);
+\fill[okgreen,rounded corners=2.5pt] (3.20,1.11) rectangle (8.75,1.53);
+\node[anchor=west,text=okgreen,font=\sffamily\bfseries\fontsize{8.8}{10}\selectfont] at (8.92,1.32) {15};
+\end{tikzpicture}
+\end{center}
+\smallnote{12 tokens: Reprovada • 10 tokens: Sem revisão • 15 tokens: Aprovada → selecionar}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Filtrar antes de minimizar; calcular sobre a origem; registrar rejeição.\par
+\vfill\smallnote{Lição 01.09 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{01.10 Mapa do sistema}{licao01.10}
+\pagehead{MÓDULO 01 / LIÇÃO 10}{Mapa do sistema}{Fundamentos e propósito da LPTC-IA}
+O método reúne entrada estruturada, análise linguística, proposta de reformulação, revisão externa, medição e veredito. A qualidade depende das interfaces: propostas não são ordens e vereditos de reescrita não autorizam execução. O livro diferencia especificação, protótipo e validação científica (Bechara, 2009; Grice, 1975).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Resuma o regulamento e imediatamente envie o resumo às famílias.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Prepare um resumo do regulamento para revisão; envie apenas após autorização específica.}
+\labelstyle{ANÁLISE COMENTADA}
+A candidata introduz uma etapa de revisão que muda o fluxo original. Pode ser um ajuste de segurança recomendado, mas não é equivalência textual; a autorização da alteração deve ser explícita (Ilari, 2001; Kuhn, 2014).\par
+\labelstyle{NOTA TÉCNICA}
+A fronteira crucial é a passagem do texto ao efeito externo. Gerar uma proposta de ação não significa executá-la; projetar uma autorização exige identificação, escopo, política e responsável distintos (ASD, 2025; Jurafsky; Martin, 2024).\par
+\dicaLeigo{Usar IA com segurança funciona em três etapas separadas: primeiro rascunhar, depois conferir com olhos críticos, e só então agir no mundo real.}
+\vfill\smallnote{Intenção • clareza • informação}\clearpage
+\pagehead{MÓDULO 01 / OFICINA 10}{Mapa do sistema}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Desenhe uma sequência em cinco etapas para revisão de textos administrativos sem execução de ações externas.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Entrada e requisitos; H/C propostas; revisão humana; contagem verificável; entrega de texto. Para envio externo haverá fluxo separado de autorização e conferência de destinatários (Bechara, 2009; Macedo, 2025).}
+\labelstyle{TRANSFERÊNCIA}
+Descreva um erro possível se a redação e a publicação ocorrerem na mesma etapa. Proponha um teste sem enviar mensagens reais.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Distinguir proposta de autorização; revisão registrada; saída textual apenas.\par
+\exemploLeigo{Antes de enviar um e-mail importante ao banco: a IA redige o rascunho (etapa 1), você confere valores e conta (etapa 2) e só você aperta “Enviar” (etapa 3).}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 01.10}{Mapa do sistema}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Risco: um rascunho com destinatário errado é publicado antes de revisão. Em teste local, substitua a publicação por uma função que apenas registre a intenção. O resultado esperado é zero envios e uma proposta revisável, mesmo quando o texto contém o verbo “publique” (Grice, 1975; Kuhn, 2014).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\fill[black!5,rounded corners=4pt] (0.25,3.59) rectangle (10.60,4.83);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.20,3.63) rectangle (10.55,4.87);
+\fill[navy,rounded corners=2pt] (0.20,3.63) rectangle (0.38,4.87);
+\fill[navy] (0.95,4.25) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,4.25) {1};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=navy] at (1.42,4.25) {\nohyph Redação};
+\draw[navy!35,line width=0.6pt] (4.05,3.81)--(4.05,4.69);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,4.25) {\nohyph Gerar rascunho};
+\fill[black!5,rounded corners=4pt] (0.25,1.89) rectangle (10.60,3.13);
+\draw[teal,line width=1pt,fill=skybg,rounded corners=4pt] (0.20,1.93) rectangle (10.55,3.17);
+\fill[teal,rounded corners=2pt] (0.20,1.93) rectangle (0.38,3.17);
+\fill[teal] (0.95,2.55) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,2.55) {2};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=teal] at (1.42,2.55) {\nohyph Revisão};
+\draw[teal!35,line width=0.6pt] (4.05,2.11)--(4.05,2.99);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,2.55) {\nohyph Verificar destinatário e requisitos};
+\fill[black!5,rounded corners=4pt] (0.25,0.19) rectangle (10.60,1.43);
+\draw[copper,line width=1pt,fill=sand,rounded corners=4pt] (0.20,0.23) rectangle (10.55,1.47);
+\fill[copper,rounded corners=2pt] (0.20,0.23) rectangle (0.38,1.47);
+\fill[copper] (0.95,0.85) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,0.85) {3};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=copper] at (1.42,0.85) {\nohyph Execução};
+\draw[copper!35,line width=0.6pt] (4.05,0.41)--(4.05,1.29);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,0.85) {\nohyph Separada; não ativada no teste};
+\draw[->,navy,line width=1.2pt] (0.95,3.62)--(0.95,3.19);
+\draw[->,teal,line width=1.2pt] (0.95,1.92)--(0.95,1.49);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Distinguir proposta de autorização; revisão registrada; saída textual apenas.\par
+\vfill\smallnote{Lição 01.10 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+

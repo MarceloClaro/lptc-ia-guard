@@ -1,0 +1,21 @@
+{
+  "id": "B01",
+  "original": {
+    "text": "Faça a elaboração de um relatório que seja técnico e que seja anual.",
+    "tokens": 14
+  },
+  "human": {
+    "text": "Elabore um relatório técnico anual.",
+    "tokens": 8
+  },
+  "candidate": {
+    "text": "Elabore um relatório técnico anual.",
+    "tokens": 8
+  },
+  "source_data": "",
+  "literals": [],
+  "ambiguous": false,
+  "evidence_required": false,
+  "evidence_refs": [],
+  "tokenizer": "GPT-6.x, GPT-5.x, o1, o3"
+}

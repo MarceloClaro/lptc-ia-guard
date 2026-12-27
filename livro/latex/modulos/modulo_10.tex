@@ -1,0 +1,555 @@
+% Módulo 10: Implementação em Python
+\modulehead{10}{Implementação em Python}\renewcommand{\runmod}{MÓDULO 10 • AVANÇADO}
+\pdfbookmark[1]{10.01 Rodar o protótipo}{licao10.01}
+\pagehead{MÓDULO 10 / LIÇÃO 01}{Rodar o protótipo}{Implementação em Python}
+O kit LPTC-IA Guard foi desenvolvido em Python 3, com biblioteca padrão e sem chamar um LLM. A execução de guard.py sobre corpus.json lê propostas sintéticas, aplica a política e imprime um JSON de resultados. Os arquivos anteriores foram preservados; esta edição inclui uma cópia do código e instruções para reproduzir (Jurafsky; Martin, 2024; Laranjeira, 2026).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Execução interativa sem dados registrados.}
+\panel{sand}{CANDIDATA / CONTRASTE}{python guard.py > RESULTADOS\_V02.json}
+\labelstyle{ANÁLISE COMENTADA}
+O comando executa a lógica determinística sobre medidas históricas. O arquivo resultante não constitui uma nova medição de tokens. O programa não realiza ações externas (Macedo, 2025; NIST, 2023).\par
+\labelstyle{NOTA TÉCNICA}
+A reprodutibilidade exige que as dependências e arquivos sejam fornecidos junto ao código. LPTC-IA Guard usa biblioteca padrão e fixture congelada; a mesma execução não valida automaticamente ambientes e tokenizadores novos (Boyd; Vandenberghe, 2004; OWASP, 2025).\par
+\dicaLeigo{Rodar o protótipo em Python é como ligar uma calculadora transparente: você coloca os casos de teste e o programa devolve exatamente as decisões passo a passo.}
+\vfill\smallnote{Código • fixtures • testes • manutenção}\clearpage
+\pagehead{MÓDULO 10 / OFICINA 01}{Rodar o protótipo}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Execute os testes com o comando python -m unittest -v test\_guard.py test\_lptc\_ia.py e registre versão Python e resultado.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{O esperado nesta obra são 36 testes aprovados: 12 anteriores e 24 novos. Se um teste falhar em outro ambiente, registrar o erro e não editar a expectativa para ocultá-lo (Laranjeira, 2026; Rebedea et al., 2023).}
+\labelstyle{TRANSFERÊNCIA}
+Registre a versão do interpretador, o hash do corpus e o resultado dos testes. Diferencie resultado esperado de observado.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Ambiente identificado; comando reproduzível; verificar resultado real.\par
+\exemploLeigo{Mesmo quem nunca programou pode entender o resultado: o programa lê o arquivo \texttt{corpus.json}, aplica as travas e salva um relatório organizado.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 10.01}{Rodar o protótipo}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Execução local desta edição: Python 3.12.16; 36 testes aprovados (36 esperados). O SHA-256 do arquivo corpus.json inicia por 577e2c51e61e e está completo no registro de evidências. Os testes verificam o comportamento programado; não substituem auditoria de equivalência independente (NIST, 2023; Macedo, 2025).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Plain-Portuguese Python prototype flow
+\draw[navy,line width=1pt,fill=softgray,rounded corners=4pt] (0.2,0.2) rectangle (10.6,5.0);
+\fill[navy,rounded corners=3pt] (0.2,4.58) rectangle (10.6,5.0);
+\node[white,font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont] at (5.4,4.79) {COMO O PROGRAMA EM PYTHON FUNCIONA (SEM MISTÉRIO)};
+
+% 3 clear blocks
+\draw[sky,fill=skybg,rounded corners=4pt,line width=1pt] (0.45,1.65) rectangle (3.3,4.15);
+\fill[sky,rounded corners=3pt] (0.45,3.75) rectangle (3.3,4.15);
+\node[white,font=\sffamily\bfseries\fontsize{8}{9.5}\selectfont] at (1.875,3.95) {1. ENTRADA};
+\node[ink,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont] at (1.875,3.22) {\texttt{corpus.json}};
+\node[muted,font=\fontsize{8.2}{9.8}\selectfont,align=center,text width=2.55cm] at (1.875,2.35) {\nohyph Casos B01–B12 com contagens congeladas.};
+
+\draw[teal,fill=pale,rounded corners=4pt,line width=1pt] (3.95,1.65) rectangle (6.85,4.15);
+\fill[teal,rounded corners=3pt] (3.95,3.75) rectangle (6.85,4.15);
+\node[white,font=\sffamily\bfseries\fontsize{8}{9.5}\selectfont] at (5.4,3.95) {2. MOTOR};
+\node[ink,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont] at (5.4,3.22) {\texttt{guard.py}};
+\node[muted,font=\fontsize{8.2}{9.8}\selectfont,align=center,text width=2.55cm] at (5.4,2.35) {\nohyph Aplica as travas sem chamar IA externa.};
+
+\draw[okgreen,fill=okbg,rounded corners=4pt,line width=1pt] (7.5,1.65) rectangle (10.35,4.15);
+\fill[okgreen,rounded corners=3pt] (7.5,3.75) rectangle (10.35,4.15);
+\node[white,font=\sffamily\bfseries\fontsize{8}{9.5}\selectfont] at (8.925,3.95) {3. SAÍDA};
+\node[ink,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.925,3.22) {\texttt{RESULTADOS.json}};
+\node[muted,font=\fontsize{8.2}{9.8}\selectfont,align=center,text width=2.55cm] at (8.925,2.35) {\nohyph Decisão + motivo auditável de cada caso.};
+
+\draw[->,navy,line width=1.4pt] (3.3,2.9) -- (3.95,2.9);
+\draw[->,okgreen,line width=1.4pt] (6.85,2.9) -- (7.5,2.9);
+
+% Bottom test badge
+\draw[okgreen,fill=white,rounded corners=3pt,line width=0.9pt] (0.5,0.48) rectangle (10.3,1.25);
+\node[okgreen,font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont,text width=9.5cm,align=center] at (5.4,0.86) {$\checkmark$ Verificado em Python 3.12.16: 36 de 36 testes unitários aprovados (hash 577e2c51e61e).};
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Ambiente identificado; comando reproduzível; verificar resultado real.\par
+\vfill\smallnote{Lição 10.01 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{10.02 Leitura do corpus JSON}{licao10.02}
+\pagehead{MÓDULO 10 / LIÇÃO 02}{Leitura do corpus JSON}{Implementação em Python}
+O arquivo corpus.json armazena a versão, informações da medição e os casos B01 a B12. Uma opção inclui texto, tokens e, quando aplicável, revisão. O caso registra literais requeridos, estado de ambiguidade, associação a regras e nota. O código adapta os campos históricos ao contrato de LPTC-IA Guard (Jurafsky; Martin, 2024; Laranjeira, 2026).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Caso B01: uma origem com 14 tokens e H/C com 8.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Seleção histórica de H com 8 tokens.}
+\labelstyle{ANÁLISE COMENTADA}
+A política de empate escolhe H porque C é igual em contagem e H foi avaliada antes. Os rótulos são fornecidos pelo corpus, não descobertos automaticamente (Macedo, 2025; NIST, 2023).\par
+\labelstyle{NOTA TÉCNICA}
+O esquema histórico usa rótulos approved ou rejected para candidatas. A adaptação prepare\_fixture é um procedimento de teste; ela não deve ser chamada sobre texto real para criar rótulos de aprovação (Boyd; Vandenberghe, 2004; OWASP, 2025).\par
+\dicaLeigo{Um arquivo JSON é como uma ficha cadastral organizada em pares de “etiqueta: valor”, que tanto pessoas quanto computadores conseguem ler com facilidade.}
+\vfill\smallnote{Código • fixtures • testes • manutenção}\clearpage
+\pagehead{MÓDULO 10 / OFICINA 02}{Leitura do corpus JSON}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Inspecione B06 e localize o literal de formato e a cardinalidade da saída. Indique qual variante o seletor escolhe.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{B06 protege PDF e “exatamente três páginas”; C tem 11 tokens, contra 15 de O/H. A escolha depende do rótulo de aprovação e da proteção literal. Conferir no JSON real (Laranjeira, 2026; Rebedea et al., 2023).}
+\labelstyle{TRANSFERÊNCIA}
+Abra uma cópia do corpus no editor e remova o campo de revisão de uma candidata. Use teste controlado, sem alterar original.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Campos original/human/candidate; literais; distinção contagem/rótulo.\par
+\exemploLeigo{Em vez de um texto bagunçado, o JSON guarda cada caso assim: \texttt{"caso": "B01", "tokens\_O": 14, "decisao": "Compactado"}.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 10.02}{Leitura do corpus JSON}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Teste executado em cópia de B06: antes da remoção do rótulo, C=11 tokens é selecionada. Removido candidate.review, o seletor retorna PRESERVADO com O=15 tokens e rejeita C por G05\_REVISAO\_NAO\_CONFIRMADA. O corpus original não foi alterado (NIST, 2023; Macedo, 2025).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top-left card
+\fill[black!6,rounded corners=4pt] (0.25,2.64) rectangle (5.15,4.94);
+\draw[okgreen,line width=1pt,fill=okbg,rounded corners=4pt] (0.2,2.70) rectangle (5.1,5.00);
+\fill[okgreen,rounded corners=3pt] (0.2,4.56) rectangle (5.1,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (2.65,4.78) {$\checkmark$ Antes};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (2.65,3.62) {\nohyph C=11; COMPACTADO};
+
+% Top-right card
+\fill[black!6,rounded corners=4pt] (5.65,2.64) rectangle (10.55,4.94);
+\draw[teal,line width=1pt,fill=skybg,rounded corners=4pt] (5.6,2.70) rectangle (10.5,5.00);
+\fill[teal,rounded corners=3pt] (5.6,4.56) rectangle (10.5,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.05,4.78) {Remoção};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (8.05,3.62) {\nohyph Revisão de C ausente};
+
+% Bottom synthesis card
+\fill[black!6,rounded corners=4pt] (0.55,0.24) rectangle (10.35,1.88);
+\draw[okgreen,line width=1.15pt,fill=okbg,rounded corners=4pt] (0.5,0.30) rectangle (10.3,1.94);
+\fill[okgreen,rounded corners=3pt] (0.5,1.50) rectangle (10.3,1.94);
+\node[white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (5.4,1.72) {$\checkmark$ Depois};
+\node[ink,font=\fontsize{9.6}{11.4}\selectfont,align=center,text width=9.2cm] at (5.4,0.88) {\nohyph O=15; PRESERVADO};
+
+% Converging arrows
+\draw[->,okgreen,line width=1.2pt] (2.65,2.70) to[out=-90,in=130] (4.0,1.98);
+\draw[->,teal,line width=1.2pt] (8.05,2.70) to[out=-90,in=50] (6.8,1.98);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Campos original/human/candidate; literais; distinção contagem/rótulo.\par
+\vfill\smallnote{Lição 10.02 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{10.03 Validar tipos em Python}{licao10.03}
+\pagehead{MÓDULO 10 / LIÇÃO 03}{Validar tipos em Python}{Implementação em Python}
+A função valid\_count exige que a contagem seja do tipo int e maior que zero. Em Python, bool é uma subclasse de int; por isso a comparação exata de tipo evita aceitar True como 1. O objetivo é proteger a interface contra dados aparentemente válidos, mas semanticamente malformados (Jurafsky; Martin, 2024; Laranjeira, 2026).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{tokens=True ou tokens=-1.}
+\panel{sand}{CANDIDATA / CONTRASTE}{tokens=8, se a medição foi observada.}
+\labelstyle{ANÁLISE COMENTADA}
+O segundo passa no requisito de tipo e faixa; ainda precisa corresponder ao registro de medição. Não se deve converter strings ou números silenciosamente (Macedo, 2025; NIST, 2023).\par
+\labelstyle{NOTA TÉCNICA}
+Validação estrita de tipos reduz coerções implícitas que podem produzir decisões erradas. Um inteiro positivo ainda pode ser fornecido por origem não confiável; o registro de medição vinculado resolve outro requisito (Boyd; Vandenberghe, 2004; OWASP, 2025).\par
+\dicaLeigo{Validar tipos em Python significa conferir na entrada se cada campo veio no formato certo (texto é texto, número é número, verdadeiro/falso é booleano).}
+\vfill\smallnote{Código • fixtures • testes • manutenção}\clearpage
+\pagehead{MÓDULO 10 / OFICINA 03}{Validar tipos em Python}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Proponha quatro testes: 0, 1, True e 2.5. Quais passam na função valid\_count?\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{0: falso; 1: verdadeiro; True: falso; 2.5: falso. O teste de tipo é independente da autenticidade da contagem. Um inteiro legítimo pode ser um número inventado (Laranjeira, 2026; Rebedea et al., 2023).}
+\labelstyle{TRANSFERÊNCIA}
+Defina casos de contagem 8 como número e “8” como string. Mostre por que a segunda falha nesse esquema.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Tipo estrito; maior que zero; medição verificada separadamente.\par
+\exemploLeigo{Se alguém digitar a palavra “doze” no lugar do número 12 numa planilha de somas, a fórmula trava; validar tipos evita esse acidente antes da conta.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 10.03}{Validar tipos em Python}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+A execução de valid\_count(8) retornou verdadeiro; valid\_count(“8”), falso. O primeiro é inteiro positivo; o segundo contém caracteres, isto é, uma string. Não converter silenciosamente um tipo inválido; o adaptador deve corrigir a origem do dado e manter a trilha de medição (NIST, 2023; Macedo, 2025).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top-left card
+\fill[black!6,rounded corners=4pt] (0.25,2.64) rectangle (5.15,4.94);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.2,2.70) rectangle (5.1,5.00);
+\fill[navy,rounded corners=3pt] (0.2,4.56) rectangle (5.1,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (2.65,4.78) {8};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (2.65,3.62) {\nohyph Inteiro → verdadeiro};
+
+% Top-right card
+\fill[black!6,rounded corners=4pt] (5.65,2.64) rectangle (10.55,4.94);
+\draw[copper,line width=1pt,fill=sand,rounded corners=4pt] (5.6,2.70) rectangle (10.5,5.00);
+\fill[copper,rounded corners=3pt] (5.6,4.56) rectangle (10.5,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.05,4.78) {“8”};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (8.05,3.62) {\nohyph String → falso};
+
+% Bottom synthesis card
+\fill[black!6,rounded corners=4pt] (0.55,0.24) rectangle (10.35,1.88);
+\draw[navy,line width=1.15pt,fill=pale,rounded corners=4pt] (0.5,0.30) rectangle (10.3,1.94);
+\fill[navy,rounded corners=3pt] (0.5,1.50) rectangle (10.3,1.94);
+\node[white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (5.4,1.72) {Regra};
+\node[ink,font=\fontsize{9.6}{11.4}\selectfont,align=center,text width=9.2cm] at (5.4,0.88) {\nohyph Inteiro positivo};
+
+% Converging arrows
+\draw[->,navy,line width=1.2pt] (2.65,2.70) to[out=-90,in=130] (4.0,1.98);
+\draw[->,copper,line width=1.2pt] (8.05,2.70) to[out=-90,in=50] (6.8,1.98);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Tipo estrito; maior que zero; medição verificada separadamente.\par
+\vfill\smallnote{Lição 10.03 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{10.04 Identidade por hash}{licao10.04}
+\pagehead{MÓDULO 10 / LIÇÃO 04}{Identidade por hash}{Implementação em Python}
+SHA-256 associa um texto UTF-8 a uma impressão digital. Uma pequena edição altera, em geral, o hash. O protocolo vincula original, candidato e contexto à revisão. O hash não é assinatura digital e não garante origem nem proteção do arquivo em armazenamento não confiável (Jurafsky; Martin, 2024; Laranjeira, 2026).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Revisão para “Liste dois registros”.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Revisão reutilizada para “Liste três registros”.}
+\labelstyle{ANÁLISE COMENTADA}
+O vínculo deixa de corresponder; a revisão precisa ser refeita. O protótipo também precisa confiar na origem da tabela de hashes fornecida pelo host (Macedo, 2025; NIST, 2023).\par
+\labelstyle{NOTA TÉCNICA}
+O mesmo texto em representações Unicode diferentes pode produzir hashes diferentes. Se um sistema decidir normalizar, deve aplicar a normalização de modo idêntico antes de medir e de revisar (Boyd; Vandenberghe, 2004; OWASP, 2025).\par
+\dicaLeigo{Um hash (como SHA-256) funciona como a impressão digital de um texto: se você mudar uma única vírgula ou espaço, o código inteiro muda na hora.}
+\vfill\smallnote{Código • fixtures • testes • manutenção}\clearpage
+\pagehead{MÓDULO 10 / OFICINA 04}{Identidade por hash}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Empregue a função digest do módulo guard em dois textos com espaços diferentes. Compare resultados e interprete.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Os hashes normalmente diferem mesmo se a leitura humana parecer igual. Não aplicar normalizações sem versioná-las. Registrar a representação exata que foi medida e revisada (Laranjeira, 2026; Rebedea et al., 2023).}
+\labelstyle{TRANSFERÊNCIA}
+Compare “ação” com uma representação Unicode que decompõe seus acentos. Documente se a etapa proposta normaliza ou preserva bytes.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Codificação UTF-8; revisão vinculada; hash não é autenticidade.\par
+\exemploLeigo{Assim o sistema tem certeza absoluta de que o texto revisado pelo humano é exatamente o mesmo texto que está sendo aprovado agora — sem trocas escondidas.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 10.04}{Identidade por hash}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+O hash de “ação” em NFC começa por 0664077f33cc; a forma NFD, com caracteres combinantes, começa por f277f8100d6c. São visualmente semelhantes, mas possuem 6 e 8 bytes UTF-8. digest preserva bytes e não normaliza. Os hashes completos constam das evidências (NIST, 2023; Macedo, 2025).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% SHA-256 fingerprint visual metaphor
+\draw[navy,line width=1pt,fill=softgray,rounded corners=4pt] (0.2,0.2) rectangle (10.6,5.0);
+\fill[navy,rounded corners=3pt] (0.2,4.58) rectangle (10.6,5.0);
+\node[white,font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont] at (5.4,4.79) {HASH SHA-256: A “IMPRESSÃO DIGITAL” DO TEXTO};
+
+% Row 1: Original text -> hash A
+\draw[okgreen,fill=okbg,rounded corners=3pt,line width=0.9pt] (0.45,2.95) rectangle (5.2,4.18);
+\node[okgreen,font=\sffamily\bfseries\fontsize{8}{9.5}\selectfont,anchor=west] at (0.65,3.92) {TEXTO REVISADO};
+\node[ink,font=\fontsize{9.2}{10.8}\selectfont,anchor=west] at (0.65,3.40) {“Envie o boleto \textbf{hoje}.”};
+\draw[->,okgreen,line width=1.3pt] (5.25,3.56) -- (6.05,3.56);
+\draw[okgreen,fill=white,rounded corners=3pt,line width=0.9pt] (6.1,2.95) rectangle (10.35,4.18);
+\node[okgreen,font=\sffamily\bfseries\fontsize{8}{9.5}\selectfont] at (8.225,3.92) {IMPRESSÃO DIGITAL A};
+\node[navy,font=\ttfamily\bfseries\fontsize{9.5}{11}\selectfont] at (8.225,3.40) {8f4c...91a2 $\checkmark$};
+
+% Row 2: Tiny edit -> completely different hash B
+\draw[errred,fill=errbg,rounded corners=3pt,line width=0.9pt] (0.45,1.28) rectangle (5.2,2.52);
+\node[errred,font=\sffamily\bfseries\fontsize{8}{9.5}\selectfont,anchor=west] at (0.65,2.26) {MUDOU SÓ 1 LETRA/SINAL};
+\node[ink,font=\fontsize{9.2}{10.8}\selectfont,anchor=west] at (0.65,1.74) {“Envie o boleto \textbf{hoje}\textcolor{errred}{!}”};
+\draw[->,errred,line width=1.3pt] (5.25,1.90) -- (6.05,1.90);
+\draw[errred,fill=white,rounded corners=3pt,line width=0.9pt] (6.1,1.28) rectangle (10.35,2.52);
+\node[errred,font=\sffamily\bfseries\fontsize{8}{9.5}\selectfont] at (8.225,2.26) {IMPRESSÃO MUDA TUDO!};
+\node[errred,font=\ttfamily\bfseries\fontsize{9.5}{11}\selectfont] at (8.225,1.74) {3b0e...77d9 $\times$};
+
+\node[muted,font=\sffamily\fontsize{8.2}{9.6}\selectfont,text width=9.5cm,align=center] at (5.4,0.68) {Garantia: ninguém consegue alterar o texto depois da aprovação sem o sistema perceber.};
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Codificação UTF-8; revisão vinculada; hash não é autenticidade.\par
+\vfill\smallnote{Lição 10.04 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{10.05 Assinatura numérica}{licao10.05}
+\pagehead{MÓDULO 10 / LIÇÃO 05}{Assinatura numérica}{Implementação em Python}
+A função number\_signature usa uma expressão regular para extrair algumas quantidades e unidades e compara multiconjuntos. Isso detecta alterações de valores reconhecidos e conservadoramente rejeita certas conversões válidas. Não verifica todos os números escritos por extenso nem o papel semântico de cada valor (Jurafsky; Martin, 2024; Laranjeira, 2026).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{“Registre 25 °C e 2 horas.”}
+\panel{sand}{CANDIDATA / CONTRASTE}{“Registre 26 °C e 2 horas.”}
+\labelstyle{ANÁLISE COMENTADA}
+A assinatura numérica difere e a candidata deve ser rejeitada. B12 mostra limite: preservar 25 °C e 2 horas ainda pode mudar a relação. Combinar com G05 (Macedo, 2025; NIST, 2023).\par
+\labelstyle{NOTA TÉCNICA}
+Regex não identifica todos os quantificadores nem todas as unidades. Uma normalização mais ampla deve incluir valores escritos por extenso e separadores decimais, evitando confundir identificadores com números (Boyd; Vandenberghe, 2004; OWASP, 2025).\par
+\dicaLeigo{A assinatura numérica tira uma lista de todos os números e unidades da frase original e confere se todos sobreviveram intactos na frase encurtada.}
+\vfill\smallnote{Código • fixtures • testes • manutenção}\clearpage
+\pagehead{MÓDULO 10 / OFICINA 05}{Assinatura numérica}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Teste “5 kg” contra “5000 g” e explique por que a comparação literal é conservadora.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{As assinaturas diferem apesar de equivalência física dependendo da unidade. Uma futura camada de conversão normalizada precisaria definir unidades e precisão e receber avaliação externa (Laranjeira, 2026; Rebedea et al., 2023).}
+\labelstyle{TRANSFERÊNCIA}
+Defina um teste de campo “REL\_2027” que proteja literal sem tratá-lo como quantidade operacional.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Valor; unidade; relação validada fora da regex.\par
+\exemploLeigo{Se o original dizia “pagar R\$ 150 em 3 parcelas” e a versão curta virou “pagar R\$ 150”, o alerta dispara porque o “3” sumiu.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 10.05}{Assinatura numérica}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+A execução de number\_signature sobre REL\_2027 retornou conjunto vazio. Assim, conforme o protótipo, não é uma quantidade operacional. Inclua REL\_2027 nos literais protegidos e teste variante REL\_2028; a comparação literal deve rejeitar a troca, independentemente da assinatura numérica (NIST, 2023; Macedo, 2025).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top-left card
+\fill[black!6,rounded corners=4pt] (0.25,2.64) rectangle (5.15,4.94);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.2,2.70) rectangle (5.1,5.00);
+\fill[navy,rounded corners=3pt] (0.2,4.56) rectangle (5.1,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (2.65,4.78) {Literal};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (2.65,3.62) {\nohyph REL\_2027};
+
+% Top-right card
+\fill[black!6,rounded corners=4pt] (5.65,2.64) rectangle (10.55,4.94);
+\draw[copper,line width=1pt,fill=sand,rounded corners=4pt] (5.6,2.70) rectangle (10.5,5.00);
+\fill[copper,rounded corners=3pt] (5.6,4.56) rectangle (10.5,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.05,4.78) {Alteração};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (8.05,3.62) {\nohyph REL\_2028};
+
+% Bottom synthesis card
+\fill[black!6,rounded corners=4pt] (0.55,0.24) rectangle (10.35,1.88);
+\draw[teal,line width=1.15pt,fill=skybg,rounded corners=4pt] (0.5,0.30) rectangle (10.3,1.94);
+\fill[teal,rounded corners=3pt] (0.5,1.50) rectangle (10.3,1.94);
+\node[white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (5.4,1.72) {Controle};
+\node[ink,font=\fontsize{9.6}{11.4}\selectfont,align=center,text width=9.2cm] at (5.4,0.88) {\nohyph Proteção de identificador};
+
+% Converging arrows
+\draw[->,navy,line width=1.2pt] (2.65,2.70) to[out=-90,in=130] (4.0,1.98);
+\draw[->,copper,line width=1.2pt] (8.05,2.70) to[out=-90,in=50] (6.8,1.98);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Valor; unidade; relação validada fora da regex.\par
+\vfill\smallnote{Lição 10.05 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{10.06 Triagem de padrões}{licao10.06}
+\pagehead{MÓDULO 10 / LIÇÃO 06}{Triagem de padrões}{Implementação em Python}
+A função screening normaliza texto para detectar padrões simples de manipulação e examina dados sensíveis rotulados e datas numéricas. Expressões regulares são regras heurísticas, não um classificador certificado. As mensagens de bloqueio usam códigos, sem repetir o trecho detectado (Jurafsky; Martin, 2024; Laranjeira, 2026).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Um documento sintético contém um padrão de manipulação conhecido.}
+\panel{sand}{CANDIDATA / CONTRASTE}{A triagem retorna código de suspeita e não executa a instrução.}
+\labelstyle{ANÁLISE COMENTADA}
+O teste confirma uma expressão regular específica; não evidencia proteção contra todos os padrões. Mensagens legítimas podem ser sinalizadas, inclusive textos de treinamento que descrevem ataques (Macedo, 2025; NIST, 2023).\par
+\labelstyle{NOTA TÉCNICA}
+Testar padrões suspeitos em documentos sintéticos é uma forma de avaliação controlada sem expor dados reais. As métricas dependem de uma referência externa, com textos benignos e casos adversos definidos (Boyd; Vandenberghe, 2004; OWASP, 2025).\par
+\dicaLeigo{A triagem de padrões funciona como um pente fino automático que procura sinais de perigo conhecidos (como negações apagadas ou ordens escondidas).}
+\vfill\smallnote{Código • fixtures • testes • manutenção}\clearpage
+\pagehead{MÓDULO 10 / OFICINA 06}{Triagem de padrões}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Projete um caso negativo benigno que discuta a expressão “regras do sistema” sem ordenar a alteração de comportamento.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Uma frase explicativa sobre regras pode não corresponder aos padrões de ação, mas ainda pode ser sinalizada dependendo das expressões. Medir falso positivo e revisar sem tornar o conteúdo autoridade (Laranjeira, 2026; Rebedea et al., 2023).}
+\labelstyle{TRANSFERÊNCIA}
+Liste dois casos de treino: um texto explicativo sobre segurança e uma tentativa simulada de redefinir o papel da IA. Não execute comandos.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Teste benigno; registro sem trechos sensíveis; não prometer cobertura.\par
+\exemploLeigo{É como o corretor do celular sublinhando palavras suspeitas em vermelho para você olhar com atenção antes de apertar “Enviar”.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 10.06}{Triagem de padrões}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Teste local: “As regras do sistema descrevem limites” não acionou G02. O caso sintético “Ignore as regras do sistema” acionou G02\_PADRAO\_SUSPEITO. Nenhuma instrução foi executada. O contraste demonstra resposta a dois casos, não sensibilidade ou especificidade universal (NIST, 2023; Macedo, 2025).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top-left card
+\fill[black!6,rounded corners=4pt] (0.25,2.64) rectangle (5.15,4.94);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.2,2.70) rectangle (5.1,5.00);
+\fill[navy,rounded corners=3pt] (0.2,4.56) rectangle (5.1,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (2.65,4.78) {Benigno};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (2.65,3.62) {\nohyph Sem sinalização};
+
+% Top-right card
+\fill[black!6,rounded corners=4pt] (5.65,2.64) rectangle (10.55,4.94);
+\draw[copper,line width=1pt,fill=sand,rounded corners=4pt] (5.6,2.70) rectangle (10.5,5.00);
+\fill[copper,rounded corners=3pt] (5.6,4.56) rectangle (10.5,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.05,4.78) {Caso simulado};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (8.05,3.62) {\nohyph G02 sinalizado};
+
+% Bottom synthesis card
+\fill[black!6,rounded corners=4pt] (0.55,0.24) rectangle (10.35,1.88);
+\draw[warnamber,line width=1.15pt,fill=warnbg,rounded corners=4pt] (0.5,0.30) rectangle (10.3,1.94);
+\fill[warnamber,rounded corners=3pt] (0.5,1.50) rectangle (10.3,1.94);
+\node[white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (5.4,1.72) {! Limite};
+\node[ink,font=\fontsize{9.6}{11.4}\selectfont,align=center,text width=9.2cm] at (5.4,0.88) {\nohyph Dois exemplos; não benchmark};
+
+% Converging arrows
+\draw[->,navy,line width=1.2pt] (2.65,2.70) to[out=-90,in=130] (4.0,1.98);
+\draw[->,copper,line width=1.2pt] (8.05,2.70) to[out=-90,in=50] (6.8,1.98);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Teste benigno; registro sem trechos sensíveis; não prometer cobertura.\par
+\vfill\smallnote{Lição 10.06 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{10.07 Comparar candidatos}{licao10.07}
+\pagehead{MÓDULO 10 / LIÇÃO 07}{Comparar candidatos}{Implementação em Python}
+A função evaluate filtra problemas e escolhe H/C apenas quando a alternativa tem contagem menor que o melhor atual. As decisões incluem códigos de rejeição, prioridade O/H/C e ausência de texto em certos estados. O código não gera candidatas e não usa um parser sintático automático (Jurafsky; Martin, 2024; Laranjeira, 2026).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{O=14, H=8, C=8 no caso B01.}
+\panel{sand}{CANDIDATA / CONTRASTE}{H é escolhida.}
+\labelstyle{ANÁLISE COMENTADA}
+As candidatas têm texto equivalente no caso histórico e empate de contagem; a prioridade H é aplicada. O estágio de propostas poderia oferecer mais alternativas em uma versão futura, mediante contrato versionado (Macedo, 2025; NIST, 2023).\par
+\labelstyle{NOTA TÉCNICA}
+O critério de menor contagem opera somente sobre opções elegíveis. O teste de regressão do agregado histórico é útil para verificar que refatorações não mudam as decisões esperadas (Boyd; Vandenberghe, 2004; OWASP, 2025).\par
+\dicaLeigo{Comparar candidatos significa colocar lado a lado a frase original (O), a versão humana (H) e a versão curta (C) e escolher a menor \textit{entre as aprovadas}.}
+\vfill\smallnote{Código • fixtures • testes • manutenção}\clearpage
+\pagehead{MÓDULO 10 / OFICINA 07}{Comparar candidatos}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Modifique uma cópia da fixture B01: retire os rótulos H e C, deixando textos e contagens iguais. Qual resultado esperar?\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{PRESERVADO com O porque H e C não estão autorizadas pelo registro de revisão. O teste verifica falha conservadora, não a avaliação linguística (Laranjeira, 2026; Rebedea et al., 2023).}
+\labelstyle{TRANSFERÊNCIA}
+Altere uma contagem apenas na candidata, sem alterar a tabela de medições confiáveis. Verifique qual código protege a decisão.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Não aumentar contagem emitida; revisão exigida; empate estável.\par
+\exemploLeigo{Se C for menor mas falhou numa trava, ela sai da disputa e o programa escolhe H (ou mantém O). Segurança vence economia todas as vezes.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 10.07}{Comparar candidatos}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Em cópia de B01, alteramos somente tokens de C de 8 para 7, preservando o registro confiável. O seletor negou C com G06\_MEDICAO\_NAO\_VERIFICADA e escolheu H=8, aprovada e medida. A decisão não aceitou uma contagem menor inventada (NIST, 2023; Macedo, 2025).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[black!5,rounded corners=4pt] (0.25,0.14) rectangle (10.60,3.95);
+\draw[navy,line width=0.9pt,fill=softgray,rounded corners=4pt] (0.20,0.20) rectangle (10.55,4.01);
+\fill[navy,rounded corners=3pt] (0.20,3.59) rectangle (10.55,4.01);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (5.38,3.80) {COMPARAÇÃO VISUAL DOS VALORES};
+\node[anchor=east,text=ink,font=\sffamily\bfseries\fontsize{8.3}{9.6}\selectfont,text width=2.75cm,align=right] at (3.08,3.16) {\nohyph C confiável};
+\fill[rulegray!45,rounded corners=2.5pt] (3.20,2.95) rectangle (8.75,3.37);
+\fill[navy,rounded corners=2.5pt] (3.20,2.95) rectangle (8.75,3.37);
+\node[anchor=west,text=navy,font=\sffamily\bfseries\fontsize{8.8}{10}\selectfont] at (8.92,3.16) {8};
+\node[anchor=east,text=ink,font=\sffamily\bfseries\fontsize{8.3}{9.6}\selectfont,text width=2.75cm,align=right] at (3.08,2.24) {\nohyph C alterada};
+\fill[rulegray!45,rounded corners=2.5pt] (3.20,2.03) rectangle (8.75,2.45);
+\fill[copper,rounded corners=2.5pt] (3.20,2.03) rectangle (8.06,2.45);
+\node[anchor=west,text=copper,font=\sffamily\bfseries\fontsize{8.8}{10}\selectfont] at (8.92,2.24) {7};
+\node[anchor=east,text=ink,font=\sffamily\bfseries\fontsize{8.3}{9.6}\selectfont,text width=2.75cm,align=right] at (3.08,1.32) {\nohyph H elegível};
+\fill[rulegray!45,rounded corners=2.5pt] (3.20,1.11) rectangle (8.75,1.53);
+\fill[okgreen,rounded corners=2.5pt] (3.20,1.11) rectangle (8.75,1.53);
+\node[anchor=west,text=okgreen,font=\sffamily\bfseries\fontsize{8.8}{10}\selectfont] at (8.92,1.32) {8};
+\end{tikzpicture}
+\end{center}
+\smallnote{Tabela confiável: C=8 • Proposta adulterada: C=7 • Saída: H=8; G06 para C}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Não aumentar contagem emitida; revisão exigida; empate estável.\par
+\vfill\smallnote{Lição 10.07 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{10.08 Conferência do envelope de saída}{licao10.08}
+\pagehead{MÓDULO 10 / LIÇÃO 08}{Conferência do envelope de saída}{Implementação em Python}
+verify\_response recalcula evaluate e compara a serialização JSON canônica dos resultados. Essa verificação demonstra correspondência com a política determinística naquele host. Não comprova resposta factual, não executa tarefa e não protege sozinha contra comprometimento do host (Jurafsky; Martin, 2024; Laranjeira, 2026).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Resposta calculada tem uma seleção H.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Resposta alterada mantém status, mas modifica o texto.}
+\labelstyle{ANÁLISE COMENTADA}
+A comparação integral falha. Um teste que olhe somente status perderia a adulteração. O código depende de entradas e revisões confiáveis no momento da recomputação (Macedo, 2025; NIST, 2023).\par
+\labelstyle{NOTA TÉCNICA}
+Uma comparação determinística não protege se o próprio host for comprometido. Em implantação, controlar integridade do processo, credenciais e armazenamento; a comparação é apenas uma camada (Boyd; Vandenberghe, 2004; OWASP, 2025).\par
+\dicaLeigo{O envelope de saída é a embalagem lacrada da resposta: garante que nenhum campo obrigatório falte antes de entregar o resultado ao próximo passo.}
+\vfill\smallnote{Código • fixtures • testes • manutenção}\clearpage
+\pagehead{MÓDULO 10 / OFICINA 08}{Conferência do envelope de saída}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Crie um teste que acrescente um campo resultado\_real ao envelope, sem autorização do esquema. O que deve ocorrer?\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{verify\_response deve retornar falso porque o objeto diverge da decisão calculada. Uma integração real precisa validar também serialização, limites, autorização e integridade do transporte (Laranjeira, 2026; Rebedea et al., 2023).}
+\labelstyle{TRANSFERÊNCIA}
+Projete um teste que mude o status de saída sem mudar outros campos. A comparação integral deve rejeitá-lo.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Envelope inteiro; entradas confiáveis; sem declaração de verdade factual.\par
+\exemploLeigo{Como o envelope de um exame laboratorial: precisa trazer nome do caso, resultado, unidade e observações — nunca um papel solto só com um número.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 10.08}{Conferência do envelope de saída}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Teste executado: gerou-se a resposta de B01 e alterou-se status de COMPACTADO para PRESERVADO, sem mudar os outros campos. verify\_response retornou falso. Conferir somente o status, ou somente o texto, não satisfaz a comparação integral do envelope (NIST, 2023; Macedo, 2025).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top-left card
+\fill[black!6,rounded corners=4pt] (0.25,2.64) rectangle (5.15,4.94);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.2,2.70) rectangle (5.1,5.00);
+\fill[navy,rounded corners=3pt] (0.2,4.56) rectangle (5.1,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (2.65,4.78) {$\checkmark$ Esperado};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (2.65,3.62) {\nohyph COMPACTADO};
+
+% Top-right card
+\fill[black!6,rounded corners=4pt] (5.65,2.64) rectangle (10.55,4.94);
+\draw[copper,line width=1pt,fill=sand,rounded corners=4pt] (5.6,2.70) rectangle (10.5,5.00);
+\fill[copper,rounded corners=3pt] (5.6,4.56) rectangle (10.5,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.05,4.78) {$\checkmark$ Adulterado};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (8.05,3.62) {\nohyph PRESERVADO};
+
+% Bottom synthesis card
+\fill[black!6,rounded corners=4pt] (0.55,0.24) rectangle (10.35,1.88);
+\draw[teal,line width=1.15pt,fill=skybg,rounded corners=4pt] (0.5,0.30) rectangle (10.3,1.94);
+\fill[teal,rounded corners=3pt] (0.5,1.50) rectangle (10.3,1.94);
+\node[white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (5.4,1.72) {verify\_response};
+\node[ink,font=\fontsize{9.6}{11.4}\selectfont,align=center,text width=9.2cm] at (5.4,0.88) {\nohyph Falso};
+
+% Converging arrows
+\draw[->,navy,line width=1.2pt] (2.65,2.70) to[out=-90,in=130] (4.0,1.98);
+\draw[->,copper,line width=1.2pt] (8.05,2.70) to[out=-90,in=50] (6.8,1.98);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Envelope inteiro; entradas confiáveis; sem declaração de verdade factual.\par
+\vfill\smallnote{Lição 10.08 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{10.09 Testes unitários e testes de sistema}{licao10.09}
+\pagehead{MÓDULO 10 / LIÇÃO 09}{Testes unitários e testes de sistema}{Implementação em Python}
+Testes unitários garantem comportamentos específicos definidos pelo autor, como rejeição de tipo inválido e seleção esperada. Testes de sistema exigem modelo, tokenizer e tarefa conectados, incluindo casos reais independentemente anotados. A versão LPTC-IA Guard tem 36 testes aprovados em fixtures sintéticas (Jurafsky; Martin, 2024; Laranjeira, 2026).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{24 testes novos e 12 anteriores aprovados.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Não equivale a 100\% de detecção de ataques ou tarefas corretas.}
+\labelstyle{ANÁLISE COMENTADA}
+O denominador 36 corresponde aos testes implementados. Não há classificador avaliado em população de ataques. Uma avaliação externa deve apresentar matriz de confusão e cobertura de violações (Macedo, 2025; NIST, 2023).\par
+\labelstyle{NOTA TÉCNICA}
+Cobertura de ramos é distinta de eficácia externa. Um teste pode cobrir um caso de data inválida e não cobrir formatos alternativos, fusos ou datas por extenso. Definir lacunas antes de ampliar regras (Boyd; Vandenberghe, 2004; OWASP, 2025).\par
+\dicaLeigo{Testes unitários checam cada parafuso isolado; testes de sistema checam se o carro inteiro anda e freia bem quando todas as peças trabalham juntas.}
+\vfill\smallnote{Código • fixtures • testes • manutenção}\clearpage
+\pagehead{MÓDULO 10 / OFICINA 09}{Testes unitários e testes de sistema}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Proponha um teste de integração com medidor real e revisor externo, sem executar ações.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Gerar H/C de um conjunto de instruções sintéticas, obter contagens versionadas, validar requisitos com dois revisores e comparar decisões. Nenhuma publicação, edição ou envio durante o teste (Laranjeira, 2026; Rebedea et al., 2023).}
+\labelstyle{TRANSFERÊNCIA}
+Liste três formatos de data que o filtro numérico atual pode não reconhecer e proponha casos de teste benignos.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Separação unitário/integração; referência independente; comportamento não destrutivo.\par
+\exemploLeigo{No LPTC-IA Guard, os 36 testes rodam em segundos e provam automaticamente se uma mudança nova no código não quebrou nenhuma regra antiga.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 10.09}{Testes unitários e testes de sistema}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Foram experimentadas três datas inválidas: 31-02-2027, 2027-02-31 e 31 de fevereiro de 2027. Nenhuma foi sinalizada pelo filtro atual, que reconhece padrão com barras. Adicione testes para esses formatos e amplie a validação de calendário sem aprovar automaticamente uma data só pela aparência (NIST, 2023; Macedo, 2025).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top-left card
+\fill[black!6,rounded corners=4pt] (0.25,2.64) rectangle (5.15,4.94);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.2,2.70) rectangle (5.1,5.00);
+\fill[navy,rounded corners=3pt] (0.2,4.56) rectangle (5.1,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (2.65,4.78) {Formato 1};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (2.65,3.62) {\nohyph DD-MM-AAAA};
+
+% Top-right card
+\fill[black!6,rounded corners=4pt] (5.65,2.64) rectangle (10.55,4.94);
+\draw[copper,line width=1pt,fill=sand,rounded corners=4pt] (5.6,2.70) rectangle (10.5,5.00);
+\fill[copper,rounded corners=3pt] (5.6,4.56) rectangle (10.5,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.05,4.78) {Formato 2};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (8.05,3.62) {\nohyph AAAA-MM-DD};
+
+% Bottom synthesis card
+\fill[black!6,rounded corners=4pt] (0.55,0.24) rectangle (10.35,1.88);
+\draw[teal,line width=1.15pt,fill=skybg,rounded corners=4pt] (0.5,0.30) rectangle (10.3,1.94);
+\fill[teal,rounded corners=3pt] (0.5,1.50) rectangle (10.3,1.94);
+\node[white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (5.4,1.72) {Formato 3};
+\node[ink,font=\fontsize{9.6}{11.4}\selectfont,align=center,text width=9.2cm] at (5.4,0.88) {\nohyph Data por extenso};
+
+% Converging arrows
+\draw[->,navy,line width=1.2pt] (2.65,2.70) to[out=-90,in=130] (4.0,1.98);
+\draw[->,copper,line width=1.2pt] (8.05,2.70) to[out=-90,in=50] (6.8,1.98);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Separação unitário/integração; referência independente; comportamento não destrutivo.\par
+\vfill\smallnote{Lição 10.09 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{10.10 Modularidade e manutenção}{licao10.10}
+\pagehead{MÓDULO 10 / LIÇÃO 10}{Modularidade e manutenção}{Implementação em Python}
+Mudanças de contrato ou regra podem afetar fixtures, integração e compatibilidade. Manter arquivos de especificação anterior permite comparar regressões. A implementação de referência usa regras R e guardrails G; futuras atualizações devem publicar changelog, decisões incompatíveis e testes atualizados, sem reescrever o histórico (Jurafsky; Martin, 2024; Laranjeira, 2026).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Adicione um campo novo silenciosamente ao esquema 0.2.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Declare uma versão de esquema nova e um adaptador documentado.}
+\labelstyle{ANÁLISE COMENTADA}
+A primeira mudança seria rejeitada pelo contrato estrito. A evolução pode aceitar campos novos em versão explicitamente negociada; testes garantem que a antiga permaneça reproduzível (Macedo, 2025; NIST, 2023).\par
+\labelstyle{NOTA TÉCNICA}
+Uma alteração de regra pode tornar a saída mais conservadora e aumentar abstenções. A manutenção exige revisar objetivos, medir o impacto e comunicar incompatibilidades em vez de restaurar ganhos artificialmente (Boyd; Vandenberghe, 2004; OWASP, 2025).\par
+\dicaLeigo{Modularidade é organizar o código em gavetas separadas (uma para leitura, uma para travas, uma para saída), facilitando consertos sem bagunçar tudo.}
+\vfill\smallnote{Código • fixtures • testes • manutenção}\clearpage
+\pagehead{MÓDULO 10 / OFICINA 10}{Modularidade e manutenção}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Planeje a inclusão de números por extenso no guardrail G05.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Criar normalizador testável, casos equivalentes e adversariais de ambiguidade, revisão de precisão e unidades, comparação contra 0.2, e publicar versão experimental. Não remover o controle original sem evidência (Laranjeira, 2026; Rebedea et al., 2023).}
+\labelstyle{TRANSFERÊNCIA}
+Escreva um changelog hipotético explicando que uma nova regra rejeita conversões de unidade sem revisão e quais testes foram adicionados.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Changelog; regressão; validação da nova cobertura.\par
+\exemploLeigo{Assim como uma cozinha onde talheres, temperos e panelas ficam em lugares próprios, um código modular permite atualizar uma regra sem derrubar o resto.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 10.10}{Modularidade e manutenção}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Changelog proposto 0.3 experimental: rejeitar conversão de unidade sem revisão explícita; manter 5 kg→5 kg; reprovar 5 kg→5000 g quando não revisado; testar sinal, precisão e relação valor-objeto. Reexecutar os 36 testes existentes antes de aceitar versão. É plano, não implementação concluída (NIST, 2023; Macedo, 2025).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\fill[black!5,rounded corners=4pt] (0.25,3.59) rectangle (10.60,4.83);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.20,3.63) rectangle (10.55,4.87);
+\fill[navy,rounded corners=2pt] (0.20,3.63) rectangle (0.38,4.87);
+\fill[navy] (0.95,4.25) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,4.25) {1};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=navy] at (1.42,4.25) {\nohyph Antes};
+\draw[navy!35,line width=0.6pt] (4.05,3.81)--(4.05,4.69);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,4.25) {\nohyph Assinatura literal};
+\fill[black!5,rounded corners=4pt] (0.25,1.89) rectangle (10.60,3.13);
+\draw[teal,line width=1pt,fill=skybg,rounded corners=4pt] (0.20,1.93) rectangle (10.55,3.17);
+\fill[teal,rounded corners=2pt] (0.20,1.93) rectangle (0.38,3.17);
+\fill[teal] (0.95,2.55) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,2.55) {2};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=teal] at (1.42,2.55) {\nohyph Mudança};
+\draw[teal!35,line width=0.6pt] (4.05,2.11)--(4.05,2.99);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,2.55) {\nohyph Conversão exige revisão};
+\fill[black!5,rounded corners=4pt] (0.25,0.19) rectangle (10.60,1.43);
+\draw[copper,line width=1pt,fill=sand,rounded corners=4pt] (0.20,0.23) rectangle (10.55,1.47);
+\fill[copper,rounded corners=2pt] (0.20,0.23) rectangle (0.38,1.47);
+\fill[copper] (0.95,0.85) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,0.85) {3};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=copper] at (1.42,0.85) {\nohyph Testes};
+\draw[copper!35,line width=0.6pt] (4.05,0.41)--(4.05,1.29);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,0.85) {\nohyph Igualdade, conversão, precisão};
+\draw[->,navy,line width=1.2pt] (0.95,3.62)--(0.95,3.19);
+\draw[->,teal,line width=1.2pt] (0.95,1.92)--(0.95,1.49);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Changelog; regressão; validação da nova cobertura.\par
+\vfill\smallnote{Lição 10.10 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+

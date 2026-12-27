@@ -1,0 +1,34 @@
+\renewcommand{\runmod}{APÊNDICES}
+\hypertarget{apA}{}\pdfbookmark[0]{Apêndice A - Corpus histórico}{apa}
+\pagehead{APÊNDICE A}{Dados do piloto}{piloto inicial LPTC-IA e reaplicação LPTC-IA Guard}
+\smallnote{36 contagens observadas em 26/12/2026; tokenizer público OpenAI, família apresentada como GPT-6.x, GPT-5.x, o1, o3; versão interna não identificada. Medidas congeladas.}
+\begin{center}
+\fontsize{10}{12}\selectfont
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule Caso & O & H & C & I & Decisão\\ \midrule
+B01 & 14 & 8 & 8 & 8 & Compactado \\
+B02 & 13 & 10 & 10 & 10 & Compactado \\
+B03 & 13 & 12 & 11 & 11 & Compactado \\
+B04 & 12 & 12 & 11 & 12 & Preservado \\
+B05 & 16 & 11 & 8 & 11 & Compactado \\
+B06 & 15 & 15 & 11 & 11 & Compactado \\
+B07 & 19 & 17 & 16 & 16 & Compactado \\
+B08 & 10 & 8 & 9 & 8 & Compactado \\
+B09 & 10 & 8 & 9 & 8 & Compactado \\
+B10 & 19 & 19 & 17 & 17 & Compactado \\
+B11 & 7 & 7 & 8 & 7 & Esclarecer \\
+B12 & 17 & 17 & 11 & 17 & Preservado \\
+\midrule \textbf{Total} & \textbf{165} & \textbf{144} & \textbf{129} & \textbf{136} & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\smallnote{I inclui O=7 do caso B11 apenas na soma histórica; LPTC-IA Guard não emite texto nesse caso. C inclui quatro candidatas rejeitadas, não é saída válida. Fonte: corpus e resultados do protótipo.}
+\labelstyle{COMPARAÇÃO AGREGADA}
+\begin{tikzpicture}[x=.042cm,y=.48cm]
+\foreach \val/\lab/\y/\col in {165/Original/3/muted,144/Perfil H/2/teal,129/C sem filtro/1/copper,136/Seleção I/0/navy}{
+\fill[\col] (0,\y) rectangle (\val,\y+.62);
+\node[anchor=east,font=\sffamily\scriptsize] at (-2,\y+.31) {\lab};
+\node[anchor=west,font=\sffamily\bfseries\scriptsize] at (\val+2,\y+.31){\val};}
+\end{tikzpicture}
+\smallnote{Tokens de entrada textual; não inclui custo do guardrail, chamadas ou metadados de API.}
+\clearpage

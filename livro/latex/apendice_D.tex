@@ -1,0 +1,89 @@
+% Apêndice D — Formalização Matemática e Protocolo Experimental (Nível PhD)
+\renewcommand{\runmod}{APÊNDICE D • FORMALIZAÇÃO}
+\hypertarget{apD}{}\pdfbookmark[0]{Apêndice D - Formalização matemática e protocolo experimental}{apd}
+
+% ==================== PÁGINA D.1: FORMULAÇÃO MATEMÁTICA ====================
+\pagehead{APÊNDICE D / 01}{Formalização matemática da LPTC-IA Guard}{Otimização condicionada, invariantes de admissibilidade e teorema fail-closed}
+{\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+Para fundamentar o método em pesquisa de pós-graduação e engenharia formal, definimos a arquitetura sobre o espaço de cadeias Unicode normalizadas $\Sigma^*$, com função de tokenização determinística $T_\tau : \Sigma^* \to \mathbb{N}_+$ associada a um tokenizador explícito $\tau$ (Sennrich; Haddow; Birch, 2016; Boyd; Vandenberghe, 2004).\par
+\labelstyle{1. PREDICADO DE ADMISSIBILIDADE E CONJUNTO ELEGÍVEL}
+Dada uma instrução original $O \in \Sigma^*$ e um conjunto finito de candidatas $\mathcal{C}(O) = \{O, H, C\}$, definimos os oito predicados de salvaguarda $G_1, \dots, G_8 : \Sigma^* \times \Sigma^* \to \{0, 1\}$ — esquema ($G_1$), fronteira instrução/dados ($G_2$), privacidade ($G_3$), resolução temporal ($G_4$), vínculo criptográfico ($G_5$), integridade da medição ($G_6$), abstenção ($G_7$) e envelope estruturado ($G_8$) (Macedo, 2025; OWASP, 2025). O predicado global de admissibilidade é a conjunção:
+\[
+\Phi(O, x) = \bigwedge_{k=1}^{8} G_k(O, x) \in \{0,1\}, \qquad \mathcal{A}(O) = \bigl\{x \in \mathcal{C}(O) : \Phi(O, x) = 1\bigr\}.
+\]
+\labelstyle{2. MINIMIZAÇÃO CONDICIONADA E ABSTENÇÃO}
+A função de seleção determinística $\mathcal{S}_\tau(O)$ retorna o estado de abstenção $\bot$ (\textit{Esclarecer} ou \textit{Bloqueado}) se $\mathcal{A}(O) = \emptyset$ ou $G_4(O, O) = 0$; caso contrário, resolve o problema discreto (Boyd; Vandenberghe, 2004):
+\[
+I^* = \mathcal{S}_\tau(O) = \arg\min_{x \in \mathcal{A}(O)} T_\tau(x),
+\]
+com desempate determinístico $O \succ H \succ C$ em favor da legibilidade humana quando $T_\tau(H) = T_\tau(C)$.\par
+\labelstyle{3. PROPRIEDADE FAIL-CLOSED (SEGURANÇA POR CONSTRUÇÃO)}
+\panel{pale}{PROPOSIÇÃO (INVARIÂNCIA FAIL-CLOSED)}{Para toda $O \in \Sigma^*$ e toda $x \in \mathcal{C}(O)$, se $x$ violar polaridade ($R_{04}$), assinatura quantitativa ($R_{05}$) ou integridade de hash ($G_5$), então $\Phi(O, x) = 0 \implies x \notin \mathcal{A}(O) \implies \mathcal{S}_\tau(O) \neq x$. Logo, nenhuma economia $\Delta T = T_\tau(O) - T_\tau(x) > 0$ pode induzir a seleção de candidata reprovada nas travas verificáveis (Macedo, 2025; NIST, 2023).}
+}
+\vfill\smallnote{Apêndice D • Formalização matemática e propriedade fail-closed}\clearpage
+
+% ==================== PÁGINA D.2: COMPLEXIDADE E CONVOLUÇÃO ====================
+\pagehead{APÊNDICE D / 02}{Complexidade computacional e convolução discreta}{Análise assintótica do motor determinístico e densidade local de modificadores}
+{\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+Em sistemas de IA em produção, a camada de salvaguardas não deve introduzir latência proibitiva nem depender de inferência estocástica opaca para checagens determinísticas (Jurafsky; Martin, 2024; Rebedea et al., 2023).\par
+\labelstyle{1. COMPLEXIDADE ASSINTÓTICA DO MOTOR LPTC-IA GUARD}
+Seja $n = |O| + |H| + |C|$ o comprimento total em bytes das três cadeias. Cada etapa determinística executa em tempo linear na entrada:
+\begin{center}
+\vspace{-4pt}
+\fontsize{8.3}{9.9}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{navy}\raggedright\arraybackslash}p{40mm}>{\color{teal}}p{20mm}X@{}}
+\toprule
+\textbf{Componente do motor} & \textbf{Tempo} & \textbf{Justificativa algorítmica}\\
+\midrule
+Esquema ($G_1, G_8$) & $O(1)$ & Verificação de chaves fixas e tipos escalares.\\[1.5pt]
+Hash SHA-256 ($G_5$) & $O(n)$ & Leitura sequencial única em blocos de 512 bits.\\[1.5pt]
+Assinatura numérica ($R_{05}$) & $O(n)$ & Varredura linear com autômato regular finito.\\[1.5pt]
+Polaridade ($R_{04}$) & $O(n)$ & Busca linear de operadores de negação e exceção.\\[1.5pt]
+Seleção $\arg\min_{x \in \mathcal{A}(O)} T_\tau$ & $O(1)$ & Comparação exata sobre no máximo 3 candidatas.\\
+\bottomrule
+\end{tabularx}
+\vspace{-4pt}
+\end{center}
+Assim, a complexidade total é $\Theta(n)$ em tempo e $O(n)$ em espaço auxiliar, com latência em frações de milissegundo (36 testes unitários executados em 0,004 s).\par
+\labelstyle{2. MODELO DISCRETO DE CONVOLUÇÃO PARA DENSIDADE CSSA}
+Seja $m \in \{0,1\}^L$ o vetor indicador de marcas adnominais redundantes em uma sentença de $L$ posições e $k = [1, 1, 1]$ o núcleo de janela $w = 3$. A convolução discreta válida mede a concentração local de modificadores candidatos à CSSA (Shannon, 1948; Cover; Thomas, 2006):
+\[
+(m * k)[j] = \sum_{u=0}^{w-1} m[j + u]\,k[u], \qquad j \in \{1, \dots, L - w + 1\}.
+\]
+Regiões com $(m * k)[j] \ge 2$ sinalizam alta redundância estrutural candidata à compressão, atuando como heurística de localização — nunca como prova suficiente de equivalência semântica.\par
+}
+\vfill\smallnote{Apêndice D • Complexidade linear $\Theta(n)$ e operador discreto de localização}\clearpage
+
+% ==================== PÁGINA D.3: PROTOCOLO EXPERIMENTAL PHD ====================
+\pagehead{APÊNDICE D / 03}{Protocolo experimental para validação independente}{Desenho amostral ($n \ge 120$), concordância $\kappa$, Wilcoxon e ablação}
+Os pilotos históricos documentados no Apêndice A ($n = 12$ no CSSA e $n = 12$ em B01–B12) demonstram viabilidade técnica, mas possuem baixo poder estatístico para generalização externa. Para validação científica de nível internacional (ACL, EMNLP, PROPOR ou STIL), estabelece-se o protocolo aberto abaixo:\par
+\labelstyle{1. DESENHO DO CORPUS ESTRATIFICADO ($n \ge 120$)}
+Coleta de no mínimo 120 instruções reais ou realistas em português brasileiro distribuídas equilibradamente em quatro domínios críticos (30 casos por domínio): (i) \textbf{escolar/pedagógico}, (ii) \textbf{administrativo/jurídico}, (iii) \textbf{clínico/informativo} e (iv) \textbf{técnico/científico}, incluindo 20\% de casos-limite propositais (ambiguidade temporal, negação aninhada e injeção de texto).\par
+\labelstyle{2. AVALIAÇÃO HUMANA DUPLO-CEGA E CONCORDÂNCIA}
+Dois ou mais linguistas independentes avaliam a equivalência semântica ($O \equiv H$, $O \equiv C$) sem acesso às contagens de tokens. Exige-se concordância interavaliadores medida pelo índice kappa de Cohen $\kappa \ge 0{,}80$ antes da consolidação do gabarito (Cohen, 1960).\par
+\labelstyle{3. TESTE PAREADO, INTERVALO DE CONFIANÇA E MULTI-TOKENIZADOR}
+Medição simultânea em pelo menos quatro tokenizadores públicos (famílias OpenAI, Gemini, Llama e Qwen) (Ahia et al., 2023). A hipótese nula $H_0 : \mathrm{mediana}(T_\tau(O) - T_\tau(I^*)) = 0$ é testada pelo teste pareado de postos sinalizados de Wilcoxon ($\alpha = 0{,}01$), acompanhado de intervalo de confiança por \textit{bootstrap} de 95\% (10.000 reamostragens) (Wilcoxon, 1945).\par
+\labelstyle{4. ABLAÇÃO CONTRA COMPRESSORES NEURAIS (LLMLINGUA-2)}
+Comparação direta no mesmo corpus entre: (a) texto original $O$, (b) compressão neural \textit{LLMLingua-2} (Pan et al., 2024) e (c) LPTC-IA Guard, reportando quatro métricas conjuntas: economia de tokens de entrada, taxa de violação de requisitos, acurácia na tarefa final do LLM e latência ponta a ponta (Fawcett, 2006; NIST, 2023).\par
+\vfill\smallnote{Apêndice D • Protocolo reproduzível de benchmark aberto em português}\clearpage
+
+% ==================== PÁGINA D.4: MATRIZ DE RASTREABILIDADE (REVIEWLEDGER) ====================
+\pagehead{APÊNDICE D / 04}{Matriz de rastreabilidade científica (ReviewLedger)}{Mapeamento transparente de afirmações, evidências e limites declarados}
+Seguindo boas práticas de auditoria de integridade científica (\textit{claim–evidence–limit}), a tabela abaixo sintetiza as cinco afirmações centrais sustentadas por esta obra, a evidência verificável que fundamenta cada uma e o limite explícito que impede extrapolações indevidas (NIST, 2023; Fawcett, 2006):\par
+\vspace{2pt}
+\begin{center}
+\fontsize{8.3}{10.0}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{navy}\raggedright\arraybackslash}p{30mm}>{\raggedright\arraybackslash}p{37mm}X@{}}
+\toprule
+\textbf{Afirmação central} & \textbf{Evidência verificável} & \textbf{Limite explícito declarado}\\
+\midrule
+CSSA reduz tokens em modificadores adnominais redundantes. & Piloto CSSA: $134 \rightarrow 100$ tokens ($-25{,}37\%$, $r = 0{,}7937$, $n = 12$). & Amostra piloto pequena; não generaliza sem novo corpus estratificado.\\[3pt]
+Guardrails impedem atalhos inseguros preservando economia. & Piloto B01–B12: recusa 4 casos inseguros de $C=129$ e fecha em $I=136$ ($-17{,}58\%$). & Contagens congeladas em um tokenizador; B11 retido apenas na soma contábil.\\[3pt]
+Motor determinístico é reproduzível e auditável localmente. & Código em biblioteca padrão Python com 36/36 testes aprovados e hash SHA-256. & Testa o comportamento programado, não certifica segurança universal em produção.\\[3pt]
+Gramática controlada reduz ambiguidade de escopo e papéis. & Fundamentação em Bechara (2009), Castilho (2010), ASD-STE100 (2025) e 120 oficinas. & Eficácia pedagógica em sala de aula é hipótese a validar empiricamente.\\[3pt]
+Arquitetura separa entrada, validação, seleção e execução. & Diálogo com Macedo (2025, cap. 1 público), Rebedea et al. (2023) e OWASP (2025). & Baseada no capítulo público de Macedo (2025), não na obra integral.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\dicaLeigo{Em ciência séria, mostrar exatamente até onde a prova vai — e onde ela ainda não chega — aumenta a confiança do leitor e protege a pesquisa de promessas exageradas.}
+\vfill\smallnote{Apêndice D • Auditoria de rastreabilidade científica da obra}\clearpage

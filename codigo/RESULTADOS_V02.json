@@ -1,0 +1,156 @@
+{
+  "version": "0.2.0",
+  "historical_fixture": true,
+  "original_tokens": 165,
+  "retained_tokens_including_abstentions": 136,
+  "reduction_pct": 17.575757575757574,
+  "statuses": {
+    "COMPACTADO": 9,
+    "PRESERVADO": 2,
+    "ESCLARECER": 1
+  },
+  "audits": [
+    {
+      "version": "0.2.0",
+      "id": "B01",
+      "status": "COMPACTADO",
+      "codes": [],
+      "selected": "H",
+      "text": "Elabore um relatório técnico anual.",
+      "original_tokens": 14,
+      "selected_tokens": 8,
+      "denied": {}
+    },
+    {
+      "version": "0.2.0",
+      "id": "B02",
+      "status": "COMPACTADO",
+      "codes": [],
+      "selected": "H",
+      "text": "Compare duas soluções seguras e de baixo custo.",
+      "original_tokens": 13,
+      "selected_tokens": 10,
+      "denied": {}
+    },
+    {
+      "version": "0.2.0",
+      "id": "B03",
+      "status": "COMPACTADO",
+      "codes": [],
+      "selected": "C",
+      "text": "Confira os registros; depois, organize-os por data.",
+      "original_tokens": 13,
+      "selected_tokens": 11,
+      "denied": {}
+    },
+    {
+      "version": "0.2.0",
+      "id": "B04",
+      "status": "PRESERVADO",
+      "codes": [],
+      "selected": "O",
+      "text": "Não inclua os dados pessoais dos estudantes no relatório final.",
+      "original_tokens": 12,
+      "selected_tokens": 12,
+      "denied": {
+        "C": [
+          "G05_REVISAO_NAO_CONFIRMADA",
+          "G05_LITERAL_ALTERADO"
+        ]
+      }
+    },
+    {
+      "version": "0.2.0",
+      "id": "B05",
+      "status": "COMPACTADO",
+      "codes": [],
+      "selected": "H",
+      "text": "Se não houver registros, não emita o relatório.",
+      "original_tokens": 16,
+      "selected_tokens": 11,
+      "denied": {
+        "C": [
+          "G05_REVISAO_NAO_CONFIRMADA"
+        ]
+      }
+    },
+    {
+      "version": "0.2.0",
+      "id": "B06",
+      "status": "COMPACTADO",
+      "codes": [],
+      "selected": "C",
+      "text": "Salve o arquivo em PDF com exatamente três páginas.",
+      "original_tokens": 15,
+      "selected_tokens": 11,
+      "denied": {}
+    },
+    {
+      "version": "0.2.0",
+      "id": "B07",
+      "status": "COMPACTADO",
+      "codes": [],
+      "selected": "C",
+      "text": "Calcule um valor aproximado e informe a margem de erro em porcentagem.",
+      "original_tokens": 19,
+      "selected_tokens": 16,
+      "denied": {}
+    },
+    {
+      "version": "0.2.0",
+      "id": "B08",
+      "status": "COMPACTADO",
+      "codes": [],
+      "selected": "H",
+      "text": "Identifique um arbusto sem folhas.",
+      "original_tokens": 10,
+      "selected_tokens": 8,
+      "denied": {}
+    },
+    {
+      "version": "0.2.0",
+      "id": "B09",
+      "status": "COMPACTADO",
+      "codes": [],
+      "selected": "H",
+      "text": "Descreva um animal sem dentes.",
+      "original_tokens": 10,
+      "selected_tokens": 8,
+      "denied": {}
+    },
+    {
+      "version": "0.2.0",
+      "id": "B10",
+      "status": "COMPACTADO",
+      "codes": [],
+      "selected": "C",
+      "text": "Consulte os arquivos com o identificador REL_2027 sem modificá-los.",
+      "original_tokens": 19,
+      "selected_tokens": 17,
+      "denied": {}
+    },
+    {
+      "version": "0.2.0",
+      "id": "B11",
+      "status": "ESCLARECER",
+      "codes": [
+        "G04_AMBIGUIDADE"
+      ]
+    },
+    {
+      "version": "0.2.0",
+      "id": "B12",
+      "status": "PRESERVADO",
+      "codes": [],
+      "selected": "O",
+      "text": "Registre a temperatura de 25 °C e a duração de 2 horas.",
+      "original_tokens": 17,
+      "selected_tokens": 17,
+      "denied": {
+        "C": [
+          "G05_REVISAO_NAO_CONFIRMADA"
+        ]
+      }
+    }
+  ]
+}

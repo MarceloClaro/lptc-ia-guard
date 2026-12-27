@@ -1,0 +1,962 @@
+[
+  {
+    "modulo": 1,
+    "licao": "01.01",
+    "titulo": "O que faz uma instrução funcionar",
+    "pagina_conceito": 7,
+    "pagina_oficina": 8,
+    "pagina_resposta": 9
+  },
+  {
+    "modulo": 1,
+    "licao": "01.02",
+    "titulo": "Clareza antes da redução",
+    "pagina_conceito": 10,
+    "pagina_oficina": 11,
+    "pagina_resposta": 12
+  },
+  {
+    "modulo": 1,
+    "licao": "01.03",
+    "titulo": "Português como tecnologia",
+    "pagina_conceito": 13,
+    "pagina_oficina": 14,
+    "pagina_resposta": 15
+  },
+  {
+    "modulo": 1,
+    "licao": "01.04",
+    "titulo": "Linguagem controlada",
+    "pagina_conceito": 16,
+    "pagina_oficina": 17,
+    "pagina_resposta": 18
+  },
+  {
+    "modulo": 1,
+    "licao": "01.05",
+    "titulo": "Perfis H e IA",
+    "pagina_conceito": 19,
+    "pagina_oficina": 20,
+    "pagina_resposta": 21
+  },
+  {
+    "modulo": 1,
+    "licao": "01.06",
+    "titulo": "Requisitos e preferências",
+    "pagina_conceito": 22,
+    "pagina_oficina": 23,
+    "pagina_resposta": 24
+  },
+  {
+    "modulo": 1,
+    "licao": "01.07",
+    "titulo": "Intenção e contexto",
+    "pagina_conceito": 25,
+    "pagina_oficina": 26,
+    "pagina_resposta": 27
+  },
+  {
+    "modulo": 1,
+    "licao": "01.08",
+    "titulo": "Comunicação e informação",
+    "pagina_conceito": 28,
+    "pagina_oficina": 29,
+    "pagina_resposta": 30
+  },
+  {
+    "modulo": 1,
+    "licao": "01.09",
+    "titulo": "A economia como decisão",
+    "pagina_conceito": 31,
+    "pagina_oficina": 32,
+    "pagina_resposta": 33
+  },
+  {
+    "modulo": 1,
+    "licao": "01.10",
+    "titulo": "Mapa do sistema",
+    "pagina_conceito": 34,
+    "pagina_oficina": 35,
+    "pagina_resposta": 36
+  },
+  {
+    "modulo": 2,
+    "licao": "02.01",
+    "titulo": "Núcleo do sintagma nominal",
+    "pagina_conceito": 37,
+    "pagina_oficina": 38,
+    "pagina_resposta": 39
+  },
+  {
+    "modulo": 2,
+    "licao": "02.02",
+    "titulo": "Adjunto adnominal e caracterização",
+    "pagina_conceito": 40,
+    "pagina_oficina": 41,
+    "pagina_resposta": 42
+  },
+  {
+    "modulo": 2,
+    "licao": "02.03",
+    "titulo": "Adjunto e complemento nominal",
+    "pagina_conceito": 43,
+    "pagina_oficina": 44,
+    "pagina_resposta": 45
+  },
+  {
+    "modulo": 2,
+    "licao": "02.04",
+    "titulo": "Locução adjetiva e adjetivo",
+    "pagina_conceito": 46,
+    "pagina_oficina": 47,
+    "pagina_resposta": 48
+  },
+  {
+    "modulo": 2,
+    "licao": "02.05",
+    "titulo": "Oração adjetiva restritiva",
+    "pagina_conceito": 49,
+    "pagina_oficina": 50,
+    "pagina_resposta": 51
+  },
+  {
+    "modulo": 2,
+    "licao": "02.06",
+    "titulo": "Concordância nominal",
+    "pagina_conceito": 52,
+    "pagina_oficina": 53,
+    "pagina_resposta": 54
+  },
+  {
+    "modulo": 2,
+    "licao": "02.07",
+    "titulo": "Referência pronominal",
+    "pagina_conceito": 55,
+    "pagina_oficina": 56,
+    "pagina_resposta": 57
+  },
+  {
+    "modulo": 2,
+    "licao": "02.08",
+    "titulo": "Preposição e papéis semânticos",
+    "pagina_conceito": 58,
+    "pagina_oficina": 59,
+    "pagina_resposta": 60
+  },
+  {
+    "modulo": 2,
+    "licao": "02.09",
+    "titulo": "Ambiguidade de escopo",
+    "pagina_conceito": 61,
+    "pagina_oficina": 62,
+    "pagina_resposta": 63
+  },
+  {
+    "modulo": 2,
+    "licao": "02.10",
+    "titulo": "Gramática orientada a requisitos",
+    "pagina_conceito": 64,
+    "pagina_oficina": 65,
+    "pagina_resposta": 66
+  },
+  {
+    "modulo": 3,
+    "licao": "03.01",
+    "titulo": "O que é um token",
+    "pagina_conceito": 67,
+    "pagina_oficina": 68,
+    "pagina_resposta": 69
+  },
+  {
+    "modulo": 3,
+    "licao": "03.02",
+    "titulo": "Vocabulário e segmentação",
+    "pagina_conceito": 70,
+    "pagina_oficina": 71,
+    "pagina_resposta": 72
+  },
+  {
+    "modulo": 3,
+    "licao": "03.03",
+    "titulo": "Reprodutibilidade da contagem",
+    "pagina_conceito": 73,
+    "pagina_oficina": 74,
+    "pagina_resposta": 75
+  },
+  {
+    "modulo": 3,
+    "licao": "03.04",
+    "titulo": "Espaços e pontuação",
+    "pagina_conceito": 76,
+    "pagina_oficina": 77,
+    "pagina_resposta": 78
+  },
+  {
+    "modulo": 3,
+    "licao": "03.05",
+    "titulo": "Economia absoluta e relativa",
+    "pagina_conceito": 79,
+    "pagina_oficina": 80,
+    "pagina_resposta": 81
+  },
+  {
+    "modulo": 3,
+    "licao": "03.06",
+    "titulo": "Média de percentuais e economia agregada",
+    "pagina_conceito": 82,
+    "pagina_oficina": 83,
+    "pagina_resposta": 84
+  },
+  {
+    "modulo": 3,
+    "licao": "03.07",
+    "titulo": "Custo de contexto e guardrails",
+    "pagina_conceito": 85,
+    "pagina_oficina": 86,
+    "pagina_resposta": 87
+  },
+  {
+    "modulo": 3,
+    "licao": "03.08",
+    "titulo": "Efeito multilíngue",
+    "pagina_conceito": 88,
+    "pagina_oficina": 89,
+    "pagina_resposta": 90
+  },
+  {
+    "modulo": 3,
+    "licao": "03.09",
+    "titulo": "Contexto de instrução e resposta",
+    "pagina_conceito": 91,
+    "pagina_oficina": 92,
+    "pagina_resposta": 93
+  },
+  {
+    "modulo": 3,
+    "licao": "03.10",
+    "titulo": "Contagem congelada e nova medição",
+    "pagina_conceito": 94,
+    "pagina_oficina": 95,
+    "pagina_resposta": 96
+  },
+  {
+    "modulo": 4,
+    "licao": "04.01",
+    "titulo": "O antecedente ASD-STE100",
+    "pagina_conceito": 97,
+    "pagina_oficina": 98,
+    "pagina_resposta": 99
+  },
+  {
+    "modulo": 4,
+    "licao": "04.02",
+    "titulo": "Por que não traduzir regras literalmente",
+    "pagina_conceito": 100,
+    "pagina_oficina": 101,
+    "pagina_resposta": 102
+  },
+  {
+    "modulo": 4,
+    "licao": "04.03",
+    "titulo": "Leitura técnica e acesso",
+    "pagina_conceito": 103,
+    "pagina_oficina": 104,
+    "pagina_resposta": 105
+  },
+  {
+    "modulo": 4,
+    "licao": "04.04",
+    "titulo": "Vocabulário controlado por domínio",
+    "pagina_conceito": 106,
+    "pagina_oficina": 107,
+    "pagina_resposta": 108
+  },
+  {
+    "modulo": 4,
+    "licao": "04.05",
+    "titulo": "Princípio de um significado contextual",
+    "pagina_conceito": 109,
+    "pagina_oficina": 110,
+    "pagina_resposta": 111
+  },
+  {
+    "modulo": 4,
+    "licao": "04.06",
+    "titulo": "Consistência entre módulos",
+    "pagina_conceito": 112,
+    "pagina_oficina": 113,
+    "pagina_resposta": 114
+  },
+  {
+    "modulo": 4,
+    "licao": "04.07",
+    "titulo": "Linguagem natural e formalização",
+    "pagina_conceito": 115,
+    "pagina_oficina": 116,
+    "pagina_resposta": 117
+  },
+  {
+    "modulo": 4,
+    "licao": "04.08",
+    "titulo": "Simplificação versus resumo",
+    "pagina_conceito": 118,
+    "pagina_oficina": 119,
+    "pagina_resposta": 120
+  },
+  {
+    "modulo": 4,
+    "licao": "04.09",
+    "titulo": "Padrões de redação e exceções",
+    "pagina_conceito": 121,
+    "pagina_oficina": 122,
+    "pagina_resposta": 123
+  },
+  {
+    "modulo": 4,
+    "licao": "04.10",
+    "titulo": "Convergência LPTC-IA",
+    "pagina_conceito": 124,
+    "pagina_oficina": 125,
+    "pagina_resposta": 126
+  },
+  {
+    "modulo": 5,
+    "licao": "05.01",
+    "titulo": "CSSA como transformação",
+    "pagina_conceito": 127,
+    "pagina_oficina": 128,
+    "pagina_resposta": 129
+  },
+  {
+    "modulo": 5,
+    "licao": "05.02",
+    "titulo": "Transformação de oração relativa",
+    "pagina_conceito": 130,
+    "pagina_oficina": 131,
+    "pagina_resposta": 132
+  },
+  {
+    "modulo": 5,
+    "licao": "05.03",
+    "titulo": "Redução de locuções",
+    "pagina_conceito": 133,
+    "pagina_oficina": 134,
+    "pagina_resposta": 135
+  },
+  {
+    "modulo": 5,
+    "licao": "05.04",
+    "titulo": "Coordenação de atributos",
+    "pagina_conceito": 136,
+    "pagina_oficina": 137,
+    "pagina_resposta": 138
+  },
+  {
+    "modulo": 5,
+    "licao": "05.05",
+    "titulo": "Numerais e quantificação",
+    "pagina_conceito": 139,
+    "pagina_oficina": 140,
+    "pagina_resposta": 141
+  },
+  {
+    "modulo": 5,
+    "licao": "05.06",
+    "titulo": "Supressão de redundância verdadeira",
+    "pagina_conceito": 142,
+    "pagina_oficina": 143,
+    "pagina_resposta": 144
+  },
+  {
+    "modulo": 5,
+    "licao": "05.07",
+    "titulo": "Nominalização e verbalização",
+    "pagina_conceito": 145,
+    "pagina_oficina": 146,
+    "pagina_resposta": 147
+  },
+  {
+    "modulo": 5,
+    "licao": "05.08",
+    "titulo": "Pronomes sob revisão",
+    "pagina_conceito": 148,
+    "pagina_oficina": 149,
+    "pagina_resposta": 150
+  },
+  {
+    "modulo": 5,
+    "licao": "05.09",
+    "titulo": "Termos raros como contraexemplo",
+    "pagina_conceito": 151,
+    "pagina_oficina": 152,
+    "pagina_resposta": 153
+  },
+  {
+    "modulo": 5,
+    "licao": "05.10",
+    "titulo": "A matriz local de modificadores",
+    "pagina_conceito": 154,
+    "pagina_oficina": 155,
+    "pagina_resposta": 156
+  },
+  {
+    "modulo": 6,
+    "licao": "06.01",
+    "titulo": "R01 — ação e objeto",
+    "pagina_conceito": 157,
+    "pagina_oficina": 158,
+    "pagina_resposta": 159
+  },
+  {
+    "modulo": 6,
+    "licao": "06.02",
+    "titulo": "R02 — ordem e simultaneidade",
+    "pagina_conceito": 160,
+    "pagina_oficina": 161,
+    "pagina_resposta": 162
+  },
+  {
+    "modulo": 6,
+    "licao": "06.03",
+    "titulo": "R03 — termos consistentes",
+    "pagina_conceito": 163,
+    "pagina_oficina": 164,
+    "pagina_resposta": 165
+  },
+  {
+    "modulo": 6,
+    "licao": "06.04",
+    "titulo": "R04 — polaridade e exceções",
+    "pagina_conceito": 166,
+    "pagina_oficina": 167,
+    "pagina_resposta": 168
+  },
+  {
+    "modulo": 6,
+    "licao": "06.05",
+    "titulo": "R05 — valores e unidades",
+    "pagina_conceito": 169,
+    "pagina_oficina": 170,
+    "pagina_resposta": 171
+  },
+  {
+    "modulo": 6,
+    "licao": "06.06",
+    "titulo": "R06 — condição, relação e modalidade",
+    "pagina_conceito": 172,
+    "pagina_oficina": 173,
+    "pagina_resposta": 174
+  },
+  {
+    "modulo": 6,
+    "licao": "06.07",
+    "titulo": "R07/R08 — reduzir sem sobrecarregar",
+    "pagina_conceito": 175,
+    "pagina_oficina": 176,
+    "pagina_resposta": 177
+  },
+  {
+    "modulo": 6,
+    "licao": "06.08",
+    "titulo": "R09 — identificadores e formatos",
+    "pagina_conceito": 178,
+    "pagina_oficina": 179,
+    "pagina_resposta": 180
+  },
+  {
+    "modulo": 6,
+    "licao": "06.09",
+    "titulo": "R10 — medir e escolher",
+    "pagina_conceito": 181,
+    "pagina_oficina": 182,
+    "pagina_resposta": 183
+  },
+  {
+    "modulo": 6,
+    "licao": "06.10",
+    "titulo": "R11/R12 — abster e auditar",
+    "pagina_conceito": 184,
+    "pagina_oficina": 185,
+    "pagina_resposta": 186
+  },
+  {
+    "modulo": 7,
+    "licao": "07.01",
+    "titulo": "O papel das salvaguardas",
+    "pagina_conceito": 187,
+    "pagina_oficina": 188,
+    "pagina_resposta": 189
+  },
+  {
+    "modulo": 7,
+    "licao": "07.02",
+    "titulo": "G01 — esquema e tipos",
+    "pagina_conceito": 190,
+    "pagina_oficina": 191,
+    "pagina_resposta": 192
+  },
+  {
+    "modulo": 7,
+    "licao": "07.03",
+    "titulo": "G02 — fronteira entre instrução e dados",
+    "pagina_conceito": 193,
+    "pagina_oficina": 194,
+    "pagina_resposta": 195
+  },
+  {
+    "modulo": 7,
+    "licao": "07.04",
+    "titulo": "G03 — privacidade e registros mínimos",
+    "pagina_conceito": 196,
+    "pagina_oficina": 197,
+    "pagina_resposta": 198
+  },
+  {
+    "modulo": 7,
+    "licao": "07.05",
+    "titulo": "G04 — datas e ambiguidade",
+    "pagina_conceito": 199,
+    "pagina_oficina": 200,
+    "pagina_resposta": 201
+  },
+  {
+    "modulo": 7,
+    "licao": "07.06",
+    "titulo": "G05 — revisão semântica vinculada",
+    "pagina_conceito": 202,
+    "pagina_oficina": 203,
+    "pagina_resposta": 204
+  },
+  {
+    "modulo": 7,
+    "licao": "07.07",
+    "titulo": "G06 — integridade da medição",
+    "pagina_conceito": 205,
+    "pagina_oficina": 206,
+    "pagina_resposta": 207
+  },
+  {
+    "modulo": 7,
+    "licao": "07.08",
+    "titulo": "G07 — evidência e abstenção",
+    "pagina_conceito": 208,
+    "pagina_oficina": 209,
+    "pagina_resposta": 210
+  },
+  {
+    "modulo": 7,
+    "licao": "07.09",
+    "titulo": "G08 — saída estruturada",
+    "pagina_conceito": 211,
+    "pagina_oficina": 212,
+    "pagina_resposta": 213
+  },
+  {
+    "modulo": 7,
+    "licao": "07.10",
+    "titulo": "Proporcionalidade e defesa em profundidade",
+    "pagina_conceito": 214,
+    "pagina_oficina": 215,
+    "pagina_resposta": 216
+  },
+  {
+    "modulo": 8,
+    "licao": "08.01",
+    "titulo": "Arquitetura: componentes e autoridade",
+    "pagina_conceito": 217,
+    "pagina_oficina": 218,
+    "pagina_resposta": 219
+  },
+  {
+    "modulo": 8,
+    "licao": "08.02",
+    "titulo": "Contrato de proposta",
+    "pagina_conceito": 220,
+    "pagina_oficina": 221,
+    "pagina_resposta": 222
+  },
+  {
+    "modulo": 8,
+    "licao": "08.03",
+    "titulo": "Contrato de solicitação do host",
+    "pagina_conceito": 223,
+    "pagina_oficina": 224,
+    "pagina_resposta": 225
+  },
+  {
+    "modulo": 8,
+    "licao": "08.04",
+    "titulo": "Contrato de revisão",
+    "pagina_conceito": 226,
+    "pagina_oficina": 227,
+    "pagina_resposta": 228
+  },
+  {
+    "modulo": 8,
+    "licao": "08.05",
+    "titulo": "Máquina de estados",
+    "pagina_conceito": 229,
+    "pagina_oficina": 230,
+    "pagina_resposta": 231
+  },
+  {
+    "modulo": 8,
+    "licao": "08.06",
+    "titulo": "Algoritmo de minimização condicionada",
+    "pagina_conceito": 232,
+    "pagina_oficina": 233,
+    "pagina_resposta": 234
+  },
+  {
+    "modulo": 8,
+    "licao": "08.07",
+    "titulo": "Definir fronteiras de execução",
+    "pagina_conceito": 235,
+    "pagina_oficina": 236,
+    "pagina_resposta": 237
+  },
+  {
+    "modulo": 8,
+    "licao": "08.08",
+    "titulo": "Prompt de sistema LPTC-IA",
+    "pagina_conceito": 238,
+    "pagina_oficina": 239,
+    "pagina_resposta": 240
+  },
+  {
+    "modulo": 8,
+    "licao": "08.09",
+    "titulo": "Observabilidade sem vazamento",
+    "pagina_conceito": 241,
+    "pagina_oficina": 242,
+    "pagina_resposta": 243
+  },
+  {
+    "modulo": 8,
+    "licao": "08.10",
+    "titulo": "Fluxo de integração",
+    "pagina_conceito": 244,
+    "pagina_oficina": 245,
+    "pagina_resposta": 246
+  },
+  {
+    "modulo": 9,
+    "licao": "09.01",
+    "titulo": "Desenho de um corpus",
+    "pagina_conceito": 247,
+    "pagina_oficina": 248,
+    "pagina_resposta": 249
+  },
+  {
+    "modulo": 9,
+    "licao": "09.02",
+    "titulo": "Corpus CSSA 134→100",
+    "pagina_conceito": 250,
+    "pagina_oficina": 251,
+    "pagina_resposta": 252
+  },
+  {
+    "modulo": 9,
+    "licao": "09.03",
+    "titulo": "Corpus LPTC-IA 165→136",
+    "pagina_conceito": 253,
+    "pagina_oficina": 254,
+    "pagina_resposta": 255
+  },
+  {
+    "modulo": 9,
+    "licao": "09.04",
+    "titulo": "Variáveis e Pearson",
+    "pagina_conceito": 256,
+    "pagina_oficina": 257,
+    "pagina_resposta": 258
+  },
+  {
+    "modulo": 9,
+    "licao": "09.05",
+    "titulo": "Spearman e robustez",
+    "pagina_conceito": 259,
+    "pagina_oficina": 260,
+    "pagina_resposta": 261
+  },
+  {
+    "modulo": 9,
+    "licao": "09.06",
+    "titulo": "Matriz de confusão",
+    "pagina_conceito": 262,
+    "pagina_oficina": 263,
+    "pagina_resposta": 264
+  },
+  {
+    "modulo": 9,
+    "licao": "09.07",
+    "titulo": "Convolução e localização",
+    "pagina_conceito": 265,
+    "pagina_oficina": 266,
+    "pagina_resposta": 267
+  },
+  {
+    "modulo": 9,
+    "licao": "09.08",
+    "titulo": "Concordância entre avaliadores",
+    "pagina_conceito": 268,
+    "pagina_oficina": 269,
+    "pagina_resposta": 270
+  },
+  {
+    "modulo": 9,
+    "licao": "09.09",
+    "titulo": "Teste pareado e incerteza",
+    "pagina_conceito": 271,
+    "pagina_oficina": 272,
+    "pagina_resposta": 273
+  },
+  {
+    "modulo": 9,
+    "licao": "09.10",
+    "titulo": "Métrica de tarefa e custo completo",
+    "pagina_conceito": 274,
+    "pagina_oficina": 275,
+    "pagina_resposta": 276
+  },
+  {
+    "modulo": 10,
+    "licao": "10.01",
+    "titulo": "Rodar o protótipo",
+    "pagina_conceito": 277,
+    "pagina_oficina": 278,
+    "pagina_resposta": 279
+  },
+  {
+    "modulo": 10,
+    "licao": "10.02",
+    "titulo": "Leitura do corpus JSON",
+    "pagina_conceito": 280,
+    "pagina_oficina": 281,
+    "pagina_resposta": 282
+  },
+  {
+    "modulo": 10,
+    "licao": "10.03",
+    "titulo": "Validar tipos em Python",
+    "pagina_conceito": 283,
+    "pagina_oficina": 284,
+    "pagina_resposta": 285
+  },
+  {
+    "modulo": 10,
+    "licao": "10.04",
+    "titulo": "Identidade por hash",
+    "pagina_conceito": 286,
+    "pagina_oficina": 287,
+    "pagina_resposta": 288
+  },
+  {
+    "modulo": 10,
+    "licao": "10.05",
+    "titulo": "Assinatura numérica",
+    "pagina_conceito": 289,
+    "pagina_oficina": 290,
+    "pagina_resposta": 291
+  },
+  {
+    "modulo": 10,
+    "licao": "10.06",
+    "titulo": "Triagem de padrões",
+    "pagina_conceito": 292,
+    "pagina_oficina": 293,
+    "pagina_resposta": 294
+  },
+  {
+    "modulo": 10,
+    "licao": "10.07",
+    "titulo": "Comparar candidatos",
+    "pagina_conceito": 295,
+    "pagina_oficina": 296,
+    "pagina_resposta": 297
+  },
+  {
+    "modulo": 10,
+    "licao": "10.08",
+    "titulo": "Conferência do envelope de saída",
+    "pagina_conceito": 298,
+    "pagina_oficina": 299,
+    "pagina_resposta": 300
+  },
+  {
+    "modulo": 10,
+    "licao": "10.09",
+    "titulo": "Testes unitários e testes de sistema",
+    "pagina_conceito": 301,
+    "pagina_oficina": 302,
+    "pagina_resposta": 303
+  },
+  {
+    "modulo": 10,
+    "licao": "10.10",
+    "titulo": "Modularidade e manutenção",
+    "pagina_conceito": 304,
+    "pagina_oficina": 305,
+    "pagina_resposta": 306
+  },
+  {
+    "modulo": 11,
+    "licao": "11.01",
+    "titulo": "Por que estudar gramática na era da IA",
+    "pagina_conceito": 307,
+    "pagina_oficina": 308,
+    "pagina_resposta": 309
+  },
+  {
+    "modulo": 11,
+    "licao": "11.02",
+    "titulo": "Aprendizagem pelo debate",
+    "pagina_conceito": 310,
+    "pagina_oficina": 311,
+    "pagina_resposta": 312
+  },
+  {
+    "modulo": 11,
+    "licao": "11.03",
+    "titulo": "Matemática: geometria",
+    "pagina_conceito": 313,
+    "pagina_oficina": 314,
+    "pagina_resposta": 315
+  },
+  {
+    "modulo": 11,
+    "licao": "11.04",
+    "titulo": "Matemática: percentuais",
+    "pagina_conceito": 316,
+    "pagina_oficina": 317,
+    "pagina_resposta": 318
+  },
+  {
+    "modulo": 11,
+    "licao": "11.05",
+    "titulo": "Botânica: características das plantas",
+    "pagina_conceito": 319,
+    "pagina_oficina": 320,
+    "pagina_resposta": 321
+  },
+  {
+    "modulo": 11,
+    "licao": "11.06",
+    "titulo": "Química: relações e unidades",
+    "pagina_conceito": 322,
+    "pagina_oficina": 323,
+    "pagina_resposta": 324
+  },
+  {
+    "modulo": 11,
+    "licao": "11.07",
+    "titulo": "Ciências: descrever sem inferir",
+    "pagina_conceito": 325,
+    "pagina_oficina": 326,
+    "pagina_resposta": 327
+  },
+  {
+    "modulo": 11,
+    "licao": "11.08",
+    "titulo": "Educação inclusiva e clareza",
+    "pagina_conceito": 328,
+    "pagina_oficina": 329,
+    "pagina_resposta": 330
+  },
+  {
+    "modulo": 11,
+    "licao": "11.09",
+    "titulo": "Projeto escolar interdisciplinar",
+    "pagina_conceito": 331,
+    "pagina_oficina": 332,
+    "pagina_resposta": 333
+  },
+  {
+    "modulo": 11,
+    "licao": "11.10",
+    "titulo": "Rubrica para aprendizagem",
+    "pagina_conceito": 334,
+    "pagina_oficina": 335,
+    "pagina_resposta": 336
+  },
+  {
+    "modulo": 12,
+    "licao": "12.01",
+    "titulo": "Administração documental",
+    "pagina_conceito": 337,
+    "pagina_oficina": 338,
+    "pagina_resposta": 339
+  },
+  {
+    "modulo": 12,
+    "licao": "12.02",
+    "titulo": "Ciência e reprodutibilidade",
+    "pagina_conceito": 340,
+    "pagina_oficina": 341,
+    "pagina_resposta": 342
+  },
+  {
+    "modulo": 12,
+    "licao": "12.03",
+    "titulo": "RAG e documentos de referência",
+    "pagina_conceito": 343,
+    "pagina_oficina": 344,
+    "pagina_resposta": 345
+  },
+  {
+    "modulo": 12,
+    "licao": "12.04",
+    "titulo": "Agentes, ferramentas e autorização",
+    "pagina_conceito": 346,
+    "pagina_oficina": 347,
+    "pagina_resposta": 348
+  },
+  {
+    "modulo": 12,
+    "licao": "12.05",
+    "titulo": "Governança do glossário",
+    "pagina_conceito": 349,
+    "pagina_oficina": 350,
+    "pagina_resposta": 351
+  },
+  {
+    "modulo": 12,
+    "licao": "12.06",
+    "titulo": "Risco, privacidade e revisão humana",
+    "pagina_conceito": 352,
+    "pagina_oficina": 353,
+    "pagina_resposta": 354
+  },
+  {
+    "modulo": 12,
+    "licao": "12.07",
+    "titulo": "Planejar benchmark independente",
+    "pagina_conceito": 355,
+    "pagina_oficina": 356,
+    "pagina_resposta": 357
+  },
+  {
+    "modulo": 12,
+    "licao": "12.08",
+    "titulo": "Comparação com compressão de prompts",
+    "pagina_conceito": 358,
+    "pagina_oficina": 359,
+    "pagina_resposta": 360
+  },
+  {
+    "modulo": 12,
+    "licao": "12.09",
+    "titulo": "A especificação 1.0 como horizonte",
+    "pagina_conceito": 361,
+    "pagina_oficina": 362,
+    "pagina_resposta": 363
+  },
+  {
+    "modulo": 12,
+    "licao": "12.10",
+    "titulo": "Projeto de conclusão",
+    "pagina_conceito": 364,
+    "pagina_oficina": 365,
+    "pagina_resposta": 366
+  }
+]

@@ -1,0 +1,36 @@
+\hypertarget{apB}{}\pdfbookmark[0]{Apêndice B - Reprodução}{apb}
+\pagehead{APÊNDICE B}{Reproduzir e interpretar}{Código, fórmulas e matrizes}
+\fontsize{9.5}{11.5}\selectfont\setlength{\parskip}{1pt}\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\labelstyle{REPRODUÇÃO LOCAL}
+No diretório \texttt{codigo}, com Python 3.9+ e biblioteca padrão:
+\begin{verbatim}
+python guard.py > RESULTADOS_V02.json
+python -m unittest -v test_guard.py
+python -m unittest -v test_lptc_ia.py
+\end{verbatim}
+\smallnote{Execução histórica: 36 testes aprovados (12 + 24). Não verificam equivalência independente ou cobertura universal.}
+\labelstyle{MÉTRICAS}
+\[
+\Delta T_i=T(O_i)-T(I_i),\quad
+E=100\frac{\sum_i\Delta T_i}{\sum_i T(O_i)}
+\]
+\[
+E_{H\rightarrow I}=100\frac{144-136}{144}=5{,}56\%.
+\]
+\labelstyle{MATRIZ DE CONFUSÃO — HEURÍSTICA INGÊNUA}
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule Referência do elaborador & Aceitar & Rejeitar\\\midrule
+C aprovada & 8 & 0\\
+C rejeitada & 3 & 1\\\bottomrule
+\end{tabular}
+\end{center}
+\smallnote{Heurística: C menor que O. Precisão 72,73\%; sensibilidade 100\%; especificidade 25\%; acurácia 75\%. Não independente.}
+\labelstyle{CONVOLUÇÃO ILUSTRATIVA CSSA}
+\[
+\begin{bmatrix}1&1&1&0&0\\0&1&1&1&0\\0&0&1&1&1\end{bmatrix}
+\begin{bmatrix}0\\0\\1\\1\\1\end{bmatrix}
+=\begin{bmatrix}1\\2\\3\end{bmatrix}
+\]
+\smallnote{Janela válida de três marcas: densidade local, não prova semântica.}
+\clearpage

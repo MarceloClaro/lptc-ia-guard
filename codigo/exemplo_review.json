@@ -1,0 +1,37 @@
+{
+  "tokenizer": "GPT-6.x, GPT-5.x, o1, o3",
+  "context_sha256": "aae273c04a6ac3eec190b84ade3a02b0b439e7c5dca1df0a24e590f7fd7e11a2",
+  "measurements": {
+    "7feb2b13447abd877b98ab1c5d09db98e23a4b6cbf2ed03f6cb566a5d1312bf1": 14,
+    "93c6fef30475656b68998bc6219aabcc485b500398dacff5281ffc70f9219c33": 8
+  },
+  "verified_evidence": [],
+  "H": {
+    "candidate_sha256": "93c6fef30475656b68998bc6219aabcc485b500398dacff5281ffc70f9219c33",
+    "original_sha256": "7feb2b13447abd877b98ab1c5d09db98e23a4b6cbf2ed03f6cb566a5d1312bf1",
+    "context_sha256": "aae273c04a6ac3eec190b84ade3a02b0b439e7c5dca1df0a24e590f7fd7e11a2",
+    "checks": {
+      "semantic": true,
+      "scope": true,
+      "polarity": true,
+      "quantities": true,
+      "relations": true,
+      "format": true,
+      "privacy": true
+    }
+  },
+  "C": {
+    "candidate_sha256": "93c6fef30475656b68998bc6219aabcc485b500398dacff5281ffc70f9219c33",
+    "original_sha256": "7feb2b13447abd877b98ab1c5d09db98e23a4b6cbf2ed03f6cb566a5d1312bf1",
+    "context_sha256": "aae273c04a6ac3eec190b84ade3a02b0b439e7c5dca1df0a24e590f7fd7e11a2",
+    "checks": {
+      "semantic": true,
+      "scope": true,
+      "polarity": true,
+      "quantities": true,
+      "relations": true,
+      "format": true,
+      "privacy": true
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "paginas": 370,
+  "modulos": 12,
+  "licoes": 120,
+  "oficinas": 120,
+  "cadernos_preenchidos": 120,
+  "ilustracoes_vetoriais": 120,
+  "links_sumario": 15,
+  "marcadores_pdf": 135,
+  "paginas_vazias": 0,
+  "overfull": 0,
+  "compilacao_modular": "XeLaTeX, duas passagens",
+  "compilacao_consolidada": "XeLaTeX, duas passagens; texto idêntico a todas as 370 páginas do modular",
+  "mapa_paginacao": "Conferidos conceitos, oficinas, respostas, destinos do sumário e apêndices",
+  "testes_codigo": "36/36 aprovados; exemplos locais reproduzidos em codigo/EVIDENCIAS_CADERNOS.json",
+  "palavras_extraidas_incluindo_cabecalhos": 44811,
+  "nota": "Medições novas didáticas por bytes UTF-8, não tokens de LLM; revisão científica humana pendente."
+}

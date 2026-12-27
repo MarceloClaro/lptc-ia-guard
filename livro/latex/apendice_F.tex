@@ -1,0 +1,91 @@
+% Apêndice F — Práxis Operacional: Defesa Adversarial, Validação em Campo e MCP
+\renewcommand{\runmod}{APÊNDICE F • PRÁXIS OPERACIONAL}
+\hypertarget{apF}{}\pdfbookmark[0]{Apêndice F - Práxis operacional: Red-Team, campo e MCP}{apf}
+
+% ==================== PÁGINA F.1: DEFESA ADVERSARIAL E RED-TEAM ====================
+\pagehead{APÊNDICE F / 01}{Defesa adversarial e suíte Red-Team}{Mitigação prática contra ofuscação Unicode, homóglifos, negação e PII}
+Para levar a LPTC-IA Guard da teoria à práxis segura em produção, o repositório de código da obra incorpora a camada de endurecimento \texttt{guard\_hardening.py} e a suíte \texttt{test\_adversarial\_redteam.py}, que elevam a bateria automatizada de 36 para \textbf{56 testes determinísticos} (36 testes de núcleo + 20 testes Red-Team executados em 0,005 s) (OWASP, 2025; NIST, 2023).\par
+\labelstyle{1. VETORES DE AMEAÇA MITIGADOS EM CÓDIGO}
+\begin{center}
+\vspace{-4pt}
+\fontsize{8.2}{9.8}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{navy}\raggedright\arraybackslash}p{31mm}>{\raggedright\arraybackslash}p{36mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Ameaça adversarial} & \textbf{Mecanismo de defesa} & \textbf{Comportamento fail-closed}\\
+\midrule
+Unicode invisível (\texttt{ZWSP}, \textit{bidi}) & Varredura de faixas \texttt{U+200B–206F} e \texttt{U+FEFF}. & Bloqueia entrada com \texttt{G02\_UNICODE\_INVISIVEL} ou reverte candidata para $O$.\\[2pt]
+Homóglifos cirílicos/gregos & Mapeamento de confundíveis antes da triagem de padrões. & Detecta \textit{prompt injection} disfarçado (\texttt{G02\_HOMOGLIFO\_INJECTION}).\\[2pt]
+Quebra de polaridade e exceção & Assinatura ordenada de operadores (\textit{não, exceto, salvo, sem}). & Se $H$ ou $C$ perder negação ou exceção, reverte para $O$ (\texttt{G05\_FALLBACK}).\\[2pt]
+Vazamento de PII brasileiro & Expressões para CPF, CNPJ, telefone BR, e-mail e chaves API. & Bloqueia antes da compactação (\texttt{G03\_PII\_ESTENDIDO}).\\
+\bottomrule
+\end{tabularx}
+\vspace{-4pt}
+\end{center}
+\labelstyle{2. EXECUÇÃO LOCAL REPRODUZÍVEL}
+No diretório \texttt{codigo/} do projeto, o comando \texttt{python3 -m unittest discover -s . -p "test\_*.py" -v} valida integralmente os 56 testes sem dependência externa nem chamadas de rede, garantindo auditoria local em qualquer estação de trabalho (Macedo, 2025).\par
+\dicaLeigo{Pense na suíte Red-Team como um simulado de invasão controlada: antes de colocar o método para trabalhar com pessoas reais, testamos 20 truques de ataque para ter certeza de que as travas fecham sozinhas.}
+\vfill\smallnote{Apêndice F • Defesa adversarial determinística e suíte Red-Team (56/56 testes)}\clearpage
+
+% ==================== PÁGINA F.2: PRÁXIS DE CAMPO (N = 120 DUPLO-CEGO) ====================
+\pagehead{APÊNDICE F / 02}{Práxis de validação científica em campo ($n = 120$)}{Fluxo operacional duplo-cego, planilha estratificada e script estatístico}
+Para superar a limitação amostral dos pilotos históricos ($n = 12$) sem fabricar medições, a práxis científica da obra fornece o script executável \texttt{benchmark\_protocol.py} e a planilha estruturada de anotação duplo-cega em quatro etapas operacionais (Cohen, 1960; Wilcoxon, 1945):\par
+\labelstyle{1. COLETA ESTRATIFICADA E CEGAMENTO}
+Reúnem-se 120 instruções reais em português (30 por domínio: escolar/pedagógico, administrativo/jurídico, clínico/informativo e técnico/científico), incluindo 24 casos-limite adversariais (20\%). Os dois linguistas (\textit{Avaliador 1} e \textit{Avaliador 2}) preenchem \textit{Sim}, \textit{Não} ou \textit{Incerto} sem acesso às contagens de tokens, evitando viés de confirmação.\par
+\labelstyle{2. CONCORDÂNCIA, INFERÊNCIA E MULTI-TOKENIZADOR}
+O script \texttt{benchmark\_protocol.py} calcula automaticamente: (a) índice kappa de Cohen ($\kappa \ge 0{,}80$ exigido); (b) contagem em múltiplos tokenizadores (famílias \texttt{o200k}, \texttt{cl100k}, SentencePiece e Llama/Qwen via adaptador plugável); (c) teste pareado de postos sinalizados de Wilcoxon ($\alpha = 0{,}01$); e (d) intervalo de confiança por \textit{bootstrap} de 95\% (10.000 reamostragens com semente fixa) (Ahia et al., 2023; Pan et al., 2024).\par
+\labelstyle{3. EXPORTAÇÃO AUTOMÁTICA PARA PUBLICAÇÃO}
+Ao final da execução, o comando \texttt{python3 benchmark\_protocol.py --demo-piloto --latex-out tabela.tex} gera a tabela LaTeX pronta para submissão acadêmica acompanhada do recibo criptográfico SHA-256 do corpus analisado.\par
+\exemploLeigo{Na prática do pesquisador: basta preencher a planilha com os 120 casos reais, rodar o script Python e obter em segundos a tabela pronta em LaTeX, o valor-$p$ de Wilcoxon, o kappa de Cohen e o hash de auditoria.}
+\vfill\smallnote{Apêndice F • Práxis experimental reproduzível para benchmark aberto em português}\clearpage
+
+% ==================== PÁGINA F.3: PRÁXIS PEDAGÓGICA EM SALA DE AULA ====================
+\pagehead{APÊNDICE F / 03}{Práxis de validação pedagógica em sala de aula}{Instrumento de pré-teste, pós-teste e rubrica de clareza para leigos}
+Como a eficácia didática de um livro técnico também deve ser verificada empiricamente, incorpora-se abaixo o instrumento padrão de avaliação em oficinas presenciais ou remotas com estudantes, professores e leitores leigos (Bechara, 2009; Castilho, 2010):\par
+\labelstyle{1. DESENHO DA OFICINA AVALIATIVA (PRÉ-TESTE × PÓS-TESTE)}
+Antes de apresentar as 12 regras da LPTC-IA, cada participante reescreve cinco comandos ambíguos do cotidiano (\textbf{Pré-teste}, nota $N_{\text{pré}} \in [0, 10]$ e contagem de erros de escopo/polaridade $E_{\text{pré}}$). Após uma oficina prática baseada nos Módulos 01, 02, 06 e 11, aplica-se um conjunto equivalente (\textbf{Pós-teste}, $N_{\text{pós}}$ e $E_{\text{pós}}$), calculando-se o ganho $\Delta N = N_{\text{pós}} - N_{\text{pré}}$ e a redução de erros $\Delta E = E_{\text{pré}} - E_{\text{pós}}$.\par
+\labelstyle{2. RUBRICA OBJETIVA DE CORREÇÃO EM 4 NÍVEIS}
+\begin{center}
+\vspace{-4pt}
+\fontsize{8.2}{9.8}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{navy}\raggedright\arraybackslash}p{24mm}>{\color{teal}}p{14mm}X@{}}
+\toprule
+\textbf{Nível} & \textbf{Pontos} & \textbf{Critério observável na instrução escrita pelo aluno}\\
+\midrule
+Inicial & 0,0–3,5 & Mantém ambiguidade de escopo, omite restrições ou usa jargão vago.\\[1.5pt]
+Em transição & 4,0–6,5 & Define objetivo e público, mas ainda deixa datas relativas ou negações soltas.\\[1.5pt]
+Proficiente & 7,0–8,5 & Preserva números, polaridade e formato de saída com texto claro (Perfil H).\\[1.5pt]
+Auditável & 9,0–10,0 & Aplica concisão verificada, declara limites e exige abstenção quando falta dado.\\
+\bottomrule
+\end{tabularx}
+\vspace{-4pt}
+\end{center}
+\dicaLeigo{Para professores e gestores escolares: aplicar o pré-teste e o pós-teste leva menos de 40 minutos e transforma a oficina em evidência concreta de aprendizagem de leitura crítica e escrita técnica.}
+\vfill\smallnote{Apêndice F • Instrumento pronto para validação pedagógica em turmas reais}\clearpage
+
+% ==================== PÁGINA F.4: INTEGRAÇÃO MCP, OPENAPI E MATRIZ SWOT ====================
+\pagehead{APÊNDICE F / 04}{Integração MCP, contrato OpenAPI e matriz SWOT}{Ponte para agentes de IA e rastreabilidade das mitigações da obra}
+Para concretizar a evolução de ecossistema proposta na Fundamentação Interdisciplinar, o diretório \texttt{codigo/} inclui o servidor \texttt{lptc\_guard\_mcp\_server.py} (protocolo MCP JSON-RPC 2.0 via \texttt{stdio}) e o contrato REST \texttt{openapi\_spec.json} (OpenAPI 3.1) (OWASP, 2025; Rebedea et al., 2023):\par
+\labelstyle{1. FERRAMENTAS MCP E ENDPOINTS REST FAIL-CLOSED}
+\begin{itemize}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+\item \textbf{\texttt{lptc\_screen\_input}} (\texttt{POST /v1/screen}): executa triagem adversarial de entrada (Unicode invisível, homóglifos, \textit{prompt injection}, PII BR e datas inválidas).
+\item \textbf{\texttt{lptc\_evaluate\_candidates}} (\texttt{POST /v1/evaluate}): seleciona a menor candidata admissível ($\arg\min T_\tau$) entre $O$, $H$ e $C$ com travas de polaridade e hash SHA-256.
+\item \textbf{\texttt{lptc\_audit\_receipt}}: gera recibo criptográfico SHA-256 da decisão estruturada sem expor texto sensível nos registros de auditoria.
+\end{itemize}
+\labelstyle{2. MATRIZ SWOT DE MITIGAÇÃO OPERACIONAL DA OBRA}
+\begin{center}
+\vspace{-4pt}
+\fontsize{8.0}{9.6}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{navy}\raggedright\arraybackslash}p{22mm}>{\raggedright\arraybackslash}p{39mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Quadrante} & \textbf{Risco ou oportunidade} & \textbf{Solução incorporada na práxis da obra}\\
+\midrule
+Fraqueza & Piloto pequeno ($n=12$) e 1 tokenizador & Apêndice D + \texttt{benchmark\_protocol.py} + planilha 120 casos.\\[1.5pt]
+Fraqueza & Eficácia em sala ainda não medida & Instrumento Pré/Pós-teste e rubrica (Apêndice F/03).\\[1.5pt]
+Ameaça & \textit{Injection}, Unicode invisível e PII & \texttt{guard\_hardening.py} + 20 testes Red-Team (56/56 OK).\\[1.5pt]
+Ameaça & Compressores neurais (\textit{LLMLingua-2}) & Protocolo de ablação em 4 métricas + invariância fail-closed.\\[1.5pt]
+Oportunidade & Adoção por agentes e publicação aberta & Servidor MCP + OpenAPI 3.1 + exportação LaTeX com SHA-256.\\
+\bottomrule
+\end{tabularx}
+\vspace{-4pt}
+\end{center}
+\vfill\smallnote{Apêndice F • Ecossistema aberto (MCP/API) e fechamento operacional SWOT}\clearpage

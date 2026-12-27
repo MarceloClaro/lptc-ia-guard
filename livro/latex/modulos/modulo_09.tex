@@ -1,0 +1,534 @@
+% Módulo 09: Métricas e avaliação científica
+\modulehead{09}{Métricas e avaliação científica}\renewcommand{\runmod}{MÓDULO 09 • AVANÇADO}
+\pdfbookmark[1]{09.01 Desenho de um corpus}{licao09.01}
+\pagehead{MÓDULO 09 / LIÇÃO 01}{Desenho de um corpus}{Métricas e avaliação científica}
+Um corpus experimental precisa delimitar unidade de análise, amostragem, domínio, versão e condições de uso. O piloto CSSA/LPTC-IA emprega frases sintéticas construídas para explorar mecanismos; isso favorece inspeção de casos, mas não permite inferência populacional. Um estudo externo deve separar desenvolvimento e teste (Shannon, 1948; Cover; Thomas, 2006; Fawcett, 2006).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Escolha apenas frases cuja redução é evidente.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Escolha casos diversos com sucessos, empates, aumentos e falhas semânticas.}
+\labelstyle{ANÁLISE COMENTADA}
+O primeiro desenho tem viés de seleção. O segundo representa situações em que a técnica pode falhar, ainda sem ser amostra probabilística. Pré-registre critérios para evitar mudanças a posteriori (Pearson, 1895; Spearman, 1904).\par
+\labelstyle{NOTA TÉCNICA}
+O corpus sintético tem vantagem de controle sobre propriedades intencionalmente variadas; também sofre risco de refletir expectativas do elaborador. Separar amostra externa e definir seleção antes da medição é essencial (Cohen, 1960; Wilcoxon, 1945).\par
+\dicaLeigo{Um corpus de teste é uma coleção equilibrada de exemplos reais (fáceis, difíceis e pegadinhas) usada para descobrir se um método realmente funciona.}
+\vfill\smallnote{Corpus • correlação • matriz • incerteza}\clearpage
+\pagehead{MÓDULO 09 / OFICINA 01}{Desenho de um corpus}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Monte um estrato de quatro domínios: administração, ciência, educação e instrução técnica, propondo critérios de inclusão.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Incluir instruções com ação identificável, propriedades nominais e ao menos um exemplo de restrição, sem dados reais sensíveis. Balancear comprimento e complexidade; manter conjuntos separados (Fawcett, 2006; Pearson, 1895).}
+\labelstyle{TRANSFERÊNCIA}
+Crie uma ficha de inclusão para um caso que tenha uma negação e uma propriedade nominal, sem dados reais.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Unidade definida; diversidade; delimitação amostral.\par
+\exemploLeigo{Testar um guarda-chuva só em dia de sol não prova nada; um bom corpus inclui chuva fina, vento forte e casos-limite para testar de verdade.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 09.01}{Desenho de um corpus}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Ficha de inclusão sintética E01, domínio educação: “Não inclua alunos transferidos no total de matriculados ativos”. Ação incluir sob negação; objeto alunos transferidos; propriedades transferidos e ativos; restrição de escopo; dado pessoal ausente. Rotule por domínio, comprimento e complexidade antes de alocar a amostra (Spearman, 1904; Cover; Thomas, 2006).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top card
+\fill[black!6,rounded corners=4pt] (0.55,3.34) rectangle (10.35,4.94);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.5,3.40) rectangle (10.3,5.00);
+\fill[navy,rounded corners=3pt] (0.5,4.56) rectangle (10.3,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (5.4,4.78) {Negação};
+\node[ink,font=\fontsize{9.8}{11.8}\selectfont,align=center,text width=9.2cm] at (5.4,3.96) {\nohyph Não inclua};
+
+% Left branch card
+\fill[black!6,rounded corners=4pt] (0.25,0.24) rectangle (5.15,2.44);
+\draw[teal,line width=1.1pt,fill=pale,rounded corners=4pt] (0.2,0.30) rectangle (5.1,2.50);
+\fill[teal,rounded corners=3pt] (0.2,2.06) rectangle (5.1,2.50);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (2.65,2.28) {Propriedades};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (2.65,1.18) {\nohyph Transferidos; ativos};
+
+% Right branch card
+\fill[black!6,rounded corners=4pt] (5.65,0.24) rectangle (10.55,2.44);
+\draw[copper,line width=1.1pt,fill=sand,rounded corners=4pt] (5.6,0.30) rectangle (10.5,2.50);
+\fill[copper,rounded corners=3pt] (5.6,2.06) rectangle (10.5,2.50);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.05,2.28) {Ficha};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (8.05,1.18) {\nohyph E01; educação; sintético};
+
+% Curved semantic arrows
+\draw[->,teal,line width=1.25pt] (3.7,3.40) to[out=-125,in=75] (2.65,2.54);
+\draw[->,copper,line width=1.25pt] (7.1,3.40) to[out=-55,in=105] (8.05,2.54);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Unidade definida; diversidade; delimitação amostral.\par
+\vfill\smallnote{Lição 09.01 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{09.02 Corpus CSSA 134→100}{licao09.02}
+\pagehead{MÓDULO 09 / LIÇÃO 02}{Corpus CSSA 134→100}{Métricas e avaliação científica}
+A minuta CSSA anterior mediu 12 pares com contagens congeladas de 134 tokens originais e 100 reformulados, economia de 34/134 = 25,37\%. As reformulações foram elaboradas com intenção de preservar propriedades; não houve avaliação externa cega. A comparação representa o conjunto escolhido (Shannon, 1948; Cover; Thomas, 2006; Fawcett, 2006).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{134 tokens originais.}
+\panel{sand}{CANDIDATA / CONTRASTE}{100 tokens nas reformulações.}
+\labelstyle{ANÁLISE COMENTADA}
+O agregado é uma soma de pares com características diferentes. Um exemplo que aumentou tokens lembra que a regra de adjetivação não assegura redução. Não usar 25,37\% como previsão universal (Pearson, 1895; Spearman, 1904).\par
+\labelstyle{NOTA TÉCNICA}
+O resultado 134→100 pertence ao primeiro corpus e não é diretamente comparável com o corpus posterior. Diferenças de exemplos e critérios podem alterar o ganho, sem mudança na qualidade intrínseca da língua (Cohen, 1960; Wilcoxon, 1945).\par
+\dicaLeigo{No piloto CSSA histórico, 12 pares de frases caíram de 134 para 100 tokens (25,37\% menos) — um ótimo sinal inicial, mas ainda pequeno para generalizar para tudo.}
+\vfill\smallnote{Corpus • correlação • matriz • incerteza}\clearpage
+\pagehead{MÓDULO 09 / OFICINA 02}{Corpus CSSA 134→100}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Calcule quantos tokens permaneceriam em um corpus hipotético de 1.000 tokens se a taxa de 25,37\% se repetisse exatamente. Explique a limitação.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Aproximadamente 746,3 tokens, ou 746 ao arredondar. A hipótese de taxa constante não foi demonstrada; isso é exercício proporcional, não previsão de ganho (Fawcett, 2006; Pearson, 1895).}
+\labelstyle{TRANSFERÊNCIA}
+Escreva uma legenda honesta para um gráfico que apresente os dois pilotos lado a lado. Diga o que não pode concluir.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Cálculo; identificar hipótese; não extrapolar piloto.\par
+\exemploLeigo{Se um remédio funcionou bem em 12 voluntários, isso anima a pesquisar mais, mas ainda não autoriza dizer que funciona igual em 10 milhões de pessoas.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 09.02}{Corpus CSSA 134→100}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Legenda: “Economia agregada de entrada nos pilotos históricos CSSA (134→100; 25,37\%) e LPTC-IA Guard (165→136; 17,58\%, com retenção contábil para B11).” Corpus, política e medidas são diferentes; não é comparação controlada nem evidência de superioridade (Spearman, 1904; Cover; Thomas, 2006).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% CSSA Pilot Infographic (134 -> 100 tokens, exact verified pilot data)
+\draw[navy,line width=1pt,fill=softgray,rounded corners=4pt] (0.2,0.2) rectangle (10.6,5.0);
+\fill[navy,rounded corners=3pt] (0.2,4.58) rectangle (10.6,5.0);
+\node[white,font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont] at (5.4,4.79) {PILOTO HISTÓRICO CSSA (12 PARES MEDIDOS)};
+
+% Bar 1: Original 134
+\node[navy,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont,anchor=west] at (0.55,3.95) {Texto original (12 frases)};
+\fill[rulegray!45,rounded corners=3pt] (0.55,3.28) rectangle (9.2,3.72);
+\fill[copper,rounded corners=3pt] (0.55,3.28) rectangle (9.0,3.72);
+\node[navy,font=\sffamily\bfseries\fontsize{9.5}{11}\selectfont,anchor=west] at (9.18,3.5) {134};
+
+% Bar 2: CSSA 100
+\node[teal,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont,anchor=west] at (0.55,2.72) {Após transformação CSSA};
+\fill[rulegray!45,rounded corners=3pt] (0.55,2.05) rectangle (9.2,2.49);
+\fill[teal,rounded corners=3pt] (0.55,2.05) rectangle (6.86,2.49);
+\node[teal,font=\sffamily\bfseries\fontsize{9.5}{11}\selectfont,anchor=west] at (7.05,2.27) {100};
+
+% Highlight callout pill
+\draw[okgreen,fill=okbg,rounded corners=4pt,line width=1pt] (0.55,0.52) rectangle (10.25,1.62);
+\node[okgreen,font=\sffamily\bfseries\fontsize{10}{12}\selectfont] at (5.4,1.28) {Economia medida: 34 tokens a menos (25,37\%)};
+\node[muted,font=\sffamily\fontsize{8.2}{9.6}\selectfont,text width=9.5cm,align=center] at (5.4,0.82) {Atenção científica: amostra piloto de 12 pares (r = 0,7937) — resultado inicial, não regra universal.};
+\end{tikzpicture}
+\end{center}
+\smallnote{CSSA: 134 → 100 (25,37\%) • Guard: 165 → 136 (17,58\%) • Limite: Corpora diferentes}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Cálculo; identificar hipótese; não extrapolar piloto.\par
+\vfill\smallnote{Lição 09.02 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{09.03 Corpus LPTC-IA 165→136}{licao09.03}
+\pagehead{MÓDULO 09 / LIÇÃO 03}{Corpus LPTC-IA 165→136}{Métricas e avaliação científica}
+O piloto B01–B12 incluiu três versões de cada instrução: O, H e C. As somas foram O=165, H=144, C bruto=129 e I=136. O bruto C inclui alternativas rejeitadas, logo não representa resultado utilizável. A seleção conservadora reteve três originais, incluindo um caso em esclarecimento contabilizado (Shannon, 1948; Cover; Thomas, 2006; Fawcett, 2006).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{165 tokens de origem e 129 na candidata bruta.}
+\panel{sand}{CANDIDATA / CONTRASTE}{136 tokens na seleção conservadora, incluindo retenção contábil do caso ambíguo.}
+\labelstyle{ANÁLISE COMENTADA}
+A redução do C bruto é 21,82\%, mas seria enganoso apresentá-la como economia válida. O valor de seleção é 29/165 = 17,58\%, com 8 tokens a menos que H (Pearson, 1895; Spearman, 1904).\par
+\labelstyle{NOTA TÉCNICA}
+O caso de ambiguidade B11 é retido no agregado histórico para não excluir o texto de origem da contabilidade. No LPTC-IA Guard, o estado de esclarecimento não entrega uma candidata. Distinguir contabilização e emissão (Cohen, 1960; Wilcoxon, 1945).\par
+\dicaLeigo{No piloto LPTC-IA Guard (casos B01–B12), o texto bruto encolhia até 129 tokens, mas com as travas de segurança ficou em 136 — provando que segurança vem antes do menor número.}
+\vfill\smallnote{Corpus • correlação • matriz • incerteza}\clearpage
+\pagehead{MÓDULO 09 / OFICINA 03}{Corpus LPTC-IA 165→136}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Calcule a redução do perfil H e a economia incremental de I em relação a H.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{H: (165−144)/165 = 12,73\%. Incremental: (144−136)/144 = 5,56\%. É incorreto somar percentuais com denominadores distintos para obter 17,58\% (Fawcett, 2006; Pearson, 1895).}
+\labelstyle{TRANSFERÊNCIA}
+Calcule 29 tokens economizados como porcentagem da origem. Explique por que a retenção contábil não é uma saída utilizável.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Denominadores; distinguir bruto e admissível; restrições do corpus.\par
+\exemploLeigo{Entre economizar mais 7 tokens correndo risco de erro ou ficar com 136 tokens seguros (ainda 17,58\% menor que 165), o sistema escolheu proteger o sentido.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 09.03}{Corpus LPTC-IA 165→136}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+29/165 × 100 = 17,5757…\%, arredondado 17,58\%. O agregado inclui, para comparação contábil, os 7 tokens originais de B11; o sistema não emitiu reformulação nesse caso. Retenção contábil não é uma saída, nem o percentual é custo total de inferência (Spearman, 1904; Cover; Thomas, 2006).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% LPTC-IA Guard Pilot Infographic (O=165, H=144, I=136, C=129)
+\draw[navy,line width=1pt,fill=softgray,rounded corners=4pt] (0.2,0.2) rectangle (10.6,5.0);
+\fill[navy,rounded corners=3pt] (0.2,4.58) rectangle (10.6,5.0);
+\node[white,font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont] at (5.4,4.79) {PILOTO GUARD 0.2 (B01–B12): ECONOMIA COM SEGURANÇA};
+
+% O = 165
+\node[ink,font=\sffamily\bfseries\fontsize{8}{9.5}\selectfont,anchor=east] at (2.85,3.95) {Original (O)};
+\fill[navy,rounded corners=2pt] (3.0,3.75) rectangle (9.2,4.15);
+\node[navy,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont,anchor=west] at (9.35,3.95) {165};
+
+% H = 144
+\node[ink,font=\sffamily\bfseries\fontsize{8}{9.5}\selectfont,anchor=east] at (2.85,3.25) {Humana (H)};
+\fill[sky,rounded corners=2pt] (3.0,3.05) rectangle (8.41,3.45);
+\node[sky,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont,anchor=west] at (8.56,3.25) {144};
+
+% I = 136 (Selected safely!)
+\node[okgreen,font=\sffamily\bfseries\fontsize{8}{9.5}\selectfont,anchor=east] at (2.85,2.55) {Seleção (I) $\checkmark$};
+\fill[okgreen,rounded corners=2pt] (3.0,2.35) rectangle (8.11,2.75);
+\node[okgreen,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont,anchor=west] at (8.26,2.55) {136 (-17,58\%)};
+
+% C = 129 (Unfiltered!)
+\node[errred,font=\sffamily\bfseries\fontsize{8}{9.5}\selectfont,anchor=east] at (2.85,1.85) {Sem filtro (C) $\times$};
+\fill[errred!75,rounded corners=2pt] (3.0,1.65) rectangle (7.85,2.05);
+\node[errred,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont,anchor=west] at (8.0,1.85) {129 (reprovou 4!)};
+
+% Takeaway
+\draw[okgreen,fill=okbg,rounded corners=3pt,line width=0.8pt] (0.5,0.45) rectangle (10.3,1.32);
+\node[ink,font=\fontsize{8.6}{10.2}\selectfont,align=center,text width=9.4cm] at (5.4,0.88) {\nohyph O LPTC-IA Guard recusou 4 atalhos inseguros de C e ficou em \textbf{136 tokens seguros} (economia real de 29 tokens sobre O; B11 = Esclarecer).};
+\end{tikzpicture}
+\end{center}
+\smallnote{Origem: 165 • Retenção contábil: 136 • Diferença: 29 = 17,58\%}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Denominadores; distinguir bruto e admissível; restrições do corpus.\par
+\vfill\smallnote{Lição 09.03 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{09.04 Variáveis e Pearson}{licao09.04}
+\pagehead{MÓDULO 09 / LIÇÃO 04}{Variáveis e Pearson}{Métricas e avaliação científica}
+Pearson quantifica a associação linear entre variáveis numéricas. No piloto CSSA, A representava a quantidade de propriedades reformuladas, e ΔT a redução absoluta. O coeficiente de 0,7937 para A versus ΔT foi descritivo; a composição intencional da amostra e o pequeno n não sustentam causalidade (Pearson, 1895; Cover; Thomas, 2006).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Quantidade de propriedades aumentou em alguns dos pares.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Economia absoluta também aumentou em alguns pares.}
+\labelstyle{ANÁLISE COMENTADA}
+A associação pode refletir comprimento original e construção do corpus. Como ΔT deriva de TO e TC, correlações com esses valores compartilham dependências algébricas. Verificar dispersão e contraexemplos (Pearson, 1895; Laranjeira, 2026).\par
+\labelstyle{NOTA TÉCNICA}
+A correlação é sensível a observações influentes e condições de variância. Um gráfico de dispersão com casos rotulados permite inspecionar outliers. Uma medida escalar não substitui leitura dos dados (Pearson, 1895; Spearman, 1904).\par
+\dicaLeigo{A correlação de Pearson mede se duas grandezas sobem juntas em linha reta — por exemplo, se mais modificadores redundantes geram mais economia de tokens.}
+\vfill\smallnote{Corpus • correlação • matriz • incerteza}\clearpage
+\pagehead{MÓDULO 09 / OFICINA 04}{Variáveis e Pearson}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Use x=(1,2,3) e y=(2,4,6) e explique o resultado de Pearson em um exercício.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{A relação é linear positiva perfeita, r=1. Isso não implica causalidade; ambos os vetores foram construídos para mostrar a fórmula. Se uma variável for constante, o denominador pode ser zero e r é indefinido (Pearson, 1895; Shannon, 1948).}
+\labelstyle{TRANSFERÊNCIA}
+Proponha um caso com muitas propriedades mas redução zero; indique como poderia afetar a correlação.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Associação linear; variância diferente de zero; não inferir causalidade.\par
+\exemploLeigo{No dia a dia, é como notar que quanto mais itens supérfluos você tira da mala, mais leve ela fica na balança, numa relação quase proporcional.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 09.04}{Variáveis e Pearson}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Caso: instrução com cinco propriedades já compactas, todas indispensáveis. x=5; y=0 tokens economizados. Em um conjunto com tendência positiva, esse ponto pode reduzir a correlação ao contrariar a relação linear, mas o efeito exato depende das demais observações. Não inferir causalidade (Pearson, 1895; Cover; Thomas, 2006).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top-left card
+\fill[black!6,rounded corners=4pt] (0.25,2.64) rectangle (5.15,4.94);
+\draw[teal,line width=1pt,fill=skybg,rounded corners=4pt] (0.2,2.70) rectangle (5.1,5.00);
+\fill[teal,rounded corners=3pt] (0.2,4.56) rectangle (5.1,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (2.65,4.78) {Propriedades};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (2.65,3.62) {\nohyph 5};
+
+% Top-right card
+\fill[black!6,rounded corners=4pt] (5.65,2.64) rectangle (10.55,4.94);
+\draw[okgreen,line width=1pt,fill=okbg,rounded corners=4pt] (5.6,2.70) rectangle (10.5,5.00);
+\fill[okgreen,rounded corners=3pt] (5.6,4.56) rectangle (10.5,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.05,4.78) {$\checkmark$ Economia};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (8.05,3.62) {\nohyph 0 tokens};
+
+% Bottom synthesis card
+\fill[black!6,rounded corners=4pt] (0.55,0.24) rectangle (10.35,1.88);
+\draw[okgreen,line width=1.15pt,fill=okbg,rounded corners=4pt] (0.5,0.30) rectangle (10.3,1.94);
+\fill[okgreen,rounded corners=3pt] (0.5,1.50) rectangle (10.3,1.94);
+\node[white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (5.4,1.72) {Efeito};
+\node[ink,font=\fontsize{9.6}{11.4}\selectfont,align=center,text width=9.2cm] at (5.4,0.88) {\nohyph Ponto pode enfraquecer tendência};
+
+% Converging arrows
+\draw[->,teal,line width=1.2pt] (2.65,2.70) to[out=-90,in=130] (4.0,1.98);
+\draw[->,okgreen,line width=1.2pt] (8.05,2.70) to[out=-90,in=50] (6.8,1.98);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Associação linear; variância diferente de zero; não inferir causalidade.\par
+\vfill\smallnote{Lição 09.04 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{09.05 Spearman e robustez}{licao09.05}
+\pagehead{MÓDULO 09 / LIÇÃO 05}{Spearman e robustez}{Métricas e avaliação científica}
+Spearman avalia associação monotônica entre postos. Empates precisam de tratamento adequado; o coeficiente pode divergir de Pearson quando a relação não é linear ou há observações influentes. No estudo CSSA, Spearman de A com economia absoluta foi 0,8130 e com a proporcional 0,5780, apenas descritivos (Spearman, 1904; Pearson, 1895).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Vetores com aumento monotônico, porém não linear.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Comparar correlação dos valores e dos postos.}
+\labelstyle{ANÁLISE COMENTADA}
+Em uma relação estritamente crescente sem empates, os postos podem coincidir mesmo se a relação não for linear. A análise de sensibilidade por exclusão de casos informa influência, mas não cria dado independente (Spearman, 1904; Laranjeira, 2026).\par
+\labelstyle{NOTA TÉCNICA}
+Spearman pode ser útil quando a quantidade de propriedades assume poucos níveis e tem empates. O cálculo deve especificar a política de postos, normalmente atribuindo postos médios a empates (Spearman, 1904; Wilcoxon, 1945).\par
+\dicaLeigo{A correlação de Spearman olha para o ranking (quem vem primeiro, segundo, terceiro), funcionando melhor quando há um caso fora da curva.}
+\vfill\smallnote{Corpus • correlação • matriz • incerteza}\clearpage
+\pagehead{MÓDULO 09 / OFICINA 05}{Spearman e robustez}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Use x=(1,2,3,4), y=(1,4,9,16) e explique a diferença esperada entre Spearman e Pearson.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Os postos têm a mesma ordem e Spearman é 1. Pearson não é exatamente 1 porque os valores não são proporcionais linearmente. Não atribuir diferença a erro de cálculo (Spearman, 1904; Pearson, 1895).}
+\labelstyle{TRANSFERÊNCIA}
+Ordene o vetor (2,1,2,3) em postos médios; verifique que as duas ocorrências de 2 recebem o mesmo posto.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Ordem dos postos; tratamento de empates; sensibilidade.\par
+\exemploLeigo{Se numa turma de 10 alunos um bilionário entra na sala, a média de renda explode, mas a ordem (ranking) dos demais quase não muda — Spearman protege dessa distorção.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 09.05}{Spearman e robustez}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Ordenação: 1, 2, 2, 3. O valor 1 recebe posto 1; os valores 2 ocupam posições 2 e 3, portanto ambos recebem posto médio 2,5; o 3 recebe posto 4. Na ordem original, os postos são (2,5; 1; 2,5; 4) (Spearman, 1904; Wilcoxon, 1945).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top card
+\fill[black!6,rounded corners=4pt] (0.55,3.34) rectangle (10.35,4.94);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.5,3.40) rectangle (10.3,5.00);
+\fill[navy,rounded corners=3pt] (0.5,4.56) rectangle (10.3,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (5.4,4.78) {Vetor original};
+\node[ink,font=\fontsize{9.8}{11.8}\selectfont,align=center,text width=9.2cm] at (5.4,3.96) {\nohyph 2; 1; 2; 3};
+
+% Left branch card
+\fill[black!6,rounded corners=4pt] (0.25,0.24) rectangle (5.15,2.44);
+\draw[teal,line width=1.1pt,fill=pale,rounded corners=4pt] (0.2,0.30) rectangle (5.1,2.50);
+\fill[teal,rounded corners=3pt] (0.2,2.06) rectangle (5.1,2.50);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (2.65,2.28) {Ordenado};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (2.65,1.18) {\nohyph 1; 2; 2; 3};
+
+% Right branch card
+\fill[black!6,rounded corners=4pt] (5.65,0.24) rectangle (10.55,2.44);
+\draw[copper,line width=1.1pt,fill=sand,rounded corners=4pt] (5.6,0.30) rectangle (10.5,2.50);
+\fill[copper,rounded corners=3pt] (5.6,2.06) rectangle (10.5,2.50);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.05,2.28) {Postos};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (8.05,1.18) {\nohyph 2,5; 1; 2,5; 4};
+
+% Curved semantic arrows
+\draw[->,teal,line width=1.25pt] (3.7,3.40) to[out=-125,in=75] (2.65,2.54);
+\draw[->,copper,line width=1.25pt] (7.1,3.40) to[out=-55,in=105] (8.05,2.54);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Ordem dos postos; tratamento de empates; sensibilidade.\par
+\vfill\smallnote{Lição 09.05 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{09.06 Matriz de confusão}{licao09.06}
+\pagehead{MÓDULO 09 / LIÇÃO 06}{Matriz de confusão}{Métricas e avaliação científica}
+Uma matriz de confusão compara predição binária com uma referência definida. No corpus LPTC-IA, a heurística “C tem menos tokens que O” foi comparada à aprovação contextual do elaborador, não a um padrão-ouro independente. Resultado: VP=8, FP=3, FN=0, VN=1 (Fawcett, 2006; Macedo, 2025).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Aceitar toda candidata menor que o original.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Aceitar somente candidata admissível e com ganho.}
+\labelstyle{ANÁLISE COMENTADA}
+A heurística ingênua aceitaria três candidatas reprovadas. A seleção conservadora usa rótulos prévios; sua avaliação não é comparação cega com novos dados. A matriz do piloto descreve apenas a heurística (Fawcett, 2006; Laranjeira, 2026).\par
+\labelstyle{NOTA TÉCNICA}
+A escolha de classe positiva deve ser explicitada: neste teste, positiva significa candidata aprovada pela referência e a heurística prediz positivo se os tokens diminuem. Trocar orientação altera interpretações (Fawcett, 2006; NIST, 2023).\par
+\dicaLeigo{A matriz de confusão é uma tabelinha 2×2 que separa acertos reais de “falsos alarmes” e “erros que passaram batido”.}
+\vfill\smallnote{Corpus • correlação • matriz • incerteza}\clearpage
+\pagehead{MÓDULO 09 / OFICINA 06}{Matriz de confusão}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Calcule precisão, sensibilidade, especificidade e acurácia para a matriz 8,3,0,1.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Precisão 8/11 = 72,73\%; sensibilidade 8/8 = 100\%; especificidade 1/4 = 25\%; acurácia 9/12 = 75\%. Os denominadores revelam a pequena quantidade de negativos (Fawcett, 2006; OWASP, 2025).}
+\labelstyle{TRANSFERÊNCIA}
+Escreva a matriz com linhas rótulo aprovado/rejeitado e colunas prediz aceitar/rejeitar. Confira as somas.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Orientação da matriz; denominadores; referência não independente.\par
+\exemploLeigo{No detector de spam do e-mail: bloquear spam é acerto (VP); mandar um e-mail importante da escola para o lixo eletrônico é falso positivo (FP).}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 09.06}{Matriz de confusão}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Linhas: aprovado/rejeitado; colunas: aceitar/rejeitar. Aprovado: 8, 0; rejeitado: 3, 1. Linhas somam 8 e 4; colunas, 11 e 1; total 12. Os três falsos positivos são candidatos incorretamente aceitos pela heurística C menor que O (Fawcett, 2006; Rebedea et al., 2023).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}
+
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\node at(4,2.95){Aceitar};\node at(6,2.95){Rejeitar};
+\node[anchor=east] at(2.9,1.85){Aprovado};\node[anchor=east] at(2.9,.65){Rejeitado};
+\foreach \x/\y/\t/\c in {3/1.25/8/pale,5/1.25/0/sand,3/.05/3/sand,5/.05/1/pale}{
+\fill[\c] (\x,\y) rectangle +(2,1.2);\draw[rulegray] (\x,\y) rectangle +(2,1.2);\node[font=\sffamily\bfseries\large] at(\x+1,\y+.6){\t};}
+\node[anchor=west] at(7.2,1.85){8};\node[anchor=west] at(7.2,.65){4};
+\node[below] at(4,0){11};\node[below] at(6,0){1};
+\node[below] at(7.6,0){12};
+\end{tikzpicture}
+\end{center}
+\smallnote{Aprovado: Aceitar=8; rejeitar=0 • Rejeitado: Aceitar=3; rejeitar=1 • Total: 12; três falsos positivos}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Orientação da matriz; denominadores; referência não independente.\par
+\vfill\smallnote{Lição 09.06 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{09.07 Convolução e localização}{licao09.07}
+\pagehead{MÓDULO 09 / LIÇÃO 07}{Convolução e localização}{Métricas e avaliação científica}
+A convolução utilizada na CSSA é uma soma local ilustrativa, diferente de uma matriz de confusão. Em janelas sobre uma sequência de indicadores de modificadores, ela ajuda a localizar trechos densos. A marcação deve vir de um processo de análise definido e testado. Não estima fidelidade nem indica causalidade (Shannon, 1948; Cover; Thomas, 2006; Fawcett, 2006).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Vetor de exemplo: 0,0,1,1,1.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Matriz com linhas 11100, 01110, 00111.}
+\labelstyle{ANÁLISE COMENTADA}
+O produto matriz-vetor fornece 1,2,3. Como o núcleo de uns é simétrico, convolução e correlação cruzada coincidem nesse exemplo. Com núcleos não simétricos a orientação importa (Pearson, 1895; Spearman, 1904).\par
+\labelstyle{NOTA TÉCNICA}
+A matriz de convolução é uma transformação linear para definir densidade em janela. A matriz de confusão é uma contagem de decisões. Usar nomes corretos previne que duas análises diferentes sejam interpretadas como a mesma ferramenta (Cohen, 1960; Wilcoxon, 1945).\par
+\dicaLeigo{A ideia de janela deslizante (convolução) funciona como uma lupa que percorre a frase de pedaço em pedaço, examinando cada termo com seus vizinhos.}
+\vfill\smallnote{Corpus • correlação • matriz • incerteza}\clearpage
+\pagehead{MÓDULO 09 / OFICINA 07}{Convolução e localização}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Para x=(1,1,0,1,0), janela válida de três uns, obtenha o vetor resultante.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{(2,2,1). A primeira janela soma 1+1+0, a segunda 1+0+1, a terceira 0+1+0. Relatar janela, unidade e uso de padding se houver (Fawcett, 2006; Pearson, 1895).}
+\labelstyle{TRANSFERÊNCIA}
+Crie uma matriz de confusão hipotética 2×2 e uma janela 3 de indicadores. Explique o que cada saída representa.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Unidade de análise; dimensão; operação verificável.\par
+\exemploLeigo{Ao revisar um texto comprido, você lê trecho por trecho para conferir se um “não” no começo da frase muda o sentido do verbo logo ao lado.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 09.07}{Convolução e localização}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Matriz hipotética: linhas positivas e negativas, colunas aceitar/rejeitar, (4,1; 2,3). São contagens de classificação. Já x=(1,0,1,1) com janela de três uns produz (2,2), densidade local do indicador. Uma matriz de confusão avalia erros; convolução descreve padrões em janelas (Spearman, 1904; Cover; Thomas, 2006).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}
+
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\foreach \x/\v in {1/1,2.7/0,4.4/1,6.1/1}{\draw[fill=pale,rulegray] (\x,2) rectangle +(1.4,.7);\node at(\x+.7,2.35){\v};}
+\draw[teal,thick] (1,1.9)--(5.8,1.9)--(5.8,1.65)--(1,1.65)--cycle;
+\draw[copper,thick] (2.7,1.4)--(7.5,1.4)--(7.5,1.15)--(2.7,1.15)--cycle;
+\node[below,teal] at(3.4,1.1){1+0+1=2};
+\node[below,copper] at(5.1,.5){0+1+1=2};
+\node[anchor=west,align=left] at(8,1.8){Janela de 3\\sem padding};
+\end{tikzpicture}
+\end{center}
+\smallnote{Confusão: [4 1; 2 3] • Indicadores: 1 0 1 1 • Convolução: 2 2}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Unidade de análise; dimensão; operação verificável.\par
+\vfill\smallnote{Lição 09.07 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{09.08 Concordância entre avaliadores}{licao09.08}
+\pagehead{MÓDULO 09 / LIÇÃO 08}{Concordância entre avaliadores}{Métricas e avaliação científica}
+A revisão semântica deve usar critérios explícitos, avaliadores cegos quando possível e informação sobre discordâncias. O kappa de Cohen considera concordância observada e esperada por marginais. Não substituir uma discussão linguística por um coeficiente, e não tratar rótulos do elaborador como avaliação externa (Cohen, 1960; Fawcett, 2006).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Dois avaliadores concordam em oito decisões de dez.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Concordância bruta = 80\%.}
+\labelstyle{ANÁLISE COMENTADA}
+O kappa depende também da distribuição marginal das classes; 80\% não basta para calculá-lo. Uma classe rara pode produzir interpretação difícil da métrica. Relatar matriz de julgamentos (Cohen, 1960; Kuhn, 2014).\par
+\labelstyle{NOTA TÉCNICA}
+A concordância observada alta pode coexistir com kappa baixo quando distribuições marginais são muito assimétricas. Reportar marginais e decisões não concordantes evita atribuir uma nota sem contexto (Cohen, 1960; NIST, 2023).\par
+\dicaLeigo{Concordância entre avaliadores mede se duas pessoas diferentes, revisando o mesmo texto separadamente, chegam à mesma conclusão.}
+\vfill\smallnote{Corpus • correlação • matriz • incerteza}\clearpage
+\pagehead{MÓDULO 09 / OFICINA 08}{Concordância entre avaliadores}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Duas pessoas classificam dez casos como manter ou rejeitar. Ambas marcam cinco manter; concordam em oito. Calcule kappa.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Com marginais 0,5/0,5, concordância esperada é 0,5. Kappa=(0,8−0,5)/(1−0,5)=0,6. Resultado hipotético; não é métrica observada do piloto (Cohen, 1960; Macedo, 2025).}
+\labelstyle{TRANSFERÊNCIA}
+Imagine um corpus quase todo aprovado pelos dois revisores. Por que a acurácia da concordância bruta pode ser enganosa?\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Marginais; acordo observado; discordâncias justificadas.\par
+\exemploLeigo{Se um professor dá nota 10 e outro dá nota 4 para a mesma redação, o critério está vago. Revisores precisam de regras claras para concordarem entre si.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 09.08}{Concordância entre avaliadores}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Se quase todos os casos forem aprovados, dois revisores podem concordar muito apenas por aderirem à classe dominante. A concordância bruta não desconta concordância esperada pelas marginais. Calcule kappa quando definido e examine matriz, prevalência de classes e divergências críticas (Cohen, 1960; Fawcett, 2006).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top card
+\fill[black!6,rounded corners=4pt] (0.55,3.34) rectangle (10.35,4.94);
+\draw[okgreen,line width=1pt,fill=okbg,rounded corners=4pt] (0.5,3.40) rectangle (10.3,5.00);
+\fill[okgreen,rounded corners=3pt] (0.5,4.56) rectangle (10.3,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (5.4,4.78) {$\checkmark$ Classe dominante};
+\node[ink,font=\fontsize{9.8}{11.8}\selectfont,align=center,text width=9.2cm] at (5.4,3.96) {\nohyph Aprovar};
+
+% Left branch card
+\fill[black!6,rounded corners=4pt] (0.25,0.24) rectangle (5.15,2.44);
+\draw[teal,line width=1.1pt,fill=pale,rounded corners=4pt] (0.2,0.30) rectangle (5.1,2.50);
+\fill[teal,rounded corners=3pt] (0.2,2.06) rectangle (5.1,2.50);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (2.65,2.28) {Concordância bruta};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (2.65,1.18) {\nohyph Pode ficar elevada};
+
+% Right branch card
+\fill[black!6,rounded corners=4pt] (5.65,0.24) rectangle (10.55,2.44);
+\draw[copper,line width=1.1pt,fill=sand,rounded corners=4pt] (5.6,0.30) rectangle (10.5,2.50);
+\fill[copper,rounded corners=3pt] (5.6,2.06) rectangle (10.5,2.50);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.05,2.28) {Análise};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (8.05,1.18) {\nohyph Kappa + marginais + divergências};
+
+% Curved semantic arrows
+\draw[->,teal,line width=1.25pt] (3.7,3.40) to[out=-125,in=75] (2.65,2.54);
+\draw[->,copper,line width=1.25pt] (7.1,3.40) to[out=-55,in=105] (8.05,2.54);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Marginais; acordo observado; discordâncias justificadas.\par
+\vfill\smallnote{Lição 09.08 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{09.09 Teste pareado e incerteza}{licao09.09}
+\pagehead{MÓDULO 09 / LIÇÃO 09}{Teste pareado e incerteza}{Métricas e avaliação científica}
+Comparar O e I na mesma instrução reduz variação entre tarefas. Intervalos de confiança por reamostragem pareada podem descrever a incerteza estimada sob um desenho adequado. Em corpus pequeno e intencional, a inferência limita-se às hipóteses do procedimento, não à língua inteira (Wilcoxon, 1945; Spearman, 1904).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Medir somente a média antes e a média depois sem preservar os pares.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Guardar observações pareadas e distribuir diferenças por caso.}
+\labelstyle{ANÁLISE COMENTADA}
+Os pares permitem ver aumentos, empates e reduções, e não apenas o total. A reamostragem deve manter o par para respeitar dependência. É necessário documentar a semente e o método (Wilcoxon, 1945; Pearson, 1895).\par
+\labelstyle{NOTA TÉCNICA}
+O intervalo estimado não corrige viés de amostragem. Mesmo uma estatística precisa em dados escolhidos pode não representar textos naturais de outros domínios. Repetir com fontes heterogêneas e amostra pré-registrada (Wilcoxon, 1945; Cover; Thomas, 2006).\par
+\dicaLeigo{Teste pareado compara “antes e depois” na mesma frase, evitando comparar maçãs com bananas e mostrando a margem de incerteza.}
+\vfill\smallnote{Corpus • correlação • matriz • incerteza}\clearpage
+\pagehead{MÓDULO 09 / OFICINA 09}{Teste pareado e incerteza}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Descreva um experimento com corpus independente e comparação H versus I.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Pré-definir amostra e domínios, pedir propostas sem conhecer rótulos do teste, avaliar requisitos cegamente e calcular diferença pareada. Relatar intervalos de confiança, violações e custos completos (Wilcoxon, 1945; Laranjeira, 2026).}
+\labelstyle{TRANSFERÊNCIA}
+Explique como dividir dados sem colocar duas reformulações quase idênticas do mesmo texto em treino e teste.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Pares preservados; teste independente; metodologia pré-definida.\par
+\exemploLeigo{Para saber se um tênis novo melhora a corrida, faz mais sentido testar o mesmo corredor com os dois tênis do que comparar um atleta com um iniciante.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 09.09}{Teste pareado e incerteza}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Atribua um identificador à origem de cada texto. Agrupe todas as paráfrases, revisões e versões pelo mesmo identificador e divida os grupos inteiros entre desenvolvimento e teste. Verifique duplicatas e similaridade antes de congelar a divisão. Não ajuste regras após conhecer rótulos do teste (Wilcoxon, 1945; Fawcett, 2006).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\fill[black!5,rounded corners=4pt] (0.25,3.59) rectangle (10.60,4.83);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.20,3.63) rectangle (10.55,4.87);
+\fill[navy,rounded corners=2pt] (0.20,3.63) rectangle (0.38,4.87);
+\fill[navy] (0.95,4.25) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,4.25) {1};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=navy] at (1.42,4.25) {\nohyph Origem A};
+\draw[navy!35,line width=0.6pt] (4.05,3.81)--(4.05,4.69);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,4.25) {\nohyph Original + variantes juntos};
+\fill[black!5,rounded corners=4pt] (0.25,1.89) rectangle (10.60,3.13);
+\draw[teal,line width=1pt,fill=skybg,rounded corners=4pt] (0.20,1.93) rectangle (10.55,3.17);
+\fill[teal,rounded corners=2pt] (0.20,1.93) rectangle (0.38,3.17);
+\fill[teal] (0.95,2.55) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,2.55) {2};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=teal] at (1.42,2.55) {\nohyph Desenv.};
+\draw[teal!35,line width=0.6pt] (4.05,2.11)--(4.05,2.99);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,2.55) {\nohyph Grupos A e B};
+\fill[black!5,rounded corners=4pt] (0.25,0.19) rectangle (10.60,1.43);
+\draw[copper,line width=1pt,fill=sand,rounded corners=4pt] (0.20,0.23) rectangle (10.55,1.47);
+\fill[copper,rounded corners=2pt] (0.20,0.23) rectangle (0.38,1.47);
+\fill[copper] (0.95,0.85) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,0.85) {3};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=copper] at (1.42,0.85) {\nohyph Teste cego};
+\draw[copper!35,line width=0.6pt] (4.05,0.41)--(4.05,1.29);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,0.85) {\nohyph Grupos C e D};
+\draw[->,navy,line width=1.2pt] (0.95,3.62)--(0.95,3.19);
+\draw[->,teal,line width=1.2pt] (0.95,1.92)--(0.95,1.49);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Pares preservados; teste independente; metodologia pré-definida.\par
+\vfill\smallnote{Lição 09.09 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{09.10 Métrica de tarefa e custo completo}{licao09.10}
+\pagehead{MÓDULO 09 / LIÇÃO 10}{Métrica de tarefa e custo completo}{Métricas e avaliação científica}
+Uma avaliação útil mede não somente tokens, mas a resposta à tarefa: cobertura de requisitos, factualidade, formato, latência e custo de chamadas. Uma redução textual com maior taxa de violação não deve ser apresentada como benefício operacional líquido. A aceitação pode exigir limites de risco diferenciados (Shannon, 1948; Cover; Thomas, 2006; Fawcett, 2006).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Relatar economia de tokens como único resultado.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Relatar economia bruta, sobrecarga, custo total e violações.}
+\labelstyle{ANÁLISE COMENTADA}
+A segunda abordagem torna visíveis tradeoffs. No protótipo 0.2, não se mediram tokens do próprio guardrail nem sucesso da tarefa. Não há evidência de economia financeira em produção (Pearson, 1895; Spearman, 1904).\par
+\labelstyle{NOTA TÉCNICA}
+Uma tarefa pode ter critérios críticos e não críticos. O ganho médio não compensa uma violação crítica de privacidade ou uma negação invertida. Definir gates antes de otimizar e reportar os resultados de cada critério (Cohen, 1960; Wilcoxon, 1945).\par
+\dicaLeigo{Métrica de tarefa e custo completo olha para o pacote inteiro: não basta gastar menos tokens no pedido se a tarefa final sair errada ou precisar de retrabalho.}
+\vfill\smallnote{Corpus • correlação • matriz • incerteza}\clearpage
+\pagehead{MÓDULO 09 / OFICINA 10}{Métrica de tarefa e custo completo}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Defina três critérios de aceitação para uma tarefa administrativa de geração de tabelas, além de tokens.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Colunas exatas e 100\% das linhas exigidas; nenhum dado pessoal não autorizado; cálculo dos totais conferido contra a fonte. Esses alvos são propostos, não resultados demonstrados (Fawcett, 2006; Pearson, 1895).}
+\labelstyle{TRANSFERÊNCIA}
+Proponha uma tabela de resultados que distinga economia, taxa de violação crítica e custo de revisão.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Métricas de tarefa; critérios críticos; custo ponta a ponta.\par
+\exemploLeigo{Um voo com 3 conexões parece mais barato na passagem, mas se você gastar extra com táxi, comida e perder um dia de trabalho, o custo completo sai maior.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 09.10}{Métrica de tarefa e custo completo}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Tabela-modelo: método, n de tarefas, tokens entrada total, tokens saída, economia sobre O, violações críticas/n, minutos de revisão, custo por tarefa bem-sucedida e sucesso/n. Preencher com observações futuras e intervalos; não atribuir valores ausentes. A economia não compensa violação crítica (Spearman, 1904; Cover; Thomas, 2006).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top card
+\fill[black!6,rounded corners=4pt] (0.55,3.34) rectangle (10.35,4.94);
+\draw[okgreen,line width=1pt,fill=okbg,rounded corners=4pt] (0.5,3.40) rectangle (10.3,5.00);
+\fill[okgreen,rounded corners=3pt] (0.5,4.56) rectangle (10.3,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (5.4,4.78) {$\checkmark$ Eficiência};
+\node[ink,font=\fontsize{9.8}{11.8}\selectfont,align=center,text width=9.2cm] at (5.4,3.96) {\nohyph Tokens e custo total};
+
+% Left branch card
+\fill[black!6,rounded corners=4pt] (0.25,0.24) rectangle (5.15,2.44);
+\draw[errred,line width=1.1pt,fill=errbg,rounded corners=4pt] (0.2,0.30) rectangle (5.1,2.50);
+\fill[errred,rounded corners=3pt] (0.2,2.06) rectangle (5.1,2.50);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (2.65,2.28) {$\times$ Segurança};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (2.65,1.18) {\nohyph Violações críticas / n};
+
+% Right branch card
+\fill[black!6,rounded corners=4pt] (5.65,0.24) rectangle (10.55,2.44);
+\draw[teal,line width=1.1pt,fill=skybg,rounded corners=4pt] (5.6,0.30) rectangle (10.5,2.50);
+\fill[teal,rounded corners=3pt] (5.6,2.06) rectangle (10.5,2.50);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.05,2.28) {Desempenho};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (8.05,1.18) {\nohyph Sucesso e revisão};
+
+% Curved semantic arrows
+\draw[->,errred,line width=1.25pt] (3.7,3.40) to[out=-125,in=75] (2.65,2.54);
+\draw[->,teal,line width=1.25pt] (7.1,3.40) to[out=-55,in=105] (8.05,2.54);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Métricas de tarefa; critérios críticos; custo ponta a ponta.\par
+\vfill\smallnote{Lição 09.10 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+

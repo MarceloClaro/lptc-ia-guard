@@ -1,0 +1,61 @@
+\documentclass[11pt,a5paper,twoside]{article}
+\usepackage{babel}
+\babelprovide[main, import]{brazilian}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\setmonofont{Liberation Mono}
+\usepackage[a5paper,twoside,top=15.5mm,bottom=15.5mm,inner=18mm,outer=12.5mm,headheight=14pt,headsep=3mm,footskip=8mm]{geometry}
+\usepackage{graphicx,xcolor,amssymb,amsmath,array,booktabs,tabularx,fancyhdr,hyperref}
+\usepackage{tikz}
+\usepackage{microtype}
+\definecolor{navy}{HTML}{102638}
+\definecolor{teal}{HTML}{0D686B}
+\definecolor{copper}{HTML}{CF773D}
+\definecolor{ink}{HTML}{172D3A}
+\definecolor{muted}{HTML}{48606B}
+\definecolor{pale}{HTML}{E9F4F1}
+\definecolor{sand}{HTML}{FAF0E5}
+\definecolor{rulegray}{HTML}{CAD7DA}
+\definecolor{okgreen}{HTML}{1D7A4C}
+\definecolor{okbg}{HTML}{E7F6EE}
+\definecolor{errred}{HTML}{B83B3B}
+\definecolor{errbg}{HTML}{FDECEC}
+\definecolor{warnamber}{HTML}{B86B11}
+\definecolor{warnbg}{HTML}{FEF5E7}
+\definecolor{sky}{HTML}{1F5F8B}
+\definecolor{skybg}{HTML}{EAF3FA}
+\definecolor{softgray}{HTML}{F5F7F8}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={LPTC-IA: Português técnico para inteligência artificial},pdfauthor={Marcelo Claro Laranjeira},pdfsubject={Linguagem técnica controlada, CSSA e guardrails},pdfkeywords={LPTC-IA, português, IA, CSSA, guardrails}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\runmod}{LPTC-IA}
+\fancyhead[LE]{\sffamily\fontsize{8.4}{10}\selectfont\color{muted}PORTUGUÊS TÉCNICO}
+\fancyhead[RE]{\sffamily\fontsize{8.4}{10}\selectfont\color{muted}\runmod}
+\fancyhead[LO]{\sffamily\fontsize{8.4}{10}\selectfont\color{muted}\runmod}
+\fancyhead[RO]{\sffamily\fontsize{8.4}{10}\selectfont\color{muted}PORTUGUÊS TÉCNICO}
+\fancyfoot[LE,RO]{\sffamily\bfseries\color{teal}\thepage}
+\fancyfoot[RE,LO]{\sffamily\fontsize{8}{10}\selectfont\color{muted}LPTC-IA GUARD • OBRA ÚNICA • ESTADO DA ARTE}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.2pt}
+\setlength{\emergencystretch}{1.8em}
+\hyphenpenalty=50\exhyphenpenalty=50\lefthyphenmin=2\righthyphenmin=2
+\raggedbottom
+\linespread{1.09}
+\color{ink}
+\newcommand{\nohyph}{\lefthyphenmin=62\righthyphenmin=62\hyphenpenalty=10000\exhyphenpenalty=10000\emergencystretch=3em}
+\newcommand{\bodyfont}{\fontsize{10.5}{12.9}\selectfont}
+\newcommand{\labelstyle}[1]{\par\vspace{4pt}{\sffamily\bfseries\fontsize{9.1}{10.6}\selectfont\color{teal}#1}\par\vspace{1pt}}
+\newcommand{\smallnote}[1]{{\fontsize{9.2}{11.4}\selectfont\color{muted}#1\par}}
+\newcommand{\pagehead}[3]{\noindent{\sffamily\bfseries\fontsize{8.8}{10.5}\selectfont\color{teal}#1}\par\vspace{3pt}{\sffamily\bfseries\fontsize{17.2}{20}\selectfont\color{navy}\raggedright #2\par}\vspace{3pt}{\sffamily\fontsize{9.3}{11.5}\selectfont\color{muted}#3\par}\vspace{3.5pt}{\color{rulegray}\hrule height 0.65pt}\vspace{5.5pt}}
+\newcommand{\panel}[3]{\par\vspace{3pt}\noindent\begingroup\setlength{\fboxsep}{6pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}{\sffamily\bfseries\fontsize{8.8}{10.5}\selectfont\color{teal}#2\par}\vspace{2pt}{\fontsize{10.2}{12.4}\selectfont #3\par}\end{minipage}}\endgroup\par\vspace{2.5pt}}
+\newcommand{\dicaLeigo}[1]{\par\vspace{3.5pt}\noindent\begingroup\setlength{\fboxsep}{5.5pt}\colorbox{skybg}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}{\sffamily\bfseries\fontsize{8.5}{10}\selectfont\color{sky}EM LINGUAGEM SIMPLES\par}\vspace{1.5pt}{\fontsize{9.3}{11.3}\selectfont\color{ink}#1\par}\end{minipage}}\endgroup\par\vspace{2pt}}
+\newcommand{\exemploLeigo}[1]{\par\vspace{4pt}\noindent\begingroup\setlength{\fboxsep}{6pt}\colorbox{okbg}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}{\sffamily\bfseries\fontsize{8.6}{10.2}\selectfont\color{okgreen}EXEMPLO DO DIA A DIA\par}\vspace{2pt}{\fontsize{9.5}{11.6}\selectfont\color{ink}#1\par}\end{minipage}}\endgroup\par\vspace{2pt}}
+\newcommand{\thinrule}{\par\vspace{4pt}{\color{rulegray}\hrule height 0.35pt}\vspace{4pt}}
+\newcommand{\notespace}{\par\vfill\labelstyle{CADERNO DE RESPOSTAS}\smallnote{Registre a sua hipótese, o teste de fronteira e a decisão.}\vspace{3pt}\thinrule\vspace{3pt}\thinrule\vspace{2pt}}
+\newcommand{\modulehead}[2]{\bodyfont\setlength{\parskip}{3.2pt}\renewcommand{\runmod}{MÓDULO #1} \hypertarget{mod#1}{}\pdfbookmark[0]{Módulo #1 --- #2}{modbookmark#1}}
+\newcommand{\fronthead}[2]{\thispagestyle{empty}\pagehead{LPTC-IA}{#1}{#2}\fontsize{9.8}{11.8}\selectfont\setlength{\parskip}{2pt}}
+\begin{document}
+\bodyfont

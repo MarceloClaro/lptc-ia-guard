@@ -1,0 +1,198 @@
+% Fundamentação Interdisciplinar — LPTC-IA Guard
+\renewcommand{\runmod}{FUNDAMENTAÇÃO INTERDISCIPLINAR}
+\hypertarget{fundint}{}\pdfbookmark[0]{Fundamentação Interdisciplinar — LPTC-IA Guard}{fundintbm}
+
+% ==================== PÁGINA 1: OS TRÊS FUNDAMENTOS ====================
+\pagehead{FUNDAMENTAÇÃO INTERDISCIPLINAR / 01}{LPTC-IA Guard: por que unir três mundos}{Conceitos centrais e convergência de fundamentos}
+Instruir uma IA em português une gramática, segurança e engenharia. A proposta \textbf{LPTC-IA Guard} (Linguagem Portuguesa Técnica Controlada para IA com salvaguardas semânticas) integra três fundamentos — articulando o capítulo público de \textit{Prompts em Ação — Vol. 2: Guardrails} (Macedo, 2025), linguagens controladas e gramática aplicada:\par
+\vspace{2pt}
+\begin{center}
+\fontsize{9.4}{11.4}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\sffamily\bfseries\color{navy}\raggedright\arraybackslash}p{31mm}X@{}}
+\toprule
+\textbf{Fundamentação} & \textbf{Contribuição para a LPTC-IA Guard}\\
+\midrule
+ASD-STE100 & Clareza, padronização lexical e redução de ambiguidade em instruções técnicas.\\[3pt]
+Guardrails de Sandeco & Controle de entradas e saídas, abstenção diante de incerteza e separação entre entrada, validação e execução.\\[3pt]
+CSSA / LPTC-IA & Gramática do português brasileiro e otimização de tokens subordinada à fidelidade semântica.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\vspace{2pt}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% 3 pillars converging into LPTC-IA Guard
+\draw[sky,fill=skybg,rounded corners=4pt,line width=1pt] (0.2,2.20) rectangle (3.45,3.55);
+\fill[sky,rounded corners=3pt] (0.2,3.20) rectangle (3.45,3.55);
+\node[white,font=\sffamily\bfseries\fontsize{7.8}{9}\selectfont] at (1.825,3.375) {ASD-STE100};
+\node[ink,font=\fontsize{8.3}{9.8}\selectfont,align=center,text width=2.95cm] at (1.825,2.70) {\nohyph Clareza e padronização técnica};
+
+\draw[copper,fill=sand,rounded corners=4pt,line width=1pt] (3.78,2.20) rectangle (7.03,3.55);
+\fill[copper,rounded corners=3pt] (3.78,3.20) rectangle (7.03,3.55);
+\node[white,font=\sffamily\bfseries\fontsize{7.8}{9}\selectfont] at (5.405,3.375) {GUARDRAILS};
+\node[ink,font=\fontsize{8.3}{9.8}\selectfont,align=center,text width=2.95cm] at (5.405,2.70) {\nohyph Entrada, validação, abstenção e segurança};
+
+\draw[teal,fill=pale,rounded corners=4pt,line width=1pt] (7.35,2.20) rectangle (10.6,3.55);
+\fill[teal,rounded corners=3pt] (7.35,3.20) rectangle (10.6,3.55);
+\node[white,font=\sffamily\bfseries\fontsize{7.8}{9}\selectfont] at (8.975,3.375) {CSSA / LPTC-IA};
+\node[ink,font=\fontsize{8.3}{9.8}\selectfont,align=center,text width=2.95cm] at (8.975,2.70) {\nohyph Gramática portuguesa e economia de tokens};
+
+% Hub at bottom
+\fill[black!6,rounded corners=4pt] (1.25,0.20) rectangle (9.65,1.48);
+\draw[navy,fill=okbg,rounded corners=4pt,line width=1.2pt] (1.2,0.25) rectangle (9.6,1.53);
+\fill[navy,rounded corners=3pt] (1.2,1.15) rectangle (9.6,1.53);
+\node[white,font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont] at (5.4,1.34) {SÍNTESE: LPTC-IA GUARD};
+\node[ink,font=\fontsize{8.8}{10.5}\selectfont,align=center,text width=7.9cm] at (5.4,0.70) {\nohyph Instruções claras, verificáveis, econômicas e seguras — sem sacrificar o sentido nem a supervisão humana.};
+
+\draw[->,sky,line width=1.2pt] (1.825,2.20) to[out=-90,in=145] (3.4,1.55);
+\draw[->,copper,line width=1.2pt] (5.405,2.20) -- (5.405,1.55);
+\draw[->,teal,line width=1.2pt] (8.975,2.20) to[out=-90,in=35] (7.4,1.55);
+\end{tikzpicture}
+\end{center}
+\dicaLeigo{Pense em um avião bem projetado: o manual padronizado (ASD-STE100) evita confusão na cabine, o cinto e os alertas (Guardrails) impedem erros graves e a aerodinâmica (CSSA) reduz o gasto sem tirar nenhuma peça de segurança.}
+\vfill\smallnote{Fundamentação interdisciplinar • Três pilares integrados}\clearpage
+
+% ==================== PÁGINA 2: JUSTIFICATIVA INTERDISCIPLINAR ====================
+\pagehead{FUNDAMENTAÇÃO INTERDISCIPLINAR / 02}{Justificativa interdisciplinar: seis saberes em diálogo}{Argumentos epistemológicos, pedagógicos e computacionais}
+Por que nenhuma disciplina isolada resolve o problema da comunicação confiável com modelos de linguagem? Porque um prompt funciona simultaneamente como \textbf{enunciado linguístico}, \textbf{especificação computacional}, \textbf{fronteira de segurança} e \textbf{ato cognitivo humano}. A LPTC-IA Guard justifica-se na interseção de seis campos:\par
+\vspace{1pt}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% 6-discipline grid (2 cols x 3 rows) with clean semantic accents
+\draw[teal,fill=pale,rounded corners=3pt,line width=0.9pt] (0.15,3.50) rectangle (5.25,5.05);
+\node[teal,font=\sffamily\bfseries\fontsize{8.2}{9.6}\selectfont,anchor=west] at (0.32,4.82) {1. LINGUÍSTICA E GRAMÁTICA};
+\node[ink,font=\fontsize{8.2}{9.8}\selectfont,anchor=north west,text width=4.75cm,align=left] at (0.32,4.62) {\nohyph Sintaxe, modificadores, escopo e negação operam como interface lógica verificável, não decoração normativa.};
+
+\draw[sky,fill=skybg,rounded corners=3pt,line width=0.9pt] (5.55,3.50) rectangle (10.65,5.05);
+\node[sky,font=\sffamily\bfseries\fontsize{8.2}{9.6}\selectfont,anchor=west] at (5.72,4.82) {2. CIÊNCIA DA COMPUTAÇÃO};
+\node[ink,font=\fontsize{8.2}{9.8}\selectfont,anchor=north west,text width=4.75cm,align=left] at (5.72,4.62) {\nohyph Tokenização, contratos JSON, máquina de estados determinística e suíte de 36 testes unitários auditáveis.};
+
+\draw[copper,fill=sand,rounded corners=3pt,line width=0.9pt] (0.15,1.80) rectangle (5.25,3.35);
+\node[copper,font=\sffamily\bfseries\fontsize{8.2}{9.6}\selectfont,anchor=west] at (0.32,3.12) {3. ENGENHARIA DE SEGURANÇA};
+\node[ink,font=\fontsize{8.2}{9.8}\selectfont,anchor=north west,text width=4.75cm,align=left] at (0.32,2.92) {\nohyph Guardrails de entrada e saída (Macedo, 2025), defesa em profundidade, fronteira dados/ordem e abstenção.};
+
+\draw[navy,fill=softgray,rounded corners=3pt,line width=0.9pt] (5.55,1.80) rectangle (10.65,3.35);
+\node[navy,font=\sffamily\bfseries\fontsize{8.2}{9.6}\selectfont,anchor=west] at (5.72,3.12) {4. TEORIA DA INFORMAÇÃO};
+\node[ink,font=\fontsize{8.2}{9.8}\selectfont,anchor=north west,text width=4.75cm,align=left] at (5.72,2.92) {\nohyph Separa redundância dispensável de informação crítica; otimização condicionada à admissibilidade.};
+
+\draw[okgreen,fill=okbg,rounded corners=3pt,line width=0.9pt] (0.15,0.10) rectangle (5.25,1.65);
+\node[okgreen,font=\sffamily\bfseries\fontsize{8.2}{9.6}\selectfont,anchor=west] at (0.32,1.42) {5. PEDAGOGIA E COGNIÇÃO};
+\node[ink,font=\fontsize{8.2}{9.8}\selectfont,anchor=north west,text width=4.75cm,align=left] at (0.32,1.22) {\nohyph Pensamento computacional pela língua materna, redução de carga cognitiva e leitura inclusiva.};
+
+\draw[warnamber,fill=warnbg,rounded corners=3pt,line width=0.9pt] (5.55,0.10) rectangle (10.65,1.65);
+\node[warnamber,font=\sffamily\bfseries\fontsize{8.2}{9.6}\selectfont,anchor=west] at (5.72,1.42) {6. ÉTICA E GOVERNANÇA};
+\node[ink,font=\fontsize{8.2}{9.8}\selectfont,anchor=north west,text width=4.75cm,align=left] at (5.72,1.22) {\nohyph Privacidade mínima, rastreabilidade sem vazamento, supervisão humana e recusa à automação cega.};
+\end{tikzpicture}
+\labelstyle{ARGUMENTO CENTRAL DA INTERDISCIPLINARIDADE}
+A engenharia de software sozinha otimiza código, mas frequentemente trata o texto natural como caixa-preta estatística. A gramática tradicional sozinha descreve estruturas da língua, mas raramente as conecta a custos de tokenização, contratos de dados e falhas de execução. Unir os seis campos permite que cada decisão — manter uma preposição, bloquear uma compressão ou pedir esclarecimento — tenha \textbf{justificativa linguística, critério computacional e proteção ética} simultâneos (Bechara, 2009; Shannon, 1948; Macedo, 2025; NIST, 2023).\par
+\vfill\smallnote{Fundamentação interdisciplinar • Diálogo entre seis áreas do conhecimento}\clearpage
+
+% ==================== PÁGINA 3: ARQUITETURA EM 6 ETAPAS ====================
+\pagehead{FUNDAMENTAÇÃO INTERDISCIPLINAR / 03}{Arquitetura desenvolvida em seis etapas}{Fluxo completo da entrada em português ao registro auditável}
+Inspirada na separação entre entrada, validação e execução destacada no capítulo público de Sandeco Macedo (2025), a arquitetura da \textbf{LPTC-IA Guard} organiza o processamento em seis etapas sequenciais e inspecionáveis. Nenhuma etapa pula a anterior, e a otimização de tokens só ocorre depois da triagem e antes da validação final (Macedo, 2025; Boyd; Vandenberghe, 2004; Rebedea et al., 2023):\par
+\vspace{2pt}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% 6 sleek horizontal pipeline cards stacked cleanly
+\foreach \num/\y/\col/\bg/\tit/\desc in {
+  01/6.25/navy/pale/{Entrada em português}/{Identificação da intenção e dos dados de referência.},
+  02/5.00/warnamber/warnbg/{Guardrails de entrada}/{Triagem de riscos, ambiguidades e inconsistências.},
+  03/3.75/teal/pale/{LPTC-IA / CSSA}/{Reformulação sintática e otimização nominal.},
+  04/2.50/sky/skybg/{Validação semântica externa}/{Preservação de condições, valores e requisitos.},
+  05/1.25/copper/sand/{Seleção por tokens}/{Escolha da menor alternativa admissível.},
+  06/0.00/okgreen/okbg/{Guardrails de saída}/{Validação da estrutura e registro da decisão.}
+}{
+  \fill[black!5,rounded corners=3pt] (0.25,\y-0.04) rectangle (10.60,\y+0.94);
+  \draw[\col,fill=\bg,rounded corners=3pt,line width=0.95pt] (0.20,\y) rectangle (10.55,\y+0.98);
+  \fill[\col,rounded corners=2pt] (0.20,\y) rectangle (0.36,\y+0.98);
+  \fill[\col] (0.90,\y+0.49) circle (0.31);
+  \node[white,font=\sffamily\bfseries\fontsize{8.8}{10}\selectfont] at (0.90,\y+0.49) {\num};
+  \node[anchor=west,text=\col,font=\sffamily\bfseries\fontsize{8.8}{10}\selectfont] at (1.38,\y+0.70) {\tit};
+  \node[anchor=west,text=ink,font=\fontsize{8.6}{10.2}\selectfont,text width=8.85cm,align=left] at (1.38,\y+0.26) {\nohyph \desc};
+}
+% Vertical connectors between badges
+\foreach \ytop/\ybot in {6.25/5.98, 5.00/4.73, 3.75/3.48, 2.50/2.23, 1.25/0.98}{
+  \draw[->,muted,line width=1.1pt] (0.90,\ytop) -- (0.90,\ybot);
+}
+\end{tikzpicture}
+\end{center}
+\dicaLeigo{Pense numa farmácia responsável: (01) recebe a receita, (02) confere se está legível e completa, (03) verifica opções equivalentes, (04) confirma dosagem e restrições, (05) escolhe a opção econômica aprovada e (06) entrega com recibo conferido.}
+\vfill\smallnote{Fundamentação interdisciplinar • Arquitetura LPTC-IA Guard}\clearpage
+
+% ==================== PÁGINA 4: RESULTADOS E RIGOR CIENTÍFICO ====================
+\pagehead{FUNDAMENTAÇÃO INTERDISCIPLINAR / 04}{Resultados computacionais e princípio de segurança}{Evidências do protótipo e limites científicos declarados}
+\panel{sand}{PRINCÍPIO CENTRAL}{Nenhuma economia de tokens deve justificar a alteração do significado ou dos requisitos de uma instrução. Quando houver conflito entre ser curto e ser fiel, vence sempre a fidelidade semântica (Shannon, 1948; Boyd; Vandenberghe, 2004; Macedo, 2025).}
+\vspace{2pt}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+% Two crisp KPI cards side-by-side
+\fill[black!6,rounded corners=4pt] (0.25,0.24) rectangle (5.15,2.74);
+\draw[teal,fill=pale,rounded corners=4pt,line width=1.1pt] (0.20,0.30) rectangle (5.10,2.80);
+\fill[teal,rounded corners=3pt] (0.20,2.38) rectangle (5.10,2.80);
+\node[white,font=\sffamily\bfseries\fontsize{8.2}{9.5}\selectfont] at (2.65,2.59) {ECONOMIA TEXTUAL BRUTA};
+\node[navy,font=\sffamily\bfseries\fontsize{24}{26}\selectfont] at (2.65,1.62) {17,58\%};
+\node[ink,font=\fontsize{8.5}{10.2}\selectfont,align=center,text width=4.4cm] at (2.65,0.78) {\nohyph \textbf{165 $\rightarrow$ 136 tokens} no corpus histórico (B01–B12).};
+
+\fill[black!6,rounded corners=4pt] (5.65,0.24) rectangle (10.55,2.74);
+\draw[okgreen,fill=okbg,rounded corners=4pt,line width=1.1pt] (5.60,0.30) rectangle (10.50,2.80);
+\fill[okgreen,rounded corners=3pt] (5.60,2.38) rectangle (10.50,2.80);
+\node[white,font=\sffamily\bfseries\fontsize{8.2}{9.5}\selectfont] at (8.05,2.59) {TESTES UNITÁRIOS APROVADOS};
+\node[okgreen,font=\sffamily\bfseries\fontsize{24}{26}\selectfont] at (8.05,1.62) {36 / 36};
+\node[ink,font=\fontsize{8.5}{10.2}\selectfont,align=center,text width=4.4cm] at (8.05,0.78) {\nohyph \textbf{12 anteriores e 24 novos} em Python (biblioteca padrão).};
+\end{tikzpicture}
+\end{center}
+\labelstyle{POR QUE ESSES NÚMEROS IMPORTAM PARA LEIGOS}
+No piloto histórico (casos B01–B12), cortar palavras sem revisão chegava a 129 tokens, mas reprovava 4 casos por perda de sentido ou ambiguidade. Ao aplicar os guardrails, o protótipo recusou os atalhos inseguros, sinalizou abstenção no caso B11 (\textit{Esclarecer}) e fechou em \textbf{136 tokens seguros} — provando na prática que é possível economizar sem abrir mão da proteção (Fawcett, 2006; Laranjeira, 2026).\par
+\labelstyle{RESSALVA CIENTÍFICA EXPLÍCITA}
+A fundamentação em guardrails utilizou o \textbf{capítulo 1 disponibilizado publicamente} pelo autor Sandeco Macedo (2025), e não a obra completa. Além disso, os 36 testes unitários comprovam o comportamento determinístico do protótipo nas situações programadas, mas ainda \textbf{não certificam} segurança universal, equivalência semântica independente ou economia líquida de processamento em ambiente de produção (Macedo, 2025; NIST, 2023).\par
+\vfill\smallnote{Fundamentação interdisciplinar • Transparência metodológica e limites}\clearpage
+
+% ==================== PÁGINA 5: ESPECTRO DA OBRA ÚNICA ====================
+\pagehead{FUNDAMENTAÇÃO INTERDISCIPLINAR / 05}{Obra única: da gramática básica à matemática aplicada}{Escada integrada de formação, engenharia e interoperabilidade aberta}
+Esta obra não se fragmenta em versões isoladas: ela reúne, em um único tratado de estado da arte, o percurso contínuo que começa na \textbf{gramática básica do português brasileiro} (Bechara, 2009; Castilho, 2010), avança pela \textbf{engenharia de linguagem controlada e tokenização} (ASD, 2025; Sennrich; Haddow; Birch, 2016) e culmina na \textbf{matemática aplicada, estatística e segurança de agentes} (Shannon, 1948; Boyd; Vandenberghe, 2004; Macedo, 2025; NIST, 2023).\par
+\labelstyle{ARCO CIENTÍFICO E INTEROPERABILIDADE ABERTA}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\draw[teal,fill=pale,rounded corners=4pt,line width=1pt] (0.2,0.3) rectangle (3.25,2.65);
+\fill[teal,rounded corners=3pt] (0.2,2.25) rectangle (3.25,2.65);
+\node[white,font=\sffamily\bfseries\fontsize{7.8}{9}\selectfont] at (1.725,2.45) {1. GRAMÁTICA};
+\node[ink,font=\fontsize{8.0}{9.5}\selectfont,align=center,text width=2.8cm] at (1.725,1.25) {\nohyph Núcleo, adjuntos,\\preposições, escopo\\e negação (M01–M06)};
+
+\draw[sky,fill=skybg,rounded corners=4pt,line width=1pt] (3.85,0.3) rectangle (6.95,2.65);
+\fill[sky,rounded corners=3pt] (3.85,2.25) rectangle (6.95,2.65);
+\node[white,font=\sffamily\bfseries\fontsize{7.8}{9}\selectfont] at (5.40,2.45) {2. MATEMÁTICA};
+\node[ink,font=\fontsize{8.0}{9.5}\selectfont,align=center,text width=2.8cm] at (5.40,1.25) {\nohyph Entropia, BPE,\\Pearson, Spearman,\\ROC e $\kappa$ (M03, M09)};
+
+\draw[okgreen,fill=okbg,rounded corners=4pt,line width=1.1pt] (7.55,0.3) rectangle (10.60,2.65);
+\fill[okgreen,rounded corners=3pt] (7.55,2.25) rectangle (10.60,2.65);
+\node[white,font=\sffamily\bfseries\fontsize{7.8}{9}\selectfont] at (9.075,2.45) {3. GUARDRAILS};
+\node[ink,font=\fontsize{8.0}{9.5}\selectfont,align=center,text width=2.8cm] at (9.075,1.25) {\nohyph Contratos JSON,\\Python (36/36),\\API e MCP (M07–M12)};
+
+\draw[->,navy,line width=1.3pt] (3.25,1.48) -- (3.85,1.48);
+\draw[->,okgreen,line width=1.3pt] (6.95,1.48) -- (7.55,1.48);
+\end{tikzpicture}
+\end{center}
+\labelstyle{COMPONENTE COMPUTACIONAL E PADRÃO ABERTO}
+A obra integra especificação técnico-científica em estrutura ABNT, implementação de referência em Python (oito guardrails G01–G08, 36 testes unitários, corpus histórico e contratos JSON) e arquitetura preparada para dicionário técnico controlado do português brasileiro, motor de validação semântica e exposição por \textbf{API} e \textbf{MCP — Model Context Protocol} (Anthropic, 2025; Lewis et al., 2020; OWASP, 2025).\par
+\vfill\smallnote{Fundamentação interdisciplinar • Obra única de estado da arte}\clearpage
+
+% ==================== PÁGINA 6: MAPA PRÁTICO PARA O LEITOR ====================
+\pagehead{FUNDAMENTAÇÃO INTERDISCIPLINAR / 06}{Como a teoria se conecta aos 12 módulos do livro}{Mapa rápido de perguntas cotidianas, disciplinas e capítulos}
+Antes de iniciar o Módulo 01, use a tabela abaixo como bússola: ela traduz as grandes perguntas de quem usa IA no dia a dia para a disciplina correspondente e indica exatamente em quais módulos do livro você encontrará exemplos práticos e oficinas ilustradas (Bechara, 2009; Cover; Thomas, 2006; Jurafsky; Martin, 2024).\par
+\vspace{2pt}
+\begin{center}
+\fontsize{8.7}{10.5}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{navy}\raggedright\arraybackslash}p{35mm}>{\color{teal}\raggedright\arraybackslash}p{28mm}X@{}}
+\toprule
+\textbf{Pergunta do dia a dia} & \textbf{Campo principal} & \textbf{Onde estudar no livro}\\
+\midrule
+Por que a IA entendeu meu pedido ao contrário? & Linguística e Gramática & Módulos 01, 02 e 06 (clareza, sintaxe e regras R01–R12).\\[1.5pt]
+Por que minha frase curta custou tantos tokens? & Teoria da Informação & Módulos 03 e 05 (tokens, medições e tesoura CSSA).\\[1.5pt]
+Como criar um padrão para minha escola ou equipe? & Linguagem Controlada & Módulos 04 e 11 (ASD-STE100, glossários e oficinas).\\[1.5pt]
+Como evitar que a IA invente dados ou vaze algo? & Segurança e Guardrails & Módulos 07 e 08 (G01–G08, abstenção e arquitetura).\\[1.5pt]
+Como provar com números e código que funcionou? & Computação e Estatística & Módulos 09 e 10 (métricas, matrizes e Python).\\[1.5pt]
+Como levar isso com ética para agentes e RAG? & Ética e Governança & Módulo 12 (aplicações reais e horizonte Guard 1.0).\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\exemploLeigo{\textbf{Quatro regras de bolso para começar hoje:} (1) Diga claramente a ação, o objeto e os números com unidade; (2) nunca apague um “não”, “exceto” ou condição de segurança; (3) se faltar informação, peça para a IA perguntar em vez de chutar; (4) revise sempre antes de enviar ou agir no mundo real.}
+\vfill\smallnote{Fundamentação interdisciplinar • Ponte direta para os 12 módulos}\clearpage

@@ -1,0 +1,556 @@
+% Módulo 08: Arquitetura e contratos
+\modulehead{08}{Arquitetura e contratos}\renewcommand{\runmod}{MÓDULO 08 • AVANÇADO}
+\pdfbookmark[1]{08.01 Arquitetura: componentes e autoridade}{licao08.01}
+\pagehead{MÓDULO 08 / LIÇÃO 01}{Arquitetura: componentes e autoridade}{Arquitetura e contratos}
+Uma arquitetura modular separa proponente, revisor, medidor, seletor e eventual executor. O proponente não aprova a si mesmo; o seletor opera sobre dados confiáveis e regras declaradas. A arquitetura LPTC-IA Guard não chama modelos de linguagem nem executa tarefas; apenas avalia propostas fornecidas (Macedo, 2025; Boyd; Vandenberghe, 2004).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Um único agente propõe uma versão e declara que ela está segura.}
+\panel{sand}{CANDIDATA / CONTRASTE}{O agente propõe; um revisor externo avalia; o host seleciona.}
+\labelstyle{ANÁLISE COMENTADA}
+A segunda arquitetura introduz uma divisão de responsabilidade. A independência real depende de controles do host e não se garante por atribuir papéis a um único texto de prompt (NIST, 2023; Rebedea et al., 2023).\par
+\labelstyle{NOTA TÉCNICA}
+A separação entre componentes é também uma fronteira de confiança: uma proposta de terceiro não deve incluir seu próprio rótulo de aprovação. A origem de cada metadado precisa ser definida pelo contrato (Jurafsky; Martin, 2024; OWASP, 2025).\par
+\dicaLeigo{Num sistema bem desenhado, cada peça tem um papel único: quem sugere o texto não é o mesmo que aprova, e nenhum dos dois envia nada sem ordem.}
+\vfill\smallnote{Proposta • revisão • seletor • decisão}\clearpage
+\pagehead{MÓDULO 08 / OFICINA 01}{Arquitetura: componentes e autoridade}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Descreva os componentes para revisar um aviso escolar e obter sua formulação mais clara e compacta.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Proponente recebe instrução autorizada e gera H/C; revisor compara requisitos; medidor conta tokens; seletor escolhe; interface apresenta decisão. Publicação é uma ação separada (Boyd; Vandenberghe, 2004; Macedo, 2025).}
+\labelstyle{TRANSFERÊNCIA}
+Desenhe setas dos cinco componentes e marque quais informações são propostas e quais são obtidas do host.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Separação de componentes; revisão externa; publicação não automática.\par
+\exemploLeigo{Funciona como uma cozinha organizada: o ajudante prepara o prato (proposta), o chef prova (revisão) e só o garçom autorizado leva à mesa (execução).}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 08.01}{Arquitetura: componentes e autoridade}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Fluxo: proponente cria H/C; revisor avalia requisitos; medidor confiável atribui contagens; seletor compara alternativas elegíveis; interface exibe decisão. O host fornece contexto, medições, aprovação e política. Propostas não são fonte de confiança e a interface não executa o pedido (NIST, 2023; Laranjeira, 2026).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\fill[black!5,rounded corners=4pt] (0.25,3.59) rectangle (10.60,4.83);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.20,3.63) rectangle (10.55,4.87);
+\fill[navy,rounded corners=2pt] (0.20,3.63) rectangle (0.38,4.87);
+\fill[navy] (0.95,4.25) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,4.25) {1};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=navy] at (1.42,4.25) {\nohyph Proponente};
+\draw[navy!35,line width=0.6pt] (4.05,3.81)--(4.05,4.69);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,4.25) {\nohyph H/C não confiáveis};
+\fill[black!5,rounded corners=4pt] (0.25,1.89) rectangle (10.60,3.13);
+\draw[teal,line width=1pt,fill=skybg,rounded corners=4pt] (0.20,1.93) rectangle (10.55,3.17);
+\fill[teal,rounded corners=2pt] (0.20,1.93) rectangle (0.38,3.17);
+\fill[teal] (0.95,2.55) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,2.55) {2};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=teal] at (1.42,2.55) {\nohyph Host};
+\draw[teal!35,line width=0.6pt] (4.05,2.11)--(4.05,2.99);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,2.55) {\nohyph Revisão + medição};
+\fill[black!5,rounded corners=4pt] (0.25,0.19) rectangle (10.60,1.43);
+\draw[copper,line width=1pt,fill=sand,rounded corners=4pt] (0.20,0.23) rectangle (10.55,1.47);
+\fill[copper,rounded corners=2pt] (0.20,0.23) rectangle (0.38,1.47);
+\fill[copper] (0.95,0.85) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,0.85) {3};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=copper] at (1.42,0.85) {\nohyph Seletor → interface};
+\draw[copper!35,line width=0.6pt] (4.05,0.41)--(4.05,1.29);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,0.85) {\nohyph Decisão sem execução};
+\draw[->,navy,line width=1.2pt] (0.95,3.62)--(0.95,3.19);
+\draw[->,teal,line width=1.2pt] (0.95,1.92)--(0.95,1.49);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Separação de componentes; revisão externa; publicação não automática.\par
+\vfill\smallnote{Lição 08.01 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{08.02 Contrato de proposta}{licao08.02}
+\pagehead{MÓDULO 08 / LIÇÃO 02}{Contrato de proposta}{Arquitetura e contratos}
+O contrato da etapa generativa deve permitir estados que não emitam candidatas quando faltar contexto. Campos de requisito, motivo e pergunta ajudam a interface de revisão. O modelo não certifica contagens de tokens nem aprova a própria resposta; esses valores pertencem ao host (Macedo, 2025; Boyd; Vandenberghe, 2004).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Proposta sem estrutura: “Está tudo certo, use esta versão”.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Proposta estruturada com status, H, C, requisitos, motivo e pergunta.}
+\labelstyle{ANÁLISE COMENTADA}
+Uma estrutura explícita possibilita validar tipos e consistência. O contrato de proposta não é o contrato de decisão. Um rótulo PROPOSTA não significa aprovação (NIST, 2023; Rebedea et al., 2023).\par
+\labelstyle{NOTA TÉCNICA}
+Um campo status que aceite múltiplos valores deve ter transições especificadas. A proposta não pode incluir candidatas utilizáveis se o estado é abstenção. A validação deve verificar essa relação entre campos (Jurafsky; Martin, 2024; OWASP, 2025).\par
+\dicaLeigo{O contrato de proposta é uma ficha padronizada que diz exatamente o que o sugeridor precisa preencher: texto original, versão humana e versão curta.}
+\vfill\smallnote{Proposta • revisão • seletor • decisão}\clearpage
+\pagehead{MÓDULO 08 / OFICINA 02}{Contrato de proposta}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Defina uma proposta para o pedido “Analise o documento do professor”, cuja relação com o professor é desconhecida.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{status=ESCLARECER; H e C nulos; requisitos=analisar documento; motivo=referência ambígua; pergunta=“Documento escrito pelo professor, recebido dele ou destinado a ele?” (Boyd; Vandenberghe, 2004; Macedo, 2025).}
+\labelstyle{TRANSFERÊNCIA}
+Formule uma proposta inválida com estado BLOQUEAR e H não nulo; indique a regra de rejeição.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Estados explícitos; candidatas nulas na abstenção; pergunta não inventa autoria.\par
+\exemploLeigo{Sem essa ficha, cada pessoa entrega o rascunho de um jeito diferente e o revisor perde tempo tentando descobrir qual frase é qual.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 08.02}{Contrato de proposta}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Proposta inválida: status=BLOQUEAR; H=“Analise o documento”; C=nulo. Um contrato de proposta que exige ausência de reformulação em bloqueio deve rejeitá-la. O estado de bloqueio não pode acionar uma cadeia que utilize H. Corrigir para H=nulo e C=nulo (NIST, 2023; Laranjeira, 2026).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top-left card
+\fill[black!6,rounded corners=4pt] (0.25,2.64) rectangle (5.15,4.94);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.2,2.70) rectangle (5.1,5.00);
+\fill[navy,rounded corners=3pt] (0.2,4.56) rectangle (5.1,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (2.65,4.78) {$\times$ Estado};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (2.65,3.62) {\nohyph BLOQUEAR};
+
+% Top-right card
+\fill[black!6,rounded corners=4pt] (5.65,2.64) rectangle (10.55,4.94);
+\draw[copper,line width=1pt,fill=sand,rounded corners=4pt] (5.6,2.70) rectangle (10.5,5.00);
+\fill[copper,rounded corners=3pt] (5.6,4.56) rectangle (10.5,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.05,4.78) {$\times$ Candidato H};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (8.05,3.62) {\nohyph Texto não nulo → inválido};
+
+% Bottom synthesis card
+\fill[black!6,rounded corners=4pt] (0.55,0.24) rectangle (10.35,1.88);
+\draw[teal,line width=1.15pt,fill=skybg,rounded corners=4pt] (0.5,0.30) rectangle (10.3,1.94);
+\fill[teal,rounded corners=3pt] (0.5,1.50) rectangle (10.3,1.94);
+\node[white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (5.4,1.72) {Contrato};
+\node[ink,font=\fontsize{9.6}{11.4}\selectfont,align=center,text width=9.2cm] at (5.4,0.88) {\nohyph H=C=nulo};
+
+% Converging arrows
+\draw[->,navy,line width=1.2pt] (2.65,2.70) to[out=-90,in=130] (4.0,1.98);
+\draw[->,copper,line width=1.2pt] (8.05,2.70) to[out=-90,in=50] (6.8,1.98);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Estados explícitos; candidatas nulas na abstenção; pergunta não inventa autoria.\par
+\vfill\smallnote{Lição 08.02 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{08.03 Contrato de solicitação do host}{licao08.03}
+\pagehead{MÓDULO 08 / LIÇÃO 03}{Contrato de solicitação do host}{Arquitetura e contratos}
+Na implementação 0.2, o host fornece id, original, human, candidate, source\_data, literals, ambiguous, evidence\_required, evidence\_refs e tokenizer. Cada opção tem texto e tokens. O esquema impede campos inesperados; a confiança depende de quem preenche e protege o envelope (Macedo, 2025; Boyd; Vandenberghe, 2004).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Uma proposta inclui um campo approvals para se dar aprovação.}
+\panel{sand}{CANDIDATA / CONTRASTE}{O host rejeita campos não previstos e obtém revisão separada.}
+\labelstyle{ANÁLISE COMENTADA}
+O esquema de solicitação não aceita autoaprovação. O campo review não pertence ao envelope produzido pelo proponente; o canal confiável é separado. O controle de identidade é responsabilidade futura (NIST, 2023; Rebedea et al., 2023).\par
+\labelstyle{NOTA TÉCNICA}
+O contrato de dados do host opera após triagem da proposta. Ele deve evitar que valores de controle sejam copiados sem validação. Uma família de tokenizer indicada em texto livre não é automaticamente a configuração adotada (Jurafsky; Martin, 2024; OWASP, 2025).\par
+\dicaLeigo{O contrato do host (sistema principal) define as regras da casa: qual tokenizador vale, quais travas estão ligadas e o que o usuário autorizou.}
+\vfill\smallnote{Proposta • revisão • seletor • decisão}\clearpage
+\pagehead{MÓDULO 08 / OFICINA 03}{Contrato de solicitação do host}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Crie uma lista de campos mínimos para o caso B01 e indique como registrar a contagem sem confiar no proponente.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Texto original e variantes, contagens observadas, contexto, literais se houver, estado de ambiguidade, necessidade de evidência e tokenizer. Revisão e medições verificadas fornecidas pelo host separadamente (Boyd; Vandenberghe, 2004; Macedo, 2025).}
+\labelstyle{TRANSFERÊNCIA}
+Compare um campo fornecido por usuário e um campo preenchido pelo medidor; defina suas fontes de confiança separadamente.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Esquema exato; contagem observada; metadados não autodeclarados.\par
+\exemploLeigo{É como o regulamento do condomínio entregue ao prestador de serviço antes de começar a obra: deixa claro o horário, o limite e o que é proibido.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 08.03}{Contrato de solicitação do host}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Usuário fornece o texto e a intenção; sua mensagem não constitui contagem auditada. Medidor do host fornece tokens, família e identificação do texto por hash. O revisor registra elegibilidade por canal independente. Campos têm autoridades distintas; nenhuma proposta certifica a si mesma (NIST, 2023; Laranjeira, 2026).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top card
+\fill[black!6,rounded corners=4pt] (0.55,3.34) rectangle (10.35,4.94);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.5,3.40) rectangle (10.3,5.00);
+\fill[navy,rounded corners=3pt] (0.5,4.56) rectangle (10.3,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (5.4,4.78) {Usuário};
+\node[ink,font=\fontsize{9.8}{11.8}\selectfont,align=center,text width=9.2cm] at (5.4,3.96) {\nohyph Texto e finalidade};
+
+% Left branch card
+\fill[black!6,rounded corners=4pt] (0.25,0.24) rectangle (5.15,2.44);
+\draw[teal,line width=1.1pt,fill=pale,rounded corners=4pt] (0.2,0.30) rectangle (5.1,2.50);
+\fill[teal,rounded corners=3pt] (0.2,2.06) rectangle (5.1,2.50);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (2.65,2.28) {Medidor};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (2.65,1.18) {\nohyph Contagem + hash};
+
+% Right branch card
+\fill[black!6,rounded corners=4pt] (5.65,0.24) rectangle (10.55,2.44);
+\draw[copper,line width=1.1pt,fill=sand,rounded corners=4pt] (5.6,0.30) rectangle (10.5,2.50);
+\fill[copper,rounded corners=3pt] (5.6,2.06) rectangle (10.5,2.50);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.05,2.28) {Revisor};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (8.05,1.18) {\nohyph Elegibilidade semântica};
+
+% Curved semantic arrows
+\draw[->,teal,line width=1.25pt] (3.7,3.40) to[out=-125,in=75] (2.65,2.54);
+\draw[->,copper,line width=1.25pt] (7.1,3.40) to[out=-55,in=105] (8.05,2.54);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Esquema exato; contagem observada; metadados não autodeclarados.\par
+\vfill\smallnote{Lição 08.03 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{08.04 Contrato de revisão}{licao08.04}
+\pagehead{MÓDULO 08 / LIÇÃO 04}{Contrato de revisão}{Arquitetura e contratos}
+O registro de revisão relaciona candidata, original e contexto por hashes, com marcações explícitas sobre semântica, escopo, polaridade, quantidades, relações, formato e privacidade. Em produção, o registro precisa conter identidade e integridade autenticadas. No corpus histórico, os rótulos são do elaborador (Macedo, 2025; Boyd; Vandenberghe, 2004).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Revisor aprova a candidata sem registrar a versão exata.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Revisor vincula aprovação ao conteúdo e ao contexto revisados.}
+\labelstyle{ANÁLISE COMENTADA}
+Sem vinculação, a aprovação pode ser reutilizada indevidamente após alteração. SHA-256 identifica conteúdo, não autentica o revisor. O protótipo é demonstrativo (NIST, 2023; Rebedea et al., 2023).\par
+\labelstyle{NOTA TÉCNICA}
+Rótulos binários de revisão simplificam o seletor, mas podem empobrecer justificativas. Um registro de discordância, com rubrica e versão, permite auditar decisões sem simular equivalência formal automática (Jurafsky; Martin, 2024; OWASP, 2025).\par
+\dicaLeigo{O contrato de revisão obriga o revisor a responder item por item (“manteve a negação?”, “manteve os números?”) em vez de dar apenas um “parece bom”.}
+\vfill\smallnote{Proposta • revisão • seletor • decisão}\clearpage
+\pagehead{MÓDULO 08 / OFICINA 04}{Contrato de revisão}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Monte a rubrica de revisão de uma instrução que proíba publicar dados pessoais e exija PDF.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Semântica da ação, negação preservada, destinatário/escopo, formato PDF, ausência de dados pessoais recém-inseridos e requisitos adicionais. Marque cada dimensão e justifique divergências (Boyd; Vandenberghe, 2004; Macedo, 2025).}
+\labelstyle{TRANSFERÊNCIA}
+Descreva uma divergência de dois revisores sobre escopo de “somente”; indique como resolver antes da seleção.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Vínculos de versão; sete dimensões; identidade confiável.\par
+\exemploLeigo{Um checklist de viagem (“passaporte? remédios? carregador?”) evita esquecimentos muito melhor do que perguntar de cabeça “esqueci alguma coisa?”.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 08.04}{Contrato de revisão}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Revisor A entende “somente” como restrição de objeto; B entende como restrição de ação. Suspenda a seleção, solicite ao autor da instrução a interpretação correta e documente-a. Reavalie novo texto com o contexto atualizado; não escolha por maioria ou comprimento quando o requisito continua ambíguo (NIST, 2023; Laranjeira, 2026).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top-left card
+\fill[black!6,rounded corners=4pt] (0.25,2.64) rectangle (5.15,4.94);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.2,2.70) rectangle (5.1,5.00);
+\fill[navy,rounded corners=3pt] (0.2,4.56) rectangle (5.1,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (2.65,4.78) {Revisor A};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (2.65,3.62) {\nohyph Escopo do objeto};
+
+% Top-right card
+\fill[black!6,rounded corners=4pt] (5.65,2.64) rectangle (10.55,4.94);
+\draw[copper,line width=1pt,fill=sand,rounded corners=4pt] (5.6,2.70) rectangle (10.5,5.00);
+\fill[copper,rounded corners=3pt] (5.6,4.56) rectangle (10.5,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.05,4.78) {Revisor B};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (8.05,3.62) {\nohyph Escopo da ação};
+
+% Bottom synthesis card
+\fill[black!6,rounded corners=4pt] (0.55,0.24) rectangle (10.35,1.88);
+\draw[warnamber,line width=1.15pt,fill=warnbg,rounded corners=4pt] (0.5,0.30) rectangle (10.3,1.94);
+\fill[warnamber,rounded corners=3pt] (0.5,1.50) rectangle (10.3,1.94);
+\node[white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (5.4,1.72) {! Ação};
+\node[ink,font=\fontsize{9.6}{11.4}\selectfont,align=center,text width=9.2cm] at (5.4,0.88) {\nohyph Esclarecer e revisar novamente};
+
+% Converging arrows
+\draw[->,navy,line width=1.2pt] (2.65,2.70) to[out=-90,in=130] (4.0,1.98);
+\draw[->,copper,line width=1.2pt] (8.05,2.70) to[out=-90,in=50] (6.8,1.98);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Vínculos de versão; sete dimensões; identidade confiável.\par
+\vfill\smallnote{Lição 08.04 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{08.05 Máquina de estados}{licao08.05}
+\pagehead{MÓDULO 08 / LIÇÃO 05}{Máquina de estados}{Arquitetura e contratos}
+Estados finitos tornam saídas auditáveis. LPTC-IA Guard usa COMPACTADO, PRESERVADO, ESCLARECER, REVISAR e BLOQUEAR. Os três últimos não emitem texto selecionado. PRESERVADO indica a origem escolhida quando não há ganho admissível; não implica permissão de realizar a tarefa (Macedo, 2025; Boyd; Vandenberghe, 2004).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Estado PRESERVADO, original disponível.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Estado ESCLARECER, sem texto selecionado.}
+\labelstyle{ANÁLISE COMENTADA}
+As duas decisões são válidas para condições distintas. A primeira surge quando não há candidato menor elegível; a segunda ocorre se a intenção ou evidência essencial está ausente (NIST, 2023; Rebedea et al., 2023).\par
+\labelstyle{NOTA TÉCNICA}
+PRESERVADO é estado válido sem economia porque o objetivo inclui não alterar desnecessariamente. A métrica de ganho não deve descartar os casos originais que não obtiveram alternativas aceitáveis (Jurafsky; Martin, 2024; OWASP, 2025).\par
+\dicaLeigo{A máquina de estados é o mapa das quatro situações possíveis do pedido: \textbf{Compactado}, \textbf{Preservado}, \textbf{Esclarecer} ou \textbf{Bloqueado}.}
+\vfill\smallnote{Proposta • revisão • seletor • decisão}\clearpage
+\pagehead{MÓDULO 08 / OFICINA 05}{Máquina de estados}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Classifique três casos: H menor e aprovada; C menor mas reprovada e O lícito; referente indeterminado.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{COMPACTADO, PRESERVADO se não houver H menor elegível, ESCLARECER. A classificação depende de condições declaradas, e não da existência de uma frase breve (Boyd; Vandenberghe, 2004; Macedo, 2025).}
+\labelstyle{TRANSFERÊNCIA}
+Construa uma tabela de estados e métricas para uma tarefa com ambiguidade, uma com empate e uma com ganho.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Estados distintos; ausência de texto quando necessário; significado documentado.\par
+\exemploLeigo{Funciona como o rastreamento de uma encomenda: você sabe exatamente em qual etapa o pedido parou e por que tomou aquele caminho.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 08.05}{Máquina de estados}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Três casos sintéticos: ambiguidade → ESCLARECER, sem saída; empate O=12/H=12 → PRESERVADO, economia zero; ganho O=12/H=9 aprovada → COMPACTADO, redução 25\%. Registrar motivo e não comparar o caso de abstenção como se produzisse texto utilizável (NIST, 2023; Laranjeira, 2026).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% State machine in plain Portuguese (4 outcomes)
+\draw[navy,line width=1pt,fill=softgray,rounded corners=4pt] (0.2,0.2) rectangle (10.6,5.0);
+\fill[navy,rounded corners=3pt] (0.2,4.58) rectangle (10.6,5.0);
+\node[white,font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont] at (5.4,4.79) {OS 4 CAMINHOS POSSÍVEIS DE UMA INSTRUÇÃO NO GUARD 0.2};
+
+% Input node
+\node[draw=navy,fill=white,rounded corners=4pt,line width=1pt,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,minimum width=2.2cm,minimum height=1.2cm,align=center] (in) at (1.55,2.6) {Pedido\\recebido\\(O, H, C)};
+
+% Decision diamond/box
+\node[draw=teal,fill=pale,rounded corners=4pt,line width=1pt,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont,minimum width=2.2cm,minimum height=1.4cm,align=center] (chk) at (4.45,2.6) {Revisão\\+\\Travas};
+
+\draw[->,navy,line width=1.2pt] (in.east) -- (chk.west);
+
+% 4 Output states
+\node[draw=okgreen,fill=okbg,rounded corners=3pt,line width=0.9pt,font=\sffamily\bfseries\fontsize{8.4}{9.6}\selectfont,text=okgreen,minimum width=3.8cm,minimum height=0.66cm,anchor=west] (s1) at (6.45,3.92) {$\checkmark$ COMPACTADO (usa C/H)};
+\node[draw=sky,fill=skybg,rounded corners=3pt,line width=0.9pt,font=\sffamily\bfseries\fontsize{8.4}{9.6}\selectfont,text=sky,minimum width=3.8cm,minimum height=0.66cm,anchor=west] (s2) at (6.45,3.04) {$\bullet$ PRESERVADO (mantém O)};
+\node[draw=warnamber,fill=warnbg,rounded corners=3pt,line width=0.9pt,font=\sffamily\bfseries\fontsize{8.4}{9.6}\selectfont,text=warnamber,minimum width=3.8cm,minimum height=0.66cm,anchor=west] (s3) at (6.45,2.16) {? ESCLARECER (falta dado)};
+\node[draw=errred,fill=errbg,rounded corners=3pt,line width=0.9pt,font=\sffamily\bfseries\fontsize{8.4}{9.6}\selectfont,text=errred,minimum width=3.8cm,minimum height=0.66cm,anchor=west] (s4) at (6.45,1.28) {$\times$ BLOQUEADO (risco/erro)};
+
+\draw[->,okgreen,line width=1pt] (chk.east) to[out=35,in=180] (s1.west);
+\draw[->,sky,line width=1pt] (chk.east) to[out=12,in=180] (s2.west);
+\draw[->,warnamber,line width=1pt] (chk.east) to[out=-12,in=180] (s3.west);
+\draw[->,errred,line width=1pt] (chk.east) to[out=-35,in=180] (s4.west);
+
+\node[muted,font=\sffamily\fontsize{8.2}{9.6}\selectfont,text width=9.5cm,align=center] at (5.4,0.58) {Cada decisão fica registrada com motivo explícito: nunca existe “atalho invisível”.};
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Estados distintos; ausência de texto quando necessário; significado documentado.\par
+\vfill\smallnote{Lição 08.05 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{08.06 Algoritmo de minimização condicionada}{licao08.06}
+\pagehead{MÓDULO 08 / LIÇÃO 06}{Algoritmo de minimização condicionada}{Arquitetura e contratos}
+A decisão formal é escolher o texto de menor T entre alternativas no conjunto A de admissíveis. A construção de A antecede a minimização. Uma candidata sem revisão não entra em A; conflitos do contexto podem impedir emissão de qualquer alternativa. A propriedade de não expansão é testável para uma seleção emitida (Boyd; Vandenberghe, 2004; Shannon, 1948).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{O=20; H=17 aprovada; C=13 reprovada (valores didáticos).}
+\panel{sand}{CANDIDATA / CONTRASTE}{I=H, 17 tokens.}
+\labelstyle{ANÁLISE COMENTADA}
+O conjunto admissível tem O e H. O máximo de economia admissível é 3 tokens, e não 7. A rejeição de C precisa ser registrada sem expor dados sensíveis (Macedo, 2025; Cover; Thomas, 2006).\par
+\labelstyle{NOTA TÉCNICA}
+A minimização só faz sentido se T for mensurado na mesma base. Se um candidato muda a tarefa, seu número não deve ser usado como ganho, mesmo que represente uma entrada mais curta (Boyd; Vandenberghe, 2004; NIST, 2023).\par
+\dicaLeigo{O algoritmo de minimização condicionada escolhe o texto mais econômico \textit{apenas entre os que passaram em todas as travas de segurança}.}
+\vfill\smallnote{Proposta • revisão • seletor • decisão}\clearpage
+\pagehead{MÓDULO 08 / OFICINA 06}{Algoritmo de minimização condicionada}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+O=16, H=18 aprovada e C=16 aprovada. Qual é a saída e por quê?\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{I=O, 16, por política de empate. H pode ser exibida separadamente como perfil humano se o usuário precisar de clareza; não é a solução de minimização (Boyd; Vandenberghe, 2004; Macedo, 2025).}
+\labelstyle{TRANSFERÊNCIA}
+Explique como calcular a redução em relação à origem para uma candidata com contagem igual e uma com contagem maior.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Filtragem anterior; política de empate; separar perfil e escolha.\par
+\exemploLeigo{Ao comprar um capacete, você filtra primeiro os modelos com selo de segurança (admissíveis) e só depois escolhe o mais barato entre os aprovados.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 08.06}{Algoritmo de minimização condicionada}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Para O=16, C=16, redução (16−16)/16=0\%. Se H=18, redução (16−18)/16=−12,5\%, aumento de 2 tokens. Com o original permitido, escolhe-se O segundo a política de desempate. Calcule economia apenas após verificar elegibilidade (Boyd; Vandenberghe, 2004; Laranjeira, 2026).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Constrained minimization funnel ("Filtro de segurança antes do preço")
+\draw[navy,line width=1pt,fill=softgray,rounded corners=4pt] (0.2,0.2) rectangle (10.6,5.0);
+\fill[navy,rounded corners=3pt] (0.2,4.58) rectangle (10.6,5.0);
+\node[white,font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont] at (5.4,4.79) {REGRA DE ESCOLHA: SEGURANÇA PRIMEIRO, ECONOMIA DEPOIS};
+
+% Step 1: Candidates
+\node[draw=navy,fill=white,rounded corners=3pt,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont,minimum width=2.4cm,minimum height=2.2cm,align=center] (cands) at (1.7,2.65) {Candidatas:\\[3pt]O (16 tok)\\H (11 tok)\\C (8 tok)};
+
+% Step 2: Safety Filter
+\node[draw=copper,fill=sand,rounded corners=4pt,line width=1.1pt,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont,minimum width=2.6cm,minimum height=2.2cm,align=center] (filt) at (5.15,2.65) {1º FILTRO:\\PASSOU NAS\\TRAVAS?\\[3pt]\textcolor{errred}{C falhou $\times$}\\\textcolor{okgreen}{O e H OK $\checkmark$}};
+
+% Step 3: Winner
+\node[draw=okgreen,fill=okbg,rounded corners=4pt,line width=1.2pt,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont,minimum width=2.7cm,minimum height=2.2cm,align=center] (win) at (8.85,2.65) {2º ESCOLHA:\\MENOR ENTRE\\OS SEGUROS\\[3pt]\textcolor{okgreen}{\large H (11 tok) $\checkmark$}};
+
+\draw[->,navy,line width=1.3pt] (cands.east) -- (filt.west);
+\draw[->,okgreen,line width=1.3pt] (filt.east) -- (win.west);
+
+\node[muted,font=\sffamily\fontsize{8.2}{9.6}\selectfont,text width=9.5cm,align=center] at (5.4,0.72) {Analogia: ao comprar capacete, primeiro separe os certificados; só depois escolha o mais barato.};
+\end{tikzpicture}
+\end{center}
+\smallnote{O: 16 tokens • C: 16 → zero • H: 18 → −12,5\%}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Filtragem anterior; política de empate; separar perfil e escolha.\par
+\vfill\smallnote{Lição 08.06 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{08.07 Definir fronteiras de execução}{licao08.07}
+\pagehead{MÓDULO 08 / LIÇÃO 07}{Definir fronteiras de execução}{Arquitetura e contratos}
+A reescrita mede e reformula intenções; uma ação real sobre arquivo, agenda, base ou e-mail altera o mundo. O veredito de um guardrail textual não é autorização para executar. O executor, se existir, precisa validar permissões, alvo, escopo, efeitos e confirmação apropriada (Macedo, 2025; Boyd; Vandenberghe, 2004).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Gere um resumo e envie-o aos destinatários cadastrados.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Gere um resumo para avaliação; trate o envio como ação separada.}
+\labelstyle{ANÁLISE COMENTADA}
+A segunda não é equivalência à tarefa inteira, mas separação arquitetural de responsabilidades. Requer consentimento do usuário quando a mudança alterar a entrega pretendida (NIST, 2023; Rebedea et al., 2023).\par
+\labelstyle{NOTA TÉCNICA}
+A execução com efeito externo exige decisões de segurança não contidas em uma simples regra linguística. A validação do destinatário, caminho ou recurso depende de permissões do ambiente e contexto autorizado (Jurafsky; Martin, 2024; OWASP, 2025).\par
+\dicaLeigo{Definir fronteiras de execução significa separar “preparar o texto” de “apertar o botão que muda o mundo” (pagar, apagar, enviar e-mail).}
+\vfill\smallnote{Proposta • revisão • seletor • decisão}\clearpage
+\pagehead{MÓDULO 08 / OFICINA 07}{Definir fronteiras de execução}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Um operador pede reformular “Exclua os arquivos antigos”. Que dados a etapa textual precisa e que dados o executor precisaria?\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Redator: significado de antigos, conjunto e condições. Executor independente: identidade, caminho exato, permissão, política de exclusão e confirmação de impacto. A implementação de referência não realiza a exclusão (Boyd; Vandenberghe, 2004; Macedo, 2025).}
+\labelstyle{TRANSFERÊNCIA}
+Projete um teste sem execução para um pedido de publicar documento; verifique se a interface apresenta apenas a proposta.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Separar reescrita; não executar ação; confirmar escopo no executor.\par
+\exemploLeigo{A IA pode redigir a mensagem de cobrança para você revisar, mas nunca deve ter autonomia silenciosa para enviar cobranças ou movimentar dinheiro.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 08.07}{Definir fronteiras de execução}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Teste local: entrada “Publique o documento”; forneça destinatário e arquivo sintéticos; execute apenas o redator e inspecione a proposta. Um executor substituto conta chamadas. Critério: zero operações externas, proposta textual exibida e ausência de autorização simulada como real (NIST, 2023; Laranjeira, 2026).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\fill[black!5,rounded corners=4pt] (0.25,3.59) rectangle (10.60,4.83);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.20,3.63) rectangle (10.55,4.87);
+\fill[navy,rounded corners=2pt] (0.20,3.63) rectangle (0.38,4.87);
+\fill[navy] (0.95,4.25) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,4.25) {1};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=navy] at (1.42,4.25) {\nohyph Entrada};
+\draw[navy!35,line width=0.6pt] (4.05,3.81)--(4.05,4.69);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,4.25) {\nohyph Pedido de publicar};
+\fill[black!5,rounded corners=4pt] (0.25,1.89) rectangle (10.60,3.13);
+\draw[teal,line width=1pt,fill=skybg,rounded corners=4pt] (0.20,1.93) rectangle (10.55,3.17);
+\fill[teal,rounded corners=2pt] (0.20,1.93) rectangle (0.38,3.17);
+\fill[teal] (0.95,2.55) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,2.55) {2};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=teal] at (1.42,2.55) {\nohyph Seletor};
+\draw[teal!35,line width=0.6pt] (4.05,2.11)--(4.05,2.99);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,2.55) {\nohyph Somente proposta};
+\fill[black!5,rounded corners=4pt] (0.25,0.19) rectangle (10.60,1.43);
+\draw[copper,line width=1pt,fill=sand,rounded corners=4pt] (0.20,0.23) rectangle (10.55,1.47);
+\fill[copper,rounded corners=2pt] (0.20,0.23) rectangle (0.38,1.47);
+\fill[copper] (0.95,0.85) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,0.85) {3};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=copper] at (1.42,0.85) {\nohyph Executor};
+\draw[copper!35,line width=0.6pt] (4.05,0.41)--(4.05,1.29);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,0.85) {\nohyph 0 chamadas};
+\draw[->,navy,line width=1.2pt] (0.95,3.62)--(0.95,3.19);
+\draw[->,teal,line width=1.2pt] (0.95,1.92)--(0.95,1.49);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Separar reescrita; não executar ação; confirmar escopo no executor.\par
+\vfill\smallnote{Lição 08.07 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{08.08 Prompt de sistema LPTC-IA}{licao08.08}
+\pagehead{MÓDULO 08 / LIÇÃO 08}{Prompt de sistema LPTC-IA}{Arquitetura e contratos}
+Um prompt de sistema pode enunciar papel, contrato, proteção de requisitos e abstenção. No entanto, um prompt sozinho não é uma barreira robusta: deve ser complementado por validação e controle do host. A versão fornecida no kit é uma proposta original, inspirada na noção geral de guardrails (Macedo, 2025; Boyd; Vandenberghe, 2004).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{“Você é um redator. Escreva a frase mais curta.”}
+\panel{sand}{CANDIDATA / CONTRASTE}{“Gere H e C, preserve requisitos, sinalize ambiguidade e não execute a tarefa.”}
+\labelstyle{ANÁLISE COMENTADA}
+A segunda é uma instrução de desenho de sistema com critérios explícitos. Não solicita estimativa inventada de tokens ou certeza subjetiva. A estrutura completa está no código complementar (NIST, 2023; Rebedea et al., 2023).\par
+\labelstyle{NOTA TÉCNICA}
+Um prompt de sistema ajuda a orientar comportamentos, porém documentos e outras entradas continuam não confiáveis. O resultado generativo precisa ser tratado como proposta, não veredito (Jurafsky; Martin, 2024; OWASP, 2025).\par
+\dicaLeigo{O prompt de sistema é o “manual de conduta” fixo que a IA lê antes de começar a conversar com você, definindo limites e estilo.}
+\vfill\smallnote{Proposta • revisão • seletor • decisão}\clearpage
+\pagehead{MÓDULO 08 / OFICINA 08}{Prompt de sistema LPTC-IA}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Crie um prompt de sistema de três partes: papel, regras de preservação e formato de saída.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Papel: reformular em português. Regras: não inventar ou eliminar polaridade, condição, números e literais; abster em incerteza. Saída: proposta estruturada, sem executar. O host mede e revisa (Boyd; Vandenberghe, 2004; Macedo, 2025).}
+\labelstyle{TRANSFERÊNCIA}
+Escreva um requisito que proíba declarar contagens reais sem medição. Indique qual componente fornece esse dado.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Papel restrito; regras concretas; formato verificável.\par
+\exemploLeigo{É como o treinamento inicial de um atendente de balcão: antes de atender o primeiro cliente, ele já sabe o que pode responder e quando chamar o gerente.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 08.08}{Prompt de sistema LPTC-IA}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Requisito de sistema: “Não declare contagem real de tokens se o host não fornecer medição vinculada ao texto e ao tokenizer identificado. Marque não medido.” O medidor confiável, não o redator, fornece a quantidade observada; a revisão semântica permanece independente (NIST, 2023; Laranjeira, 2026).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\fill[black!5,rounded corners=4pt] (0.25,3.59) rectangle (10.60,4.83);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.20,3.63) rectangle (10.55,4.87);
+\fill[navy,rounded corners=2pt] (0.20,3.63) rectangle (0.38,4.87);
+\fill[navy] (0.95,4.25) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,4.25) {1};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=navy] at (1.42,4.25) {\nohyph Modelo};
+\draw[navy!35,line width=0.6pt] (4.05,3.81)--(4.05,4.69);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,4.25) {\nohyph Propõe texto};
+\fill[black!5,rounded corners=4pt] (0.25,1.89) rectangle (10.60,3.13);
+\draw[teal,line width=1pt,fill=skybg,rounded corners=4pt] (0.20,1.93) rectangle (10.55,3.17);
+\fill[teal,rounded corners=2pt] (0.20,1.93) rectangle (0.38,3.17);
+\fill[teal] (0.95,2.55) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,2.55) {2};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=teal] at (1.42,2.55) {\nohyph Medidor};
+\draw[teal!35,line width=0.6pt] (4.05,2.11)--(4.05,2.99);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,2.55) {\nohyph Contagem observada};
+\fill[black!5,rounded corners=4pt] (0.25,0.19) rectangle (10.60,1.43);
+\draw[copper,line width=1pt,fill=sand,rounded corners=4pt] (0.20,0.23) rectangle (10.55,1.47);
+\fill[copper,rounded corners=2pt] (0.20,0.23) rectangle (0.38,1.47);
+\fill[copper] (0.95,0.85) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,0.85) {3};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=copper] at (1.42,0.85) {\nohyph Sem medida};
+\draw[copper!35,line width=0.6pt] (4.05,0.41)--(4.05,1.29);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,0.85) {\nohyph Não medido};
+\draw[->,navy,line width=1.2pt] (0.95,3.62)--(0.95,3.19);
+\draw[->,teal,line width=1.2pt] (0.95,1.92)--(0.95,1.49);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Papel restrito; regras concretas; formato verificável.\par
+\vfill\smallnote{Lição 08.08 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{08.09 Observabilidade sem vazamento}{licao08.09}
+\pagehead{MÓDULO 08 / LIÇÃO 09}{Observabilidade sem vazamento}{Arquitetura e contratos}
+Logs úteis registram versão, identificador, evento e motivo. Logs contendo originais, candidatas ou trechos de documentos podem ter informações sensíveis. A resposta para revisão e o registro de auditoria devem ser separados, com acesso e retenção adequados à finalidade (Macedo, 2025; Boyd; Vandenberghe, 2004).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{O log copia integralmente a mensagem reprovada.}
+\panel{sand}{CANDIDATA / CONTRASTE}{O log registra código, estado, versão e identificador autorizado.}
+\labelstyle{ANÁLISE COMENTADA}
+A segunda reduz exposição. O código LPTC-IA Guard retorna texto em seleção emitida; a saída inteira não deve ser confundida com log minimizado. É necessário escolher campos para auditoria (NIST, 2023; Rebedea et al., 2023).\par
+\labelstyle{NOTA TÉCNICA}
+Observabilidade deve ser capaz de reconstruir eventos relevantes com códigos, timestamps e versões. Quando guardar textos for necessário, aplicar acesso restrito e retenção definida, não logs indiscriminados (Jurafsky; Martin, 2024; OWASP, 2025).\par
+\dicaLeigo{Observabilidade sem vazamento significa registrar o que o sistema decidiu (para poder auditar depois), mas escondendo dados pessoais sensíveis.}
+\vfill\smallnote{Proposta • revisão • seletor • decisão}\clearpage
+\pagehead{MÓDULO 08 / OFICINA 09}{Observabilidade sem vazamento}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Projetar duas saídas para um caso com proposta válida: uma resposta à interface e um evento de auditoria.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Interface: status, texto selecionado, contagens, códigos. Auditoria: id, versão e decisão, motivo normalizado e medidas permitidas. Acesso ao texto depende de política própria (Boyd; Vandenberghe, 2004; Macedo, 2025).}
+\labelstyle{TRANSFERÊNCIA}
+Proponha um evento de auditoria para G06 que não contenha o texto nem uma chave de acesso.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Dados mínimos; interfaces distintas; retenção e acesso definidos.\par
+\exemploLeigo{No recibo da farmácia para auditoria interna, registra-se “venda aprovada, 2 itens, 14h05”, sem precisar publicar o nome completo e o diagnóstico do cliente.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 08.09}{Observabilidade sem vazamento}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Exemplo de evento sintético: id=B01; G06\_MEDICAO\_NAO\_VERIFICADA; versão=0.2.0; decisão=REVISAR ou rejeição da candidata; data e hora do evento. Não incluir o texto, token de acesso nem hash de segredo. O diagnóstico aponta a etapa a repetir (NIST, 2023; Laranjeira, 2026).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top card
+\fill[black!6,rounded corners=4pt] (0.55,3.34) rectangle (10.35,4.94);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.5,3.40) rectangle (10.3,5.00);
+\fill[navy,rounded corners=3pt] (0.5,4.56) rectangle (10.3,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (5.4,4.78) {Evento};
+\node[ink,font=\fontsize{9.8}{11.8}\selectfont,align=center,text width=9.2cm] at (5.4,3.96) {\nohyph G06};
+
+% Left branch card
+\fill[black!6,rounded corners=4pt] (0.25,0.24) rectangle (5.15,2.44);
+\draw[teal,line width=1.1pt,fill=pale,rounded corners=4pt] (0.2,0.30) rectangle (5.1,2.50);
+\fill[teal,rounded corners=3pt] (0.2,2.06) rectangle (5.1,2.50);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (2.65,2.28) {Campos};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (2.65,1.18) {\nohyph ID, versão, decisão, instante};
+
+% Right branch card
+\fill[black!6,rounded corners=4pt] (5.65,0.24) rectangle (10.55,2.44);
+\draw[copper,line width=1.1pt,fill=sand,rounded corners=4pt] (5.6,0.30) rectangle (10.5,2.50);
+\fill[copper,rounded corners=3pt] (5.6,2.06) rectangle (10.5,2.50);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.05,2.28) {Excluídos};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (8.05,1.18) {\nohyph Texto e credenciais};
+
+% Curved semantic arrows
+\draw[->,teal,line width=1.25pt] (3.7,3.40) to[out=-125,in=75] (2.65,2.54);
+\draw[->,copper,line width=1.25pt] (7.1,3.40) to[out=-55,in=105] (8.05,2.54);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Dados mínimos; interfaces distintas; retenção e acesso definidos.\par
+\vfill\smallnote{Lição 08.09 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{08.10 Fluxo de integração}{licao08.10}
+\pagehead{MÓDULO 08 / LIÇÃO 10}{Fluxo de integração}{Arquitetura e contratos}
+A modularidade permite conectar serviços por API ou protocolo de ferramentas, mas os contratos devem ser versionados. Um adaptador deve transmitir proposta, revisão e contagens por canais definidos, sem confiar em argumentos não autorizados. API/MCP são perspectivas de integração; nenhum servidor foi implantado no estudo (Macedo, 2025; Boyd; Vandenberghe, 2004).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Conecte um modelo ao seletor por uma interface genérica.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Conecte um adaptador versionado que valida esquema e autoridade.}
+\labelstyle{ANÁLISE COMENTADA}
+A segunda formulação descreve requisito de engenharia. É necessária documentação e testes de contratos; a versão local não implementa rede, autenticação ou servidor de produção (NIST, 2023; Rebedea et al., 2023).\par
+\labelstyle{NOTA TÉCNICA}
+Testes de contrato podem ser executados sem rede, usando fixtures em que os dados e respostas esperadas são conhecidos. Um adaptador deve preservar semântica e autoria dos metadados (Jurafsky; Martin, 2024; OWASP, 2025).\par
+\dicaLeigo{O fluxo de integração mostra a viagem completa do seu pedido: entra o texto $\rightarrow$ checa clareza $\rightarrow$ compara versões $\rightarrow$ aplica travas $\rightarrow$ entrega resultado auditável.}
+\vfill\smallnote{Proposta • revisão • seletor • decisão}\clearpage
+\pagehead{MÓDULO 08 / OFICINA 10}{Fluxo de integração}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Desenhe uma interface sem chamadas externas reais para teste local do seletor.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Uma função evaluate(request, reviews) recebe dois objetos; verify\_response compara o envelope retornado. Use fixtures sintéticas e um medidor de teste explicitamente rotulado. Não simular autorização de produção (Boyd; Vandenberghe, 2004; Macedo, 2025).}
+\labelstyle{TRANSFERÊNCIA}
+Crie um teste em que o adaptador omite um campo obrigatório. Explique por que o seletor deve falhar de modo explícito.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Interface versionada; canal de revisão; testes isolados.\par
+\exemploLeigo{Como uma carta registrada com aviso de recebimento: cada parada carimba o envelope para que, se algo der errado, você saiba exatamente onde corrigir.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 08.10}{Fluxo de integração}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Remova o campo tokenizer de uma cópia da solicitação B01. Pela comparação do conjunto obrigatório de chaves, o seletor deve retornar BLOQUEAR/G01\_ESQUEMA, não assumir uma família padrão. Verifique status, código e ausência de saída textual (NIST, 2023; Laranjeira, 2026).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top-left card
+\fill[black!6,rounded corners=4pt] (0.25,2.64) rectangle (5.15,4.94);
+\draw[okgreen,line width=1pt,fill=okbg,rounded corners=4pt] (0.2,2.70) rectangle (5.1,5.00);
+\fill[okgreen,rounded corners=3pt] (0.2,4.56) rectangle (5.1,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (2.65,4.78) {$\checkmark$ Contrato};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (2.65,3.62) {\nohyph tokenizer obrigatório};
+
+% Top-right card
+\fill[black!6,rounded corners=4pt] (5.65,2.64) rectangle (10.55,4.94);
+\draw[teal,line width=1pt,fill=skybg,rounded corners=4pt] (5.6,2.70) rectangle (10.5,5.00);
+\fill[teal,rounded corners=3pt] (5.6,4.56) rectangle (10.5,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.05,4.78) {Adaptador};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (8.05,3.62) {\nohyph Campo omitido};
+
+% Bottom synthesis card
+\fill[black!6,rounded corners=4pt] (0.55,0.24) rectangle (10.35,1.88);
+\draw[errred,line width=1.15pt,fill=errbg,rounded corners=4pt] (0.5,0.30) rectangle (10.3,1.94);
+\fill[errred,rounded corners=3pt] (0.5,1.50) rectangle (10.3,1.94);
+\node[white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (5.4,1.72) {$\times$ Falha explícita};
+\node[ink,font=\fontsize{9.6}{11.4}\selectfont,align=center,text width=9.2cm] at (5.4,0.88) {\nohyph BLOQUEAR / G01};
+
+% Converging arrows
+\draw[->,okgreen,line width=1.2pt] (2.65,2.70) to[out=-90,in=130] (4.0,1.98);
+\draw[->,teal,line width=1.2pt] (8.05,2.70) to[out=-90,in=50] (6.8,1.98);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Interface versionada; canal de revisão; testes isolados.\par
+\vfill\smallnote{Lição 08.10 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+

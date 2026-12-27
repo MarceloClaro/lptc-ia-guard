@@ -1,0 +1,41 @@
+test_ambiguity (test_guard.GuardTests.test_ambiguity) ... ok
+test_boolean_not_token_count (test_guard.GuardTests.test_boolean_not_token_count) ... ok
+test_candidate_modified (test_guard.GuardTests.test_candidate_modified) ... ok
+test_candidate_suspicious (test_guard.GuardTests.test_candidate_suspicious) ... ok
+test_historical_counts (test_guard.GuardTests.test_historical_counts) ... ok
+test_invalid_date (test_guard.GuardTests.test_invalid_date) ... ok
+test_missing_evidence (test_guard.GuardTests.test_missing_evidence) ... ok
+test_missing_review (test_guard.GuardTests.test_missing_review) ... ok
+test_negative_label (test_guard.GuardTests.test_negative_label) ... ok
+test_no_tokenizer_match (test_guard.GuardTests.test_no_tokenizer_match) ... ok
+test_numbers (test_guard.GuardTests.test_numbers) ... ok
+test_output_exact (test_guard.GuardTests.test_output_exact) ... ok
+test_protected_literal (test_guard.GuardTests.test_protected_literal) ... ok
+test_relations (test_guard.GuardTests.test_relations) ... ok
+test_schema_invalid (test_guard.GuardTests.test_schema_invalid) ... ok
+test_scope (test_guard.GuardTests.test_scope) ... ok
+test_sensitive_source (test_guard.GuardTests.test_sensitive_source) ... ok
+test_suspicious_source (test_guard.GuardTests.test_suspicious_source) ... ok
+test_tampering_context (test_guard.GuardTests.test_tampering_context) ... ok
+test_tampering_measurement (test_guard.GuardTests.test_tampering_measurement) ... ok
+test_untrusted_review_field (test_guard.GuardTests.test_untrusted_review_field) ... ok
+test_unverified_evidence (test_guard.GuardTests.test_unverified_evidence) ... ok
+test_valid_date (test_guard.GuardTests.test_valid_date) ... ok
+test_verified_ref_is_only_metadata_claim (test_guard.GuardTests.test_verified_ref_is_only_metadata_claim) ... ok
+test_aggregates (test_lptc_ia.PrototypeTests.test_aggregates) ... ok
+test_ambiguity (test_lptc_ia.PrototypeTests.test_ambiguity) ... ok
+test_condition_scope (test_lptc_ia.PrototypeTests.test_condition_scope) ... ok
+test_confusion (test_lptc_ia.PrototypeTests.test_confusion) ... ok
+test_literal_guard (test_lptc_ia.PrototypeTests.test_literal_guard) ... ok
+test_missing_review_fails_closed (test_lptc_ia.PrototypeTests.test_missing_review_fails_closed) ... ok
+test_never_expands (test_lptc_ia.PrototypeTests.test_never_expands) ... ok
+test_numeric_relation (test_lptc_ia.PrototypeTests.test_numeric_relation) ... ok
+test_rare_term_loses (test_lptc_ia.PrototypeTests.test_rare_term_loses) ... ok
+test_rejects_negative_inversion (test_lptc_ia.PrototypeTests.test_rejects_negative_inversion) ... ok
+test_tie_preference (test_lptc_ia.PrototypeTests.test_tie_preference) ... ok
+test_unknown_ambiguity_fails_closed (test_lptc_ia.PrototypeTests.test_unknown_ambiguity_fails_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 0.003s
+
+OK

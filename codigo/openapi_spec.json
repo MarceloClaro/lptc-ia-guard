@@ -1,0 +1,30 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "LPTC-IA Guard API (Obra Única — Estado da Arte)",
+    "version": "1.0.0",
+    "description": "Contrato REST determinístico e fail-closed para triagem adversarial, validação semântica e seleção por tokens em português técnico controlado."
+  },
+  "paths": {
+    "/v1/screen": {
+      "post": {
+        "summary": "Triagem adversarial de entrada (G01–G04 + Unicode/Homóglifos/PII BR)",
+        "responses": {
+          "200": {
+            "description": "Lista determinística de alertas ou aprovação limpa"
+          }
+        }
+      }
+    },
+    "/v1/evaluate": {
+      "post": {
+        "summary": "Seleção condicionada argmin T(x) sobre candidatas verificadas O/H/C",
+        "responses": {
+          "200": {
+            "description": "Envelope estruturado com decisão (APROVAR/ESCLARECER/BLOQUEAR/REVISAR)"
+          }
+        }
+      }
+    }
+  }
+}

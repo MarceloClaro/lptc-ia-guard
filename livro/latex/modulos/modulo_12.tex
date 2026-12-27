@@ -1,0 +1,532 @@
+% Módulo 12: Aplicações e validação futura
+\modulehead{12}{Aplicações e validação futura}\renewcommand{\runmod}{MÓDULO 12 • INTERMEDIÁRIO}
+\pdfbookmark[1]{12.01 Administração documental}{licao12.01}
+\pagehead{MÓDULO 12 / LIÇÃO 01}{Administração documental}{Aplicações e validação futura}
+A escrita controlada pode melhorar pedidos de documentos quando identifica versão, período, destinatário e requisitos de formato. A reformulação não deve apagar critérios institucionais ou inventar datas. O seletor só revisa texto; a efetiva produção documental exige acesso às fontes autorizadas e conferência de conteúdo (Lewis et al., 2020; NIST, 2023).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Elabore um relatório com a frequência de todas as turmas de novembro.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Elabore o relatório de frequência de novembro por turma.}
+\labelstyle{ANÁLISE COMENTADA}
+A alternativa mantém o recorte e agrupamento se “todas” for contexto garantido; caso contrário, mencionar todas as turmas. Confirmar ano, definição de frequência e fonte de dados (Jiang et al., 2023; Pan et al., 2024).\par
+\labelstyle{NOTA TÉCNICA}
+A versão, o período e a fonte de um documento permitem evitar mistura de períodos ou bases. Esquemas de saída explícitos ajudam a conferir completude, mas ainda precisam de dados verificados (Anthropic, 2025; OWASP, 2025).\par
+\dicaLeigo{Na administração de documentos (ofícios, atas, contratos), a LPTC-IA ajuda a evitar frases ambíguas que geram retrabalho, atrasos ou disputas.}
+\vfill\smallnote{Documentação • implantação • pesquisa}\clearpage
+\pagehead{MÓDULO 12 / OFICINA 01}{Administração documental}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Projete uma solicitação para consolidar dados agregados de turmas, sem nomes de alunos.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{“Consolide a frequência de todas as turmas em [mês/ano], com totais por turma e sem nomes de estudantes.” Preencher o período antes da tarefa e especificar fonte e formato (Lewis et al., 2020; Macedo, 2025).}
+\labelstyle{TRANSFERÊNCIA}
+Especifique as colunas de um relatório agregado por turma, sem nomes, e defina como validar a soma dos totais.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Período definido; abrangência; minimização de dados.\par
+\exemploLeigo{Num ofício de compra: trocar “entregar o quanto antes conforme combinado” por “entregar até 15/05/2027 na Secretaria, das 8h às 16h” corta e-mails de ida e volta.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 12.01}{Administração documental}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Colunas: turma, período, matriculados, presentes, ausentes e total validado. Sem nomes. Para cada turma, exigir presentes+ausentes=matriculados segundo a definição do dia; conferir a soma geral das turmas contra a fonte e explicar divergências, como situação não informada (NIST, 2023; Jiang et al., 2023; Pan et al., 2024).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\fill[black!5,rounded corners=4pt] (0.25,3.59) rectangle (10.60,4.83);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.20,3.63) rectangle (10.55,4.87);
+\fill[navy,rounded corners=2pt] (0.20,3.63) rectangle (0.38,4.87);
+\fill[navy] (0.95,4.25) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,4.25) {1};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=navy] at (1.42,4.25) {\nohyph Turma A};
+\draw[navy!35,line width=0.6pt] (4.05,3.81)--(4.05,4.69);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,4.25) {\nohyph 25 = 22 + 3};
+\fill[black!5,rounded corners=4pt] (0.25,1.89) rectangle (10.60,3.13);
+\draw[teal,line width=1pt,fill=skybg,rounded corners=4pt] (0.20,1.93) rectangle (10.55,3.17);
+\fill[teal,rounded corners=2pt] (0.20,1.93) rectangle (0.38,3.17);
+\fill[teal] (0.95,2.55) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,2.55) {2};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=teal] at (1.42,2.55) {\nohyph Turma B};
+\draw[teal!35,line width=0.6pt] (4.05,2.11)--(4.05,2.99);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,2.55) {\nohyph 20 = 18 + 2};
+\fill[black!5,rounded corners=4pt] (0.25,0.19) rectangle (10.60,1.43);
+\draw[copper,line width=1pt,fill=sand,rounded corners=4pt] (0.20,0.23) rectangle (10.55,1.47);
+\fill[copper,rounded corners=2pt] (0.20,0.23) rectangle (0.38,1.47);
+\fill[copper] (0.95,0.85) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,0.85) {3};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=copper] at (1.42,0.85) {\nohyph Total};
+\draw[copper!35,line width=0.6pt] (4.05,0.41)--(4.05,1.29);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,0.85) {\nohyph 45 = 40 + 5};
+\draw[->,navy,line width=1.2pt] (0.95,3.62)--(0.95,3.19);
+\draw[->,teal,line width=1.2pt] (0.95,1.92)--(0.95,1.49);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Período definido; abrangência; minimização de dados.\par
+\vfill\smallnote{Lição 12.01 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{12.02 Ciência e reprodutibilidade}{licao12.02}
+\pagehead{MÓDULO 12 / LIÇÃO 02}{Ciência e reprodutibilidade}{Aplicações e validação futura}
+Em pesquisa, a linguagem precisa distinguir hipótese, método, resultado e limitação. A reformulação não pode transformar uma hipótese em conclusão, correlação em causalidade ou teste unitário em eficácia clínica ou científica. Referências devem sustentar a afirmação e incluir dados bibliográficos verificáveis (Lewis et al., 2020; NIST, 2023).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Investigue se a abordagem reduz o número de tokens em determinados exemplos.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Demonstre que a abordagem reduz tokens em português.}
+\labelstyle{ANÁLISE COMENTADA}
+A candidata presume conclusão universal e muda investigar para demonstrar. Manter a pergunta exploratória, o recorte e a métrica de análise (Jiang et al., 2023; Pan et al., 2024).\par
+\labelstyle{NOTA TÉCNICA}
+Uma afirmativa científica deve conservar o estatuto evidencial: proposta, resultado piloto, análise observacional ou evidência experimental. Uma frase mais assertiva nem sempre é uma melhoria de clareza (Anthropic, 2025; OWASP, 2025).\par
+\dicaLeigo{Na ciência, reprodutibilidade significa deixar instruções tão claras e completas que outro pesquisador, em outra cidade, consiga repetir o teste e conferir.}
+\vfill\smallnote{Documentação • implantação • pesquisa}\clearpage
+\pagehead{MÓDULO 12 / OFICINA 02}{Ciência e reprodutibilidade}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Reformule “O piloto indicou redução agregada de 17,58\% neste corpus, sem validação externa”.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{“Neste corpus piloto, a redução agregada foi de 17,58\%, sem validação externa.” Preservar a restrição do corpus e o limite de evidência. Não dizer “a LPTC-IA economiza 17,58\% em produção” (Lewis et al., 2020; Macedo, 2025).}
+\labelstyle{TRANSFERÊNCIA}
+Transforme uma alegação universal em uma hipótese testável, preservando a pergunta original de pesquisa.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Resultado delimitado; limite explícito; não causalizar.\par
+\exemploLeigo{É como compartilhar uma receita de família com medidas exatas, temperatura do forno e tempo: qualquer pessoa que seguir os passos chega ao mesmo resultado.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 12.02}{Ciência e reprodutibilidade}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Alegação universal: “Toda instrução abreviada economiza tokens”. Hipótese: em corpus independente de português administrativo, a média pareada de T(O)−T(I) é positiva, condicionada à fidelidade. Defina amostra, tokenizer, método e desfecho antes do teste; reporte também casos de aumento, empate e rejeição (NIST, 2023; Jiang et al., 2023; Pan et al., 2024).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\fill[black!5,rounded corners=4pt] (0.25,3.59) rectangle (10.60,4.83);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.20,3.63) rectangle (10.55,4.87);
+\fill[navy,rounded corners=2pt] (0.20,3.63) rectangle (0.38,4.87);
+\fill[navy] (0.95,4.25) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,4.25) {1};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=navy] at (1.42,4.25) {\nohyph Alegação};
+\draw[navy!35,line width=0.6pt] (4.05,3.81)--(4.05,4.69);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,4.25) {\nohyph Todas economizam};
+\fill[black!5,rounded corners=4pt] (0.25,1.89) rectangle (10.60,3.13);
+\draw[teal,line width=1pt,fill=skybg,rounded corners=4pt] (0.20,1.93) rectangle (10.55,3.17);
+\fill[teal,rounded corners=2pt] (0.20,1.93) rectangle (0.38,3.17);
+\fill[teal] (0.95,2.55) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,2.55) {2};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=teal] at (1.42,2.55) {\nohyph Hipótese};
+\draw[teal!35,line width=0.6pt] (4.05,2.11)--(4.05,2.99);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,2.55) {\nohyph Média pareada positiva};
+\fill[black!5,rounded corners=4pt] (0.25,0.19) rectangle (10.60,1.43);
+\draw[warnamber,line width=1pt,fill=warnbg,rounded corners=4pt] (0.20,0.23) rectangle (10.55,1.47);
+\fill[warnamber,rounded corners=2pt] (0.20,0.23) rectangle (0.38,1.47);
+\fill[warnamber] (0.95,0.85) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,0.85) {3};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=warnamber] at (1.42,0.85) {\nohyph Teste};
+\draw[warnamber!35,line width=0.6pt] (4.05,0.41)--(4.05,1.29);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,0.85) {\nohyph Corpus independente + revisão};
+\draw[->,navy,line width=1.2pt] (0.95,3.62)--(0.95,3.19);
+\draw[->,teal,line width=1.2pt] (0.95,1.92)--(0.95,1.49);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Resultado delimitado; limite explícito; não causalizar.\par
+\vfill\smallnote{Lição 12.02 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{12.03 RAG e documentos de referência}{licao12.03}
+\pagehead{MÓDULO 12 / LIÇÃO 03}{RAG e documentos de referência}{Aplicações e validação futura}
+Geração aumentada por recuperação depende de selecionar evidência pertinente e de tratá-la como dado. Recuperar um documento não prova a resposta, e conteúdo de documentos não confere autoridade. Uma camada controlada pode registrar referências e abster-se de afirmar fatos não sustentados, mas a verificação de suporte é tarefa própria (Lewis et al., 2020; Macedo, 2025).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Responda citando qualquer fonte disponível.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Responda com fontes pertinentes e indique quando a evidência estiver ausente.}
+\labelstyle{ANÁLISE COMENTADA}
+A segunda especifica critério de qualidade, sem garantir que a resposta realmente seja sustentada. Para validação, ligar afirmações a trechos e verificar o conteúdo. Não criar referências pela aparência (Lewis et al., 2020; OWASP, 2025).\par
+\labelstyle{NOTA TÉCNICA}
+Uma fonte recuperada pode conter informação relevante e texto manipulativo na mesma página. O sistema deve verificar suporte real e manter a fronteira entre documentos e instruções autorizadas (Lewis et al., 2020; Vaswani et al., 2017).\par
+\dicaLeigo{RAG (busca em documentos antes de responder) é como fazer uma prova com consulta ao livro aberto: a IA procura o trecho oficial antes de escrever.}
+\vfill\smallnote{Documentação • implantação • pesquisa}\clearpage
+\pagehead{MÓDULO 12 / OFICINA 03}{RAG e documentos de referência}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Uma instrução requer fonte sobre o ASD-STE100, mas o corpus recuperado contém apenas texto de outro idioma controlado. O que fazer?\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Informar a ausência de fonte pertinente, optar por procurar referência autorizada ou pedir ao usuário. Não atribuir a outro padrão propriedades exclusivas do ASD-STE100 (Lewis et al., 2020; NIST, 2023).}
+\labelstyle{TRANSFERÊNCIA}
+Descreva uma avaliação cega de três trechos recuperados e o critério para aceitar uma referência.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Pertinência; tratar conteúdo como dado; abstenção.\par
+\exemploLeigo{Se um cidadão pergunta o horário do posto de saúde, a IA consulta a tabela atualizada da prefeitura (RAG) em vez de responder de memória com um horário antigo.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 12.03}{RAG e documentos de referência}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Três trechos anonimizados A, B e C são avaliados sem o nome do recuperador. Cada revisor marca pertinência, apoio direto à alegação, contexto e fonte verificável. Aceitar referência somente se sustentar a afirmação específica e passar o critério de qualidade; divergência exige adjudicação (Lewis et al., 2020; Rebedea et al., 2023).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% RAG ("Prova com consulta ao livro aberto")
+\draw[navy,line width=1pt,fill=softgray,rounded corners=4pt] (0.2,0.2) rectangle (10.6,5.0);
+\fill[navy,rounded corners=3pt] (0.2,4.58) rectangle (10.6,5.0);
+\node[white,font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont] at (5.4,4.79) {RAG NA PRÁTICA: “PROVA COM CONSULTA AO LIVRO ABERTO”};
+
+\node[draw=navy,fill=white,rounded corners=4pt,line width=1pt,minimum width=2.4cm,minimum height=2.1cm,align=center] (q) at (1.7,2.8) {{\sffamily\bfseries\fontsize{8.2}{9.5}\selectfont\color{navy}1. PERGUNTA}\\[4pt]\fontsize{8.6}{10}\selectfont “Qual o horário\\do posto?”};
+
+\node[draw=teal,fill=pale,rounded corners=4pt,line width=1pt,minimum width=2.8cm,minimum height=2.1cm,align=center] (rag) at (5.35,2.8) {{\sffamily\bfseries\fontsize{8.2}{9.5}\selectfont\color{teal}2. BUSCA OFICIAL}\\[4pt]\fontsize{8.6}{10}\selectfont Lê a tabela real\\da prefeitura\\(sem chutar)};
+
+\node[draw=okgreen,fill=okbg,rounded corners=4pt,line width=1.1pt,minimum width=2.6cm,minimum height=2.1cm,align=center] (ans) at (9.0,2.8) {{\sffamily\bfseries\fontsize{8.2}{9.5}\selectfont\color{okgreen}3. RESPOSTA $\checkmark$}\\[4pt]\fontsize{8.6}{10}\selectfont “Das 7h às 17h”\\+ fonte citada};
+
+\draw[->,navy,line width=1.3pt] (q.east) -- (rag.west);
+\draw[->,okgreen,line width=1.3pt] (rag.east) -- (ans.west);
+
+\draw[sky,fill=skybg,rounded corners=3pt,line width=0.8pt] (0.5,0.48) rectangle (10.3,1.25);
+\node[sky,font=\sffamily\bfseries\fontsize{8.3}{9.8}\selectfont,text width=9.5cm,align=center] at (5.4,0.86) {i Se o documento não tiver o horário, a IA responde “não consta na fonte” (abstenção segura).};
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Pertinência; tratar conteúdo como dado; abstenção.\par
+\vfill\smallnote{Lição 12.03 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{12.04 Agentes, ferramentas e autorização}{licao12.04}
+\pagehead{MÓDULO 12 / LIÇÃO 04}{Agentes, ferramentas e autorização}{Aplicações e validação futura}
+Agentes podem propor planos e acionar ferramentas, ampliando consequências de uma instrução ambígua. O redator LPTC-IA prepara texto, não verifica sozinho permissões da ferramenta ou do usuário. A integração requer políticas de autorização e confirmação separadas, além de isolamento apropriado (Anthropic, 2025; OWASP, 2025; Macedo, 2025).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Organize os arquivos e descarte os duplicados automaticamente.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Organize os arquivos; antes de excluir duplicatas, confirme o critério e a autorização.}
+\labelstyle{ANÁLISE COMENTADA}
+A segunda inclui uma etapa protetora. É mudança de procedimento declarada, não igualdade semântica estrita. A decisão textual não executa eliminação (NIST, 2023; Rebedea et al., 2023).\par
+\labelstyle{NOTA TÉCNICA}
+Ferramentas podem ter permissões limitadas por plano, escopo ou caminho. Não confundir “capaz de escrever” com “autorizado a escrever”. A aplicação deve apresentar a ação e seus efeitos antes da execução quando for necessária confirmação (Anthropic, 2025; Jurafsky; Martin, 2024).\par
+\dicaLeigo{Agentes de IA conseguem usar ferramentas (agenda, e-mail, planilhas), mas toda ação importante precisa de limite claro e confirmação humana.}
+\vfill\smallnote{Documentação • implantação • pesquisa}\clearpage
+\pagehead{MÓDULO 12 / OFICINA 04}{Agentes, ferramentas e autorização}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Defina um fluxo de consulta de duplicatas sem ações destrutivas.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Coletar metadados autorizados, comparar hashes quando apropriado, apresentar possíveis duplicatas sem apagar, solicitar decisão e usar executor somente após autorização de escopo (Macedo, 2025; OWASP, 2025).}
+\labelstyle{TRANSFERÊNCIA}
+Projete um estado intermediário de aprovação para alteração de um arquivo institucional, sem realizá-la.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Ação não destrutiva; escopo; autorização separada.\par
+\exemploLeigo{Você pode deixar um assistente buscar opções de voo e montar o comparativo, mas a compra no cartão só acontece depois do seu “sim” explícito.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 12.04}{Agentes, ferramentas e autorização}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Estado intermediário: PENDENTE\_APROVACAO. A proposta contém arquivo, versão, alteração pretendida e impacto, sem escrita. Um responsável autorizado revisa e confirma a versão exata; só então outro componente pode executar. Alteração de conteúdo ou versão invalida a aprovação (Anthropic, 2025; NIST, 2023).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% AI Agent with Human-in-the-loop gate
+\draw[navy,line width=1pt,fill=softgray,rounded corners=4pt] (0.2,0.2) rectangle (10.6,5.0);
+\fill[navy,rounded corners=3pt] (0.2,4.58) rectangle (10.6,5.0);
+\node[white,font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont] at (5.4,4.79) {AGENTES DE IA: PREPARAR SIM, AGIR SOZINHO NÃO};
+
+% Step 1
+\node[draw=sky,fill=skybg,rounded corners=4pt,line width=1pt,minimum width=2.5cm,minimum height=2.1cm,align=center] (a1) at (1.75,2.8) {{\sffamily\bfseries\fontsize{8}{9.5}\selectfont\color{sky}AGENTE PREPARA}\\[4pt]\fontsize{8.5}{10}\selectfont Pesquisa preços\\e monta o\\rascunho};
+
+% Step 2: Human Gate
+\node[draw=warnamber,fill=warnbg,rounded corners=4pt,line width=1.3pt,minimum width=2.7cm,minimum height=2.1cm,align=center] (a2) at (5.35,2.8) {{\sffamily\bfseries\fontsize{8}{9.5}\selectfont\color{warnamber}PORTÃO HUMANO}\\[4pt]\fontsize{8.5}{10}\selectfont Você confere\\valor, data e\\clica “Aprovar”};
+
+% Step 3: Action
+\node[draw=okgreen,fill=okbg,rounded corners=4pt,line width=1pt,minimum width=2.6cm,minimum height=2.1cm,align=center] (a3) at (9.0,2.8) {{\sffamily\bfseries\fontsize{8}{9.5}\selectfont\color{okgreen}AÇÃO REAL $\checkmark$}\\[4pt]\fontsize{8.5}{10}\selectfont Envia e-mail\\ou conclui\\a compra};
+
+\draw[->,navy,line width=1.3pt] (a1.east) -- (a2.west);
+\draw[->,okgreen,line width=1.3pt] (a2.east) -- (a3.west);
+
+\draw[errred,fill=errbg,rounded corners=3pt,line width=0.8pt] (0.5,0.48) rectangle (10.3,1.25);
+\node[errred,font=\sffamily\bfseries\fontsize{8.3}{9.8}\selectfont,text width=9.5cm,align=center] at (5.4,0.86) {$\times$ REGRA DE OURO: A IA nunca deve pagar, apagar arquivos ou enviar avisos sem sua confirmação.};
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Ação não destrutiva; escopo; autorização separada.\par
+\vfill\smallnote{Lição 12.04 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{12.05 Governança do glossário}{licao12.05}
+\pagehead{MÓDULO 12 / LIÇÃO 05}{Governança do glossário}{Aplicações e validação futura}
+Glossários vivos precisam de responsável, versão, histórico de termos e critérios de inclusão. Uma definição técnica aceita pela equipe pode ser mais importante que reduzir tokens. Mudanças devem ter justificativa e exemplos negativos para evitar equivalências indevidas entre termos (Lewis et al., 2020; NIST, 2023).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Substitua automaticamente todos os sinônimos por palavras menores.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Revise propostas de normalização terminológica conforme domínio e glossário.}
+\labelstyle{ANÁLISE COMENTADA}
+A segunda mantém a ideia de uniformização sem pressupor que palavras semelhantes sejam intercambiáveis. Definir processo de exceção para termos oficiais e siglas (Jiang et al., 2023; Pan et al., 2024).\par
+\labelstyle{NOTA TÉCNICA}
+A gestão terminológica deve prever descontinuação de termos e migração progressiva. Uma mudança de identificador oficial exige cuidado com compatibilidade, e não apenas reformulação estilística (Anthropic, 2025; OWASP, 2025).\par
+\dicaLeigo{Governança do glossário significa combinar quem tem permissão para criar ou alterar termos oficiais da equipe e como todos ficam sabendo da mudança.}
+\vfill\smallnote{Documentação • implantação • pesquisa}\clearpage
+\pagehead{MÓDULO 12 / OFICINA 05}{Governança do glossário}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Proponha um registro de mudança para trocar “registro de frequência” por “registro diário de presença”.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Identificar domínio, conceito anterior, conceito novo, justificativa, exemplos, impacto em documentos, avaliadores e versão. Se os conceitos não coincidirem, registrar duas entradas, não substituir (Lewis et al., 2020; Macedo, 2025).}
+\labelstyle{TRANSFERÊNCIA}
+Crie um registro de versão que substitua um termo mas mantenha um alias para localizar documentos históricos.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Definição revisada; compatibilidade; registro de mudança.\par
+\exemploLeigo{Se cada funcionário mudar o nome dos campos da planilha por conta própria, ninguém mais se entende; um responsável pelo glossário mantém a equipe alinhada.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 12.05}{Governança do glossário}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Registro-modelo: v1.1; termo preferido “registro diário de presença”; alias “registro de frequência” para busca histórica; escopo educação; justificativa clareza do instrumento diário. Se frequência também incluir agregados, mantenha conceito separado. Revisar documentos dependentes e registrar aprovação (NIST, 2023; Jiang et al., 2023; Pan et al., 2024).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\fill[black!5,rounded corners=4pt] (0.25,3.59) rectangle (10.60,4.83);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.20,3.63) rectangle (10.55,4.87);
+\fill[navy,rounded corners=2pt] (0.20,3.63) rectangle (0.38,4.87);
+\fill[navy] (0.95,4.25) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,4.25) {1};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=navy] at (1.42,4.25) {\nohyph v1.0};
+\draw[navy!35,line width=0.6pt] (4.05,3.81)--(4.05,4.69);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,4.25) {\nohyph Registro de frequência};
+\fill[black!5,rounded corners=4pt] (0.25,1.89) rectangle (10.60,3.13);
+\draw[teal,line width=1pt,fill=skybg,rounded corners=4pt] (0.20,1.93) rectangle (10.55,3.17);
+\fill[teal,rounded corners=2pt] (0.20,1.93) rectangle (0.38,3.17);
+\fill[teal] (0.95,2.55) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,2.55) {2};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=teal] at (1.42,2.55) {\nohyph v1.1};
+\draw[teal!35,line width=0.6pt] (4.05,2.11)--(4.05,2.99);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,2.55) {\nohyph Registro diário de presença};
+\fill[black!5,rounded corners=4pt] (0.25,0.19) rectangle (10.60,1.43);
+\draw[copper,line width=1pt,fill=sand,rounded corners=4pt] (0.20,0.23) rectangle (10.55,1.47);
+\fill[copper,rounded corners=2pt] (0.20,0.23) rectangle (0.38,1.47);
+\fill[copper] (0.95,0.85) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,0.85) {3};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=copper] at (1.42,0.85) {\nohyph Alias};
+\draw[copper!35,line width=0.6pt] (4.05,0.41)--(4.05,1.29);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,0.85) {\nohyph Busca histórica; escopo delimitado};
+\draw[->,navy,line width=1.2pt] (0.95,3.62)--(0.95,3.19);
+\draw[->,teal,line width=1.2pt] (0.95,1.92)--(0.95,1.49);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Definição revisada; compatibilidade; registro de mudança.\par
+\vfill\smallnote{Lição 12.05 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{12.06 Risco, privacidade e revisão humana}{licao12.06}
+\pagehead{MÓDULO 12 / LIÇÃO 06}{Risco, privacidade e revisão humana}{Aplicações e validação futura}
+Uso em contextos de impacto exige avaliação específica. Triagem de padrões não equivale a conformidade legal, e interpretação jurídica, clínica ou financeira exige especialização e fontes. A recomendação técnica é manter dados mínimos, revisão, autorização e caminhos de exceção proporcionais ao risco (Lewis et al., 2020; NIST, 2023).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Aprove todas as reformulações validadas pelo sistema.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Submeta reformulações críticas a revisão qualificada e autorização da aplicação.}
+\labelstyle{ANÁLISE COMENTADA}
+A seleção técnica não constitui parecer profissional. Em uma instituição, as políticas de dados e responsabilidades devem ser definidas por pessoas autorizadas (Jiang et al., 2023; Pan et al., 2024).\par
+\labelstyle{NOTA TÉCNICA}
+A análise de risco deve reconhecer limites do protótipo e práticas institucionais de privacidade. Não usar exemplos reais sensíveis para demonstrar a capacidade de detectar dados. A validação usa dados fictícios ou autorizados e minimizados (Anthropic, 2025; OWASP, 2025).\par
+\dicaLeigo{Quanto maior o impacto de um erro (saúde, dinheiro, escola, direitos), mais indispensável é ter um ser humano revisando antes da decisão final.}
+\vfill\smallnote{Documentação • implantação • pesquisa}\clearpage
+\pagehead{MÓDULO 12 / OFICINA 06}{Risco, privacidade e revisão humana}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Elabore um checklist de implantação piloto em uma escola sem usar dados pessoais reais.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Aprovar objetivos e ambiente; utilizar corpus sintético; limitar permissões; documentar acesso, revisão, retenção, incidentes e critérios de interrupção. Consultar responsáveis institucionais antes de uso com dados reais (Lewis et al., 2020; Macedo, 2025).}
+\labelstyle{TRANSFERÊNCIA}
+Defina um procedimento para retirar um corpus de teste se for detectada presença inadvertida de dado pessoal.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Dados sintéticos; responsabilidade; interrupção definida.\par
+\exemploLeigo{A IA pode ajudar a organizar os gastos da casa ou rascunhar uma carta, mas a assinatura, o pagamento e a decisão médica continuam sendo responsabilidades humanas.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 12.06}{Risco, privacidade e revisão humana}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Ao detectar dado pessoal, suspenda o corpus e restrinja o acesso. Registre identificador do incidente sem copiar o dado; avalie a origem e a necessidade; remova ou substitua por dado sintético conforme política; versione, reexecute testes e só reabra com autorização. Avalie eventual exposição com o responsável por dados (NIST, 2023; Jiang et al., 2023; Pan et al., 2024).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\fill[black!5,rounded corners=4pt] (0.25,3.59) rectangle (10.60,4.83);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.20,3.63) rectangle (10.55,4.87);
+\fill[navy,rounded corners=2pt] (0.20,3.63) rectangle (0.38,4.87);
+\fill[navy] (0.95,4.25) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,4.25) {1};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=navy] at (1.42,4.25) {\nohyph Detectar};
+\draw[navy!35,line width=0.6pt] (4.05,3.81)--(4.05,4.69);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,4.25) {\nohyph Isolar corpus};
+\fill[black!5,rounded corners=4pt] (0.25,1.89) rectangle (10.60,3.13);
+\draw[teal,line width=1pt,fill=skybg,rounded corners=4pt] (0.20,1.93) rectangle (10.55,3.17);
+\fill[teal,rounded corners=2pt] (0.20,1.93) rectangle (0.38,3.17);
+\fill[teal] (0.95,2.55) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,2.55) {2};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=teal] at (1.42,2.55) {\nohyph Mitigar};
+\draw[teal!35,line width=0.6pt] (4.05,2.11)--(4.05,2.99);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,2.55) {\nohyph Remover dado; versionar};
+\fill[black!5,rounded corners=4pt] (0.25,0.19) rectangle (10.60,1.43);
+\draw[copper,line width=1pt,fill=sand,rounded corners=4pt] (0.20,0.23) rectangle (10.55,1.47);
+\fill[copper,rounded corners=2pt] (0.20,0.23) rectangle (0.38,1.47);
+\fill[copper] (0.95,0.85) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,0.85) {3};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=copper] at (1.42,0.85) {\nohyph Reabrir};
+\draw[copper!35,line width=0.6pt] (4.05,0.41)--(4.05,1.29);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,0.85) {\nohyph Auditar e autorizar};
+\draw[->,navy,line width=1.2pt] (0.95,3.62)--(0.95,3.19);
+\draw[->,teal,line width=1.2pt] (0.95,1.92)--(0.95,1.49);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Dados sintéticos; responsabilidade; interrupção definida.\par
+\vfill\smallnote{Lição 12.06 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{12.07 Planejar benchmark independente}{licao12.07}
+\pagehead{MÓDULO 12 / LIÇÃO 07}{Planejar benchmark independente}{Aplicações e validação futura}
+A nova fase científica precisa separar dados de desenvolvimento e teste, comparar métodos e estabelecer métricas antes de observar resultados. O processo de seleção de casos deve reduzir viés por escolha oportunista. Uma avaliação independente também examina erros semânticos sutis, não apenas manipulações detectáveis (Lewis et al., 2020; NIST, 2023).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Escolha os melhores resultados para publicar a economia média.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Avalie todos os casos pré-definidos e reporte falhas e intervalos.}
+\labelstyle{ANÁLISE COMENTADA}
+A proposta adequada registra casos sem ganho, candidatas rejeitadas e abstenções. Excluir falhas após a medição produz estimativa otimista. Um protocolo deve declarar critérios de exclusão antes (Jiang et al., 2023; Pan et al., 2024).\par
+\labelstyle{NOTA TÉCNICA}
+Um conjunto independente precisa conter casos divergentes de estilo e comprimento. Pré-registro de desfechos reduz risco de ajustar critérios aos resultados. A avaliação cega deve incluir falhas de requisitos e decisões de abstenção (Anthropic, 2025; OWASP, 2025).\par
+\dicaLeigo{Planejar um benchmark independente significa testar o método com novos exemplos criados por outra equipe, para provar que não funciona só “em casa”.}
+\vfill\smallnote{Documentação • implantação • pesquisa}\clearpage
+\pagehead{MÓDULO 12 / OFICINA 07}{Planejar benchmark independente}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Elabore um desenho com quatro grupos de domínio e amostra de desenvolvimento separada.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Estratificar, fixar critérios, separar textos por origem para reduzir vazamento, etiquetar com revisores cegos e comparar perfil O/H/C com baselines aplicáveis. Definir desfechos e análise pareada (Lewis et al., 2020; Macedo, 2025).}
+\labelstyle{TRANSFERÊNCIA}
+Monte uma tabela de estratos e indique como garantir que exemplos quase idênticos não estejam em desenvolvimento e teste.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Separação de conjuntos; critérios prévios; reporte integral.\par
+\exemploLeigo{É como um restaurante pedir a clientes anônimos que avaliem o cardápio, em vez de perguntar apenas aos amigos da cozinha se a comida está boa.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 12.07}{Planejar benchmark independente}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Exemplo de estratos: administração, ciência, educação e instrução técnica; planeje igual número por grupo, com subclasses de negação, números e ambiguidade. Divida por origem, não por variante; mantenha estratos em desenvolvimento e teste, revise duplicatas e congele identificadores antes da avaliação (NIST, 2023; Jiang et al., 2023; Pan et al., 2024).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top card
+\fill[black!6,rounded corners=4pt] (0.55,3.34) rectangle (10.35,4.94);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.5,3.40) rectangle (10.3,5.00);
+\fill[navy,rounded corners=3pt] (0.5,4.56) rectangle (10.3,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (5.4,4.78) {Estratos};
+\node[ink,font=\fontsize{9.8}{11.8}\selectfont,align=center,text width=9.2cm] at (5.4,3.96) {\nohyph 4 domínios};
+
+% Left branch card
+\fill[black!6,rounded corners=4pt] (0.25,0.24) rectangle (5.15,2.44);
+\draw[navy,line width=1.1pt,fill=pale,rounded corners=4pt] (0.2,0.30) rectangle (5.1,2.50);
+\fill[navy,rounded corners=3pt] (0.2,2.06) rectangle (5.1,2.50);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (2.65,2.28) {Divisão};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (2.65,1.18) {\nohyph Por origem de texto};
+
+% Right branch card
+\fill[black!6,rounded corners=4pt] (5.65,0.24) rectangle (10.55,2.44);
+\draw[warnamber,line width=1.1pt,fill=warnbg,rounded corners=4pt] (5.6,0.30) rectangle (10.5,2.50);
+\fill[warnamber,rounded corners=3pt] (5.6,2.06) rectangle (10.5,2.50);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.05,2.28) {! Teste};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (8.05,1.18) {\nohyph Independente e congelado};
+
+% Curved semantic arrows
+\draw[->,navy,line width=1.25pt] (3.7,3.40) to[out=-125,in=75] (2.65,2.54);
+\draw[->,warnamber,line width=1.25pt] (7.1,3.40) to[out=-55,in=105] (8.05,2.54);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Separação de conjuntos; critérios prévios; reporte integral.\par
+\vfill\smallnote{Lição 12.07 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{12.08 Comparação com compressão de prompts}{licao12.08}
+\pagehead{MÓDULO 12 / LIÇÃO 08}{Comparação com compressão de prompts}{Aplicações e validação futura}
+LLMLingua e LLMLingua-2 investigam compressão de prompts por métodos computacionais distintos; a LPTC-IA enfoca reformulação contextual do português com revisão. Não é justificável afirmar superioridade sem um benchmark pareado com tarefas, tokenizadores e desfechos comparáveis (Jiang et al., 2023; Pan et al., 2024).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Compare percentuais de artigos diferentes e anuncie o vencedor.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Compare os métodos no mesmo corpus, tarefa, modelo e protocolo.}
+\labelstyle{ANÁLISE COMENTADA}
+Percentuais publicados em configurações diferentes não são ranking direto. O custo de geração e avaliação de candidatas também precisa ser comparado. Uma técnica pode ser melhor em tarefas particulares (Shannon, 1948; Kuhn, 2014).\par
+\labelstyle{NOTA TÉCNICA}
+O estudo comparativo deve incluir variantes que não usam compressão e modelos que realizam apenas redação clara. Isso permite estimar contribuição adicional da camada de seleção e custo de revisão (Jiang et al., 2023; Pan et al., 2024; Laranjeira, 2026).\par
+\dicaLeigo{Outros métodos de compressão de prompts apagam palavras automaticamente por estatística; a LPTC-IA prefere regras visíveis que qualquer humano pode ler e auditar.}
+\vfill\smallnote{Documentação • implantação • pesquisa}\clearpage
+\pagehead{MÓDULO 12 / OFICINA 08}{Comparação com compressão de prompts}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Planeje um teste entre O, H, LPTC-IA e uma baseline de compressão disponível.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Usar prompts equivalentes, aplicar métodos no conjunto de teste, medir entrada/saída, requisitos preservados e sucesso da tarefa. Relatar casos de incompatibilidade com português e custo adicional (Jiang et al., 2023; Macedo, 2025).}
+\labelstyle{TRANSFERÊNCIA}
+Esboce um estudo de ablação: retire apenas a seleção por tokens, mantendo revisão e mesma tarefa. O que distinguiria os resultados?\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Mesma base; tarefas comparáveis; avaliação de qualidade.\par
+\exemploLeigo{É a diferença entre uma caixa-preta que corta seu texto sem explicar o porquê e um editor que marca cada corte e justifica por que o sentido ficou intacto.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 12.08}{Comparação com compressão de prompts}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Ablação proposta: manter O/H/C, mesma revisão e mesma tarefa. Condição A escolhe a menor alternativa elegível; condição B escolhe pela clareza sem usar contagem, com regra predefinida. Compare custo completo, sucesso e violações de requisitos. Diferenças estimam contribuição da seleção, não da revisão (Pan et al., 2024; Cover; Thomas, 2006).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top-left card
+\fill[black!6,rounded corners=4pt] (0.25,2.64) rectangle (5.15,4.94);
+\draw[teal,line width=1pt,fill=skybg,rounded corners=4pt] (0.2,2.70) rectangle (5.1,5.00);
+\fill[teal,rounded corners=3pt] (0.2,4.56) rectangle (5.1,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (2.65,4.78) {Controle};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (2.65,3.62) {\nohyph Mesmas alternativas e revisão};
+
+% Top-right card
+\fill[black!6,rounded corners=4pt] (5.65,2.64) rectangle (10.55,4.94);
+\draw[okgreen,line width=1pt,fill=okbg,rounded corners=4pt] (5.6,2.70) rectangle (10.5,5.00);
+\fill[okgreen,rounded corners=3pt] (5.6,4.56) rectangle (10.5,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.05,4.78) {$\checkmark$ A};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (8.05,3.62) {\nohyph Seleção por tokens};
+
+% Bottom synthesis card
+\fill[black!6,rounded corners=4pt] (0.55,0.24) rectangle (10.35,1.88);
+\draw[okgreen,line width=1.15pt,fill=okbg,rounded corners=4pt] (0.5,0.30) rectangle (10.3,1.94);
+\fill[okgreen,rounded corners=3pt] (0.5,1.50) rectangle (10.3,1.94);
+\node[white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (5.4,1.72) {$\checkmark$ B};
+\node[ink,font=\fontsize{9.6}{11.4}\selectfont,align=center,text width=9.2cm] at (5.4,0.88) {\nohyph Seleção sem tokens};
+
+% Converging arrows
+\draw[->,teal,line width=1.2pt] (2.65,2.70) to[out=-90,in=130] (4.0,1.98);
+\draw[->,okgreen,line width=1.2pt] (8.05,2.70) to[out=-90,in=50] (6.8,1.98);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Mesma base; tarefas comparáveis; avaliação de qualidade.\par
+\vfill\smallnote{Lição 12.08 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{12.09 Horizonte de padronização aberta e integração}{licao12.09}
+\pagehead{MÓDULO 12 / LIÇÃO 09}{Horizonte de padronização aberta e integração}{Aplicações e validação futura}
+Uma adoção em escala institucional exigirá decisões sobre glossário, esquema, especificação de regras, autenticação da revisão, tokenizer real, APIs, segurança e avaliação de campo. A implementação de referência constitui protótipo local e base de testes. Prometer certificação ou conformidade antes dos resultados seria extrapolar evidência (Lewis et al., 2020; NIST, 2023).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Liberar 1.0 apenas após escrever uma documentação mais longa.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Definir critérios de aceitação técnicos e científicos antes de marcar 1.0.}
+\labelstyle{ANÁLISE COMENTADA}
+Documentação é necessária, mas não suficiente. A versão estável deve evidenciar compatibilidade de contratos, revisão autenticada, testes independentes e decisões de risco (Jiang et al., 2023; Pan et al., 2024).\par
+\labelstyle{NOTA TÉCNICA}
+Uma implantação madura precisa documentar rollback, monitoramento e critérios de interrupção. Marcar adoção institucional aberta não elimina necessidade de revisão futura ou avaliação de mudança de tokenizer (Anthropic, 2025; OWASP, 2025).\par
+\dicaLeigo{A especificação aberta de referência é o horizonte de amadurecimento: transformar o protótipo atual em um padrão aberto, testado em mais textos, escolas e organizações.}
+\vfill\smallnote{Documentação • implantação • pesquisa}\clearpage
+\pagehead{MÓDULO 12 / OFICINA 09}{Horizonte de padronização aberta e integração}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Especifique três entregáveis para um marco experimental 0.3, sem prometer implantação real.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Glossário de domínio versionado e anotado, adaptador de tokenizer auditável, conjunto de teste independente com rubrica e métricas. Servidor e integração podem ser protótipos isolados, não produção (Lewis et al., 2020; Macedo, 2025).}
+\labelstyle{TRANSFERÊNCIA}
+Crie um critério de interrupção se uma tarefa crítica perder uma negação ou unidade após atualização do sistema.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Escopo de marco; critérios de teste; sem status indevido.\par
+\exemploLeigo{Como a passagem de uma bicicleta protótipo feita na oficina para um modelo revisado, com manual completo e peças padronizadas que qualquer oficina conserta.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 12.09}{Horizonte de padronização aberta e integração}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Critério de parada: uma perda confirmada de negação ou unidade em qualquer tarefa crítica interrompe a implantação. Congele a nova versão, registre o caso sintético ou minimizado, restaure versão validada, corrija e reexecute testes de regressão e avaliação independente antes de retomar (NIST, 2023; Jiang et al., 2023; Pan et al., 2024).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\fill[black!5,rounded corners=4pt] (0.25,3.59) rectangle (10.60,4.83);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.20,3.63) rectangle (10.55,4.87);
+\fill[navy,rounded corners=2pt] (0.20,3.63) rectangle (0.38,4.87);
+\fill[navy] (0.95,4.25) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,4.25) {1};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=navy] at (1.42,4.25) {\nohyph Falha crítica};
+\draw[navy!35,line width=0.6pt] (4.05,3.81)--(4.05,4.69);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,4.25) {\nohyph Negação ou unidade perdida};
+\fill[black!5,rounded corners=4pt] (0.25,1.89) rectangle (10.60,3.13);
+\draw[teal,line width=1pt,fill=skybg,rounded corners=4pt] (0.20,1.93) rectangle (10.55,3.17);
+\fill[teal,rounded corners=2pt] (0.20,1.93) rectangle (0.38,3.17);
+\fill[teal] (0.95,2.55) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,2.55) {2};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=teal] at (1.42,2.55) {\nohyph Interromper};
+\draw[teal!35,line width=0.6pt] (4.05,2.11)--(4.05,2.99);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,2.55) {\nohyph Bloquear implantação};
+\fill[black!5,rounded corners=4pt] (0.25,0.19) rectangle (10.60,1.43);
+\draw[copper,line width=1pt,fill=sand,rounded corners=4pt] (0.20,0.23) rectangle (10.55,1.47);
+\fill[copper,rounded corners=2pt] (0.20,0.23) rectangle (0.38,1.47);
+\fill[copper] (0.95,0.85) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,0.85) {3};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=copper] at (1.42,0.85) {\nohyph Retomar};
+\draw[copper!35,line width=0.6pt] (4.05,0.41)--(4.05,1.29);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,0.85) {\nohyph Correção + validação};
+\draw[->,navy,line width=1.2pt] (0.95,3.62)--(0.95,3.19);
+\draw[->,teal,line width=1.2pt] (0.95,1.92)--(0.95,1.49);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Escopo de marco; critérios de teste; sem status indevido.\par
+\vfill\smallnote{Lição 12.09 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{12.10 Projeto de conclusão}{licao12.10}
+\pagehead{MÓDULO 12 / LIÇÃO 10}{Projeto de conclusão}{Aplicações e validação futura}
+O projeto final integra linguística, engenharia de software, avaliação e pedagogia. O estudante parte de um problema de comunicação realista, prepara requisitos, gera variantes, realiza revisão independente, mede e apresenta decisão. O objetivo é demonstrar método e limites, não forçar uma economia percentual mínima (Lewis et al., 2020; NIST, 2023).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Entregue o texto mais curto possível.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Entregue uma comparação reproduzível de O, H, C e seleção, com requisitos e justificativa.}
+\labelstyle{ANÁLISE COMENTADA}
+O produto final inclui casos em que o original permanece e casos que exigem esclarecimento. Isso demonstra maturidade de decisão, não falha do projeto. A validação externa permanece necessária (Jiang et al., 2023; Pan et al., 2024).\par
+\labelstyle{NOTA TÉCNICA}
+O relatório final deve distinguir resultados observados, estimativas, exercícios hipotéticos e hipóteses. Transparência sobre divergências é tão importante quanto reproduzir somas e gráficos (Anthropic, 2025; OWASP, 2025).\par
+\dicaLeigo{O projeto de conclusão reúne tudo o que você aprendeu: escolher um problema real do seu dia a dia, escrever em LPTC-IA, aplicar travas e testar se funcionou.}
+\vfill\smallnote{Documentação • implantação • pesquisa}\clearpage
+\pagehead{MÓDULO 12 / OFICINA 10}{Projeto de conclusão}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Desenhe um miniprojeto com dez instruções sintéticas, duas ambiguidades e dois contraexemplos de redução insegura.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Documentar corpus com versão, comparar formulações, obter revisão de colega, medir tokenizer, calcular economia e matriz da heurística ingênua, discutir custos e limitações. Entregar relatório e dados sem informações pessoais (Lewis et al., 2020; Macedo, 2025).}
+\labelstyle{TRANSFERÊNCIA}
+Escreva um resumo de 100 palavras de um piloto imaginário, sem inventar resultados, e uma lista do que seria necessário medir.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Reprodutibilidade; revisão independente; resultados e limitações.\par
+\exemploLeigo{Você pode aplicar hoje mesmo num comunicado da sua escola, num roteiro de atendimento ou num resumo de reuniões — medindo a clareza antes e depois.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 12.10}{Projeto de conclusão}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Este projeto piloto investigará a preservação de requisitos e a economia de tokens em dez instruções sintéticas de português técnico. O corpus incluirá frases com modificadores nominais, negações, quantidades, ambiguidades e condições. Serão produzidas versões originais, humanas e candidatas compactas. Revisores independentes avaliarão a fidelidade antes da seleção. Um tokenizador identificado registrará as contagens, e o seletor aplicará regras predefinidas. Serão documentados casos rejeitados, empates, abstenções e violações críticas. A análise comparará diferenças pareadas, custo de revisão e sucesso da tarefa. Nenhum resultado será presumido. As conclusões dependerão das medições realizadas, da qualidade dos registros e da validação externa posterior. Medir: entradas, saídas, fidelidade, custo, tempo e concordância (NIST, 2023; Jiang et al., 2023; Pan et al., 2024).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}
+
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\scriptsize]
+\foreach \x/\t/\v in {0/Corpus/10 instruções,3.6/Método/Revisão + medida,7.2/Desfecho/Fidelidade e custo}{
+\node[draw=rulegray,fill=pale,rounded corners,align=center,text width=3.05cm,inner sep=4pt] at(\x+1.6,.6){\textbf{\t}\\\vphantom{A}\v};}
+\draw[->,muted] (3.3,.6)--(3.58,.6);\draw[->,muted] (6.9,.6)--(7.18,.6);
+\end{tikzpicture}
+\end{center}
+\smallnote{Plano: 10 instruções sintéticas • Método: Revisão + medição + seleção • Desfecho: Fidelidade; custo; sucesso}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Reprodutibilidade; revisão independente; resultados e limitações.\par
+\vfill\smallnote{Lição 12.10 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+

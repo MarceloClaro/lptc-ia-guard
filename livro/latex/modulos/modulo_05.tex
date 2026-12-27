@@ -1,0 +1,538 @@
+% Módulo 05: Transformações CSSA
+\modulehead{05}{Transformações CSSA}\renewcommand{\runmod}{MÓDULO 05 • INTERMEDIÁRIO}
+\pdfbookmark[1]{05.01 CSSA como transformação}{licao05.01}
+\pagehead{MÓDULO 05 / LIÇÃO 01}{CSSA como transformação}{Transformações CSSA}
+Compressão Sintático-Semântica Adnominal (CSSA) é a família de transformações experimentais do estudo inicial. O foco é reduzir estruturas associadas a propriedades nominais, após revisão semântica. A notação O → C representa uma reformulação proposta, não equivalência demonstrada. A LPTC-IA amplia o controle para outros requisitos (Bechara, 2009; Castilho, 2010; Laranjeira, 2026).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Elabore um relatório que seja técnico e que seja anual.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Elabore um relatório técnico anual.}
+\labelstyle{ANÁLISE COMENTADA}
+As características técnico e anual permanecem e o substantivo continua relatório. No caso original da CSSA, a contagem passou de 13 a 8 no tokenizer escolhido. Esse resultado é particular daquele texto (Azeredo, 2008; Neves, 2000).\par
+\labelstyle{NOTA TÉCNICA}
+Antes de aplicar qualquer transformação CSSA, liste os atributos e indique se restringem o referente ou apenas o descrevem. A candidata deve ter os mesmos compromissos semânticos no contexto de uso (Shannon, 1948; Perini, 1995).\par
+\dicaLeigo{CSSA (Compressão Sintático-Semântica Adnominal) é como uma tesoura inteligente: corta rodeios repetitivos mantendo intactas todas as características do objeto.}
+\vfill\smallnote{Propriedades nominais • revisão • convolução}\clearpage
+\pagehead{MÓDULO 05 / OFICINA 01}{CSSA como transformação}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Proponha uma transformação para “Crie uma tabela que seja mensal e que contenha totais por turma”.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{“Crie uma tabela mensal com totais por turma.” O período, o conteúdo e o agrupamento são requisitos. Confirmar que mensal significa periodicidade ou recorte de um mês conforme contexto (Bechara, 2009; Ilari, 2001).}
+\labelstyle{TRANSFERÊNCIA}
+Se o relatório anual precisar cobrir exatamente doze meses civis, que expressão deve ser acrescentada ao requisito original? Não invente esse recorte na candidata.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Atributos e conteúdo preservados; agrupamento mantido; período determinado.\par
+\exemploLeigo{“Um café que seja quente e que seja sem açúcar” vira “um café quente sem açúcar”: menos palavras, mesma bebida na xícara.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 05.01}{CSSA como transformação}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Acrescente ao requisito, se confirmado pelo solicitante: “O relatório deve abranger exatamente os doze meses civis do ano de referência”. Não deduza esse sentido apenas de “anual”, que pode indicar frequência de emissão ou outro intervalo de doze meses (Castilho, 2010; Cover; Thomas, 2006).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% CSSA Smart Scissors visual metaphor
+\draw[navy,line width=1pt,fill=softgray,rounded corners=4pt] (0.2,0.2) rectangle (10.6,5.0);
+\fill[navy,rounded corners=3pt] (0.2,4.58) rectangle (10.6,5.0);
+\node[white,font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont] at (5.4,4.79) {CSSA NA PRÁTICA: A “TESOURA INTELIGENTE”};
+
+% Original with crossed-out redundant parts
+\node[muted,font=\sffamily\bfseries\fontsize{8.2}{9.5}\selectfont,anchor=west] at (0.5,4.18) {ANTES (palavras repetidas que alongam o pedido):};
+\draw[rulegray,fill=white,rounded corners=3pt] (0.5,3.22) rectangle (10.3,3.95);
+\node[ink,font=\fontsize{9.5}{11}\selectfont] at (1.85,3.58) {Um relatório};
+\node[errred,fill=errbg,rounded corners=2pt,font=\fontsize{9}{10.5}\selectfont] (cut1) at (3.65,3.58) {que seja};
+\draw[errred,line width=1pt] (3.02,3.42) -- (4.28,3.74);
+\node[okgreen,font=\bfseries\fontsize{9.5}{11}\selectfont] at (5.05,3.58) {técnico};
+\node[errred,fill=errbg,rounded corners=2pt,font=\fontsize{9}{10.5}\selectfont] (cut2) at (6.75,3.58) {e que seja};
+\draw[errred,line width=1pt] (5.98,3.42) -- (7.52,3.74);
+\node[okgreen,font=\bfseries\fontsize{9.5}{11}\selectfont] at (8.3,3.58) {anual.};
+
+% Down arrow
+\draw[->,teal,line width=1.6pt] (5.4,3.16) -- (5.4,2.45);
+\node[teal,font=\sffamily\bfseries\fontsize{8}{9.5}\selectfont,anchor=west] at (5.6,2.8) {Corta só os rodeios};
+
+% Result
+\draw[okgreen,fill=okbg,rounded corners=4pt,line width=1.1pt] (1.1,1.35) rectangle (9.7,2.38);
+\node[okgreen,font=\sffamily\bfseries\fontsize{8.2}{9.5}\selectfont] at (5.4,2.14) {$\checkmark$ DEPOIS (MESMAS DUAS PROPRIEDADES, MENOS TOKENS)};
+\node[navy,font=\sffamily\bfseries\fontsize{11.5}{13}\selectfont] at (5.4,1.68) {“Um relatório \textcolor{okgreen}{técnico} \textcolor{okgreen}{anual}.”};
+
+% Footer check
+\node[muted,font=\sffamily\fontsize{8.3}{9.8}\selectfont,text width=9.5cm,align=center] at (5.4,0.72) {Conferência: continua técnico? SIM $\checkmark$ \quad Continua anual? SIM $\checkmark$ \quad Inventou algo? NÃO $\checkmark$};
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Atributos e conteúdo preservados; agrupamento mantido; período determinado.\par
+\vfill\smallnote{Lição 05.01 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{05.02 Transformação de oração relativa}{licao05.02}
+\pagehead{MÓDULO 05 / LIÇÃO 02}{Transformação de oração relativa}{Transformações CSSA}
+Orações relativas podem ser condensadas quando o adjetivo ou locução mantém a relação pretendida. O verbo da relativa pode transmitir estado, tempo, ação concluída ou autoria, que nem sempre passa ao adjetivo. A revisão deve comparar a relação e não somente o referente (Bechara, 2009; Castilho, 2010; Laranjeira, 2026).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Identifique documentos que foram assinados pelo diretor.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Identifique documentos assinados pelo diretor.}
+\labelstyle{ANÁLISE COMENTADA}
+O particípio preserva o estado de assinatura e seu agente. Se o original exigisse uma data ou modo de assinatura, seria necessário manter esses dados (Azeredo, 2008; Neves, 2000).\par
+\labelstyle{NOTA TÉCNICA}
+O particípio pode omitir uma relação temporal que estava explicitada por uma oração. Por exemplo, “será assinado” e “assinado” não têm o mesmo estado de conclusão. A escolha precisa preservar o tempo relevante (Shannon, 1948; Perini, 1995).\par
+\dicaLeigo{Muitas vezes, uma frase com “que é...” ou “que foi...” pode virar um único adjetivo direto, deixando o comando mais ágil.}
+\vfill\smallnote{Propriedades nominais • revisão • convolução}\clearpage
+\pagehead{MÓDULO 05 / OFICINA 02}{Transformação de oração relativa}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Transforme “Liste alunos que foram matriculados após 10 de janeiro” sem retirar o recorte temporal.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{“Liste os alunos matriculados após 10 de janeiro.” O ano é necessário se o contexto não o define. O termo “após” exclui o próprio dia 10; não trocar por “a partir de” sem análise (Bechara, 2009; Ilari, 2001).}
+\labelstyle{TRANSFERÊNCIA}
+Reescreva “documentos que serão assinados amanhã” sem dizer que já foram assinados. Identifique a informação temporal.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Ação concluída; agente ou momento conforme exigido; desigualdade temporal.\par
+\exemploLeigo{“Liste os boletos \textbf{que estão vencidos}” $\rightarrow$ “Liste os boletos \textbf{vencidos}”. O sentido permanece 100\% fiel e o pedido fica bem mais limpo.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 05.02}{Transformação de oração relativa}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+“Liste os documentos a serem assinados amanhã.” O segmento “a serem assinados” preserva a ação futura, e “amanhã” a referência temporal. “Documentos assinados” alteraria o estado. Se a data base não for confiável, solicite o prazo absoluto (Castilho, 2010; Cover; Thomas, 2006).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top-left card
+\fill[black!6,rounded corners=4pt] (0.25,2.64) rectangle (5.15,4.94);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.2,2.70) rectangle (5.1,5.00);
+\fill[navy,rounded corners=3pt] (0.2,4.56) rectangle (5.1,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (2.65,4.78) {Original};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (2.65,3.62) {\nohyph Serão assinados amanhã};
+
+% Top-right card
+\fill[black!6,rounded corners=4pt] (5.65,2.64) rectangle (10.55,4.94);
+\draw[teal,line width=1pt,fill=skybg,rounded corners=4pt] (5.6,2.70) rectangle (10.5,5.00);
+\fill[teal,rounded corners=3pt] (5.6,4.56) rectangle (10.5,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.05,4.78) {Candidata};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (8.05,3.62) {\nohyph A serem assinados amanhã};
+
+% Bottom synthesis card
+\fill[black!6,rounded corners=4pt] (0.55,0.24) rectangle (10.35,1.88);
+\draw[errred,line width=1.15pt,fill=errbg,rounded corners=4pt] (0.5,0.30) rectangle (10.3,1.94);
+\fill[errred,rounded corners=3pt] (0.5,1.50) rectangle (10.3,1.94);
+\node[white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (5.4,1.72) {$\times$ Rejeitar};
+\node[ink,font=\fontsize{9.6}{11.4}\selectfont,align=center,text width=9.2cm] at (5.4,0.88) {\nohyph Documentos já assinados};
+
+% Converging arrows
+\draw[->,navy,line width=1.2pt] (2.65,2.70) to[out=-90,in=130] (4.0,1.98);
+\draw[->,teal,line width=1.2pt] (8.05,2.70) to[out=-90,in=50] (6.8,1.98);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Ação concluída; agente ou momento conforme exigido; desigualdade temporal.\par
+\vfill\smallnote{Lição 05.02 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{05.03 Redução de locuções}{licao05.03}
+\pagehead{MÓDULO 05 / LIÇÃO 03}{Redução de locuções}{Transformações CSSA}
+Locuções de caracterização podem frequentemente ser substituídas por adjetivos; outras relações exigem a preposição. “De caráter técnico” e “técnico” podem ser equivalentes em certo domínio, enquanto “de interesse do aluno” pode não ser “interessante” para ele. Teste condições de verdade e conotações (Bechara, 2009; Castilho, 2010; Laranjeira, 2026).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Apresente um relatório de caráter técnico.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Apresente um relatório técnico.}
+\labelstyle{ANÁLISE COMENTADA}
+No piloto CSSA, este par teve 8 e 6 tokens. A propriedade técnica permanece no contexto didático. O tema do relatório deve ser definido separadamente, caso necessário (Azeredo, 2008; Neves, 2000).\par
+\labelstyle{NOTA TÉCNICA}
+A redução de locuções funciona quando a propriedade é de fato a mesma. Em linguagem especializada, algumas locuções são nomes oficiais e não devem ser alteradas. O glossário ou contrato define quais formas podem variar (Shannon, 1948; Perini, 1995).\par
+\dicaLeigo{Trocar “de + substantivo” por um adjetivo funciona quando os dois significam a mesma coisa, mas exige cuidado com sentidos figurados.}
+\vfill\smallnote{Propriedades nominais • revisão • convolução}\clearpage
+\pagehead{MÓDULO 05 / OFICINA 03}{Redução de locuções}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Reescreva “Apresente dados de caráter estatístico sobre as matrículas”.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{“Apresente dados estatísticos sobre as matrículas.” Não substituir “matrículas” por “alunos presentes”; objetos diferentes. Comprove a relação do termo técnico com o conteúdo (Bechara, 2009; Ilari, 2001).}
+\labelstyle{TRANSFERÊNCIA}
+Escolha uma locução de seu domínio que seja um nome oficial. Explique por que sua troca por adjetivo seria inadequada para identificação.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Caracterização preservada; objeto mantido; sem inferência temática.\par
+\exemploLeigo{“Reunião de toda semana” $\rightarrow$ “reunião semanal” (seguro). Mas “coração de ouro” não vira “coração dourado” — o sentido mudaria completamente.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 05.03}{Redução de locuções}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+“Escola de Cidadania” pode integrar a denominação oficial de uma instituição. Trocar por “escola cidadã” modifica a identidade, mesmo que pareça semelhante como descrição. Registre o nome oficial como literal protegido e separe a descrição do identificador institucional (Castilho, 2010; Cover; Thomas, 2006).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top-left card
+\fill[black!6,rounded corners=4pt] (0.25,2.64) rectangle (5.15,4.94);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.2,2.70) rectangle (5.1,5.00);
+\fill[navy,rounded corners=3pt] (0.2,4.56) rectangle (5.1,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (2.65,4.78) {Identificador};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (2.65,3.62) {\nohyph Escola de Cidadania};
+
+% Top-right card
+\fill[black!6,rounded corners=4pt] (5.65,2.64) rectangle (10.55,4.94);
+\draw[copper,line width=1pt,fill=sand,rounded corners=4pt] (5.6,2.70) rectangle (10.5,5.00);
+\fill[copper,rounded corners=3pt] (5.6,4.56) rectangle (10.5,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.05,4.78) {Descrição};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (8.05,3.62) {\nohyph Escola cidadã};
+
+% Bottom synthesis card
+\fill[black!6,rounded corners=4pt] (0.55,0.24) rectangle (10.35,1.88);
+\draw[navy,line width=1.15pt,fill=pale,rounded corners=4pt] (0.5,0.30) rectangle (10.3,1.94);
+\fill[navy,rounded corners=3pt] (0.5,1.50) rectangle (10.3,1.94);
+\node[white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (5.4,1.72) {Regra};
+\node[ink,font=\fontsize{9.6}{11.4}\selectfont,align=center,text width=9.2cm] at (5.4,0.88) {\nohyph Não substituir nome oficial};
+
+% Converging arrows
+\draw[->,navy,line width=1.2pt] (2.65,2.70) to[out=-90,in=130] (4.0,1.98);
+\draw[->,copper,line width=1.2pt] (8.05,2.70) to[out=-90,in=50] (6.8,1.98);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Caracterização preservada; objeto mantido; sem inferência temática.\par
+\vfill\smallnote{Lição 05.03 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{05.04 Coordenação de atributos}{licao05.04}
+\pagehead{MÓDULO 05 / LIÇÃO 04}{Coordenação de atributos}{Transformações CSSA}
+Uma sequência de orações com o mesmo núcleo pode ser condensada por coordenação de adjetivos ou locuções. A operação é segura apenas quando todas as propriedades são cumulativas. Quando a origem é uma disjunção, não transformar “ou” em “e” (Bechara, 2009; Castilho, 2010; Laranjeira, 2026).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Proponha uma solução que seja segura, que seja viável e que seja econômica.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Proponha uma solução segura, viável e econômica.}
+\labelstyle{ANÁLISE COMENTADA}
+O caso do piloto CSSA reduziu 18 para 12 tokens; a conjunção implícita deve manter três propriedades simultâneas. A validação real de viabilidade exige dados e critérios (Azeredo, 2008; Neves, 2000).\par
+\labelstyle{NOTA TÉCNICA}
+O “e” costuma indicar simultaneidade lógica de propriedades; “ou” pode ser inclusivo ou exclusivo conforme contexto. A seleção nominal não deve trocar um conectivo por outro sem decisão explícita (Shannon, 1948; Perini, 1995).\par
+\dicaLeigo{Quando um objeto tem duas ou três qualidades simples, colocá-las lado a lado evita repetir “que seja” várias vezes.}
+\vfill\smallnote{Propriedades nominais • revisão • convolução}\clearpage
+\pagehead{MÓDULO 05 / OFICINA 04}{Coordenação de atributos}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Reformule “Selecione um dispositivo que seja portátil ou que seja fixo, desde que seja certificado”.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{“Selecione um dispositivo portátil ou fixo, desde que certificado.” A disjunção permanece e a certificação se aplica às duas opções. Definir se ambos podem ser aceitos ou somente um quando pertinente (Bechara, 2009; Ilari, 2001).}
+\labelstyle{TRANSFERÊNCIA}
+Crie um contraexemplo em que “seguro ou econômico” aceita uma opção que “seguro e econômico” rejeita.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Conjunção/disjunção preservada; escopo da condição; critérios de seleção.\par
+\exemploLeigo{“Quero uma receita que seja rápida, que seja barata e que seja vegetariana” $\rightarrow$ “Quero uma receita rápida, barata e vegetariana.”}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 05.04}{Coordenação de atributos}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Considere um equipamento seguro, porém caro. Ele satisfaz “seguro ou econômico” pela segurança, mas não “seguro e econômico”, que requer ambos. Se a disjunção for exclusiva, um equipamento simultaneamente seguro e econômico também exigiria tratamento específico (Castilho, 2010; Cover; Thomas, 2006).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top-left card
+\fill[black!6,rounded corners=4pt] (0.25,2.64) rectangle (5.15,4.94);
+\draw[okgreen,line width=1pt,fill=okbg,rounded corners=4pt] (0.2,2.70) rectangle (5.1,5.00);
+\fill[okgreen,rounded corners=3pt] (0.2,4.56) rectangle (5.1,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (2.65,4.78) {$\checkmark$ A};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (2.65,3.62) {\nohyph Seguro = sim; econômico = não};
+
+% Top-right card
+\fill[black!6,rounded corners=4pt] (5.65,2.64) rectangle (10.55,4.94);
+\draw[teal,line width=1pt,fill=skybg,rounded corners=4pt] (5.6,2.70) rectangle (10.5,5.00);
+\fill[teal,rounded corners=3pt] (5.6,4.56) rectangle (10.5,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.05,4.78) {OU};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (8.05,3.62) {\nohyph Aceita (disjunção inclusiva)};
+
+% Bottom synthesis card
+\fill[black!6,rounded corners=4pt] (0.55,0.24) rectangle (10.35,1.88);
+\draw[errred,line width=1.15pt,fill=errbg,rounded corners=4pt] (0.5,0.30) rectangle (10.3,1.94);
+\fill[errred,rounded corners=3pt] (0.5,1.50) rectangle (10.3,1.94);
+\node[white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (5.4,1.72) {$\times$ E};
+\node[ink,font=\fontsize{9.6}{11.4}\selectfont,align=center,text width=9.2cm] at (5.4,0.88) {\nohyph Rejeita};
+
+% Converging arrows
+\draw[->,okgreen,line width=1.2pt] (2.65,2.70) to[out=-90,in=130] (4.0,1.98);
+\draw[->,teal,line width=1.2pt] (8.05,2.70) to[out=-90,in=50] (6.8,1.98);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Conjunção/disjunção preservada; escopo da condição; critérios de seleção.\par
+\vfill\smallnote{Lição 05.04 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{05.05 Numerais e quantificação}{licao05.05}
+\pagehead{MÓDULO 05 / LIÇÃO 05}{Numerais e quantificação}{Transformações CSSA}
+Numerais são modificadores que frequentemente delimitam a cardinalidade. Trocar “duas” por plural, “ao menos” por “exatamente” ou “até” por “aproximadamente” muda o conjunto de respostas válidas. Não considere essas palavras redundantes por si só (Bechara, 2009; Castilho, 2010; Laranjeira, 2026).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Compare duas propostas que apresentem custo baixo.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Compare propostas de baixo custo.}
+\labelstyle{ANÁLISE COMENTADA}
+A candidata perde a cardinalidade duas e, portanto, é inadmissível. “Compare duas propostas de baixo custo” mantém o requisito. O valor de custo baixo poderá exigir um limite explícito (Azeredo, 2008; Neves, 2000).\par
+\labelstyle{NOTA TÉCNICA}
+Para quantificadores, use valores de fronteira como testes semânticos. Se duas versões discordam quando o conjunto tem exatamente o número limite, a redução falhou (Shannon, 1948; Perini, 1995).\par
+\dicaLeigo{Números, datas e quantidades (“pelo menos 3”, “no máximo 10”, “exatamente 5”) são intocáveis: nunca arredonde nem troque por “alguns”.}
+\vfill\smallnote{Propriedades nominais • revisão • convolução}\clearpage
+\pagehead{MÓDULO 05 / OFICINA 05}{Numerais e quantificação}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Escreva versões distintas para “at least three” traduzido como “pelo menos três” e para “exatamente três”.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{“Liste pelo menos três alternativas.” e “Liste exatamente três alternativas.” A primeira admite quatro; a segunda não. Um teste com quatro respostas diferencia as restrições (Bechara, 2009; Ilari, 2001).}
+\labelstyle{TRANSFERÊNCIA}
+Teste as instruções “até duas propostas” e “duas propostas” com uma proposta disponível. Qual aceita o caso?\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Quantidade; tipo de limite; caso de teste discriminante.\par
+\exemploLeigo{Se a receita pede “2 colheres rasas de sal”, trocar por “um pouco de sal” estraga a comida. Em prompts, números exatos nunca devem ser suavizados.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 05.05}{Numerais e quantificação}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Uma proposta satisfaz “até duas”, pois 1 ≤ 2. Não satisfaz “duas propostas” quando a quantidade exigida é exatamente 2. Uma versão fiel deve preservar o limite superior ou a cardinalidade exata, respectivamente (Castilho, 2010; Cover; Thomas, 2006).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Numbers & quantifiers lock card
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.5,3.7) rectangle (10.3,4.95);
+\fill[navy,rounded corners=3pt] (0.5,4.55) rectangle (10.3,4.95);
+\node[white,font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont] at (5.4,4.75) {NÚMEROS E QUANTIDADES SÃO INTOCÁVEIS};
+\node[ink,font=\fontsize{10}{12}\selectfont] at (5.4,4.12) {Original: “Selecione \textbf{pelo menos 3} relatórios de \textbf{2026}.”};
+
+% Good
+\draw[okgreen,line width=1.1pt,fill=okbg,rounded corners=4pt] (0.25,0.35) rectangle (5.15,3.0);
+\fill[okgreen,rounded corners=3pt] (0.25,2.6) rectangle (5.15,3.0);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{10}\selectfont] at (2.7,2.8) {$\checkmark$ PRESERVA O LIMITE};
+\node[navy,font=\sffamily\bfseries\fontsize{13}{15}\selectfont] at (2.7,1.98) {$\ge 3$ \quad (2026)};
+\node[ink,font=\fontsize{8.8}{10.5}\selectfont,align=center,text width=4.4cm] at (2.7,1.02) {\nohyph Mantém o mínimo exato e o ano sem arredondar.};
+
+% Bad
+\draw[errred,line width=1.1pt,fill=errbg,rounded corners=4pt] (5.65,0.35) rectangle (10.55,3.0);
+\fill[errred,rounded corners=3pt] (5.65,2.6) rectangle (10.55,3.0);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{10}\selectfont] at (8.1,2.8) {$\times$ TROCA POR TERMO VAGO};
+\node[errred,font=\sffamily\bfseries\fontsize{11.5}{13}\selectfont] at (8.1,1.98) {“alguns” / “recentes”};
+\node[ink,font=\fontsize{8.8}{10.5}\selectfont,align=center,text width=4.4cm] at (8.1,1.02) {\nohyph Perdeu a quantidade exata e o ano pedido!};
+
+\draw[->,okgreen,line width=1.2pt] (3.6,3.7) -- (2.7,3.05);
+\draw[->,errred,line width=1.2pt] (7.2,3.7) -- (8.1,3.05);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Quantidade; tipo de limite; caso de teste discriminante.\par
+\vfill\smallnote{Lição 05.05 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{05.06 Supressão de redundância verdadeira}{licao05.06}
+\pagehead{MÓDULO 05 / LIÇÃO 06}{Supressão de redundância verdadeira}{Transformações CSSA}
+Redundância pode surgir pela repetição de núcleos, auxiliares ou expressões metalinguísticas. A remoção é aceitável quando não modifica modalidade, tempo, destinatário ou resultado. Em alguns casos, repetição intencional explicita uma relação e deve ficar (Bechara, 2009; Castilho, 2010; Laranjeira, 2026).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Faça a elaboração de um resumo do texto que foi disponibilizado.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Elabore um resumo do texto disponibilizado.}
+\labelstyle{ANÁLISE COMENTADA}
+A locução verbal cede lugar ao verbo direto, e o particípio conserva a referência ao texto fornecido. O resultado não deve supor acesso ao texto caso ele não tenha sido anexado (Azeredo, 2008; Neves, 2000).\par
+\labelstyle{NOTA TÉCNICA}
+Uma palavra repetida pode evitar referência ambígua. A análise de redundância avalia sua função no texto, não apenas a frequência. Remover o termo é seguro quando a ligação permanece explícita (Shannon, 1948; Perini, 1995).\par
+\dicaLeigo{Redundância verdadeira é dizer duas vezes a mesma coisa (“subir para cima”, “elo de ligação”); cortar isso só ajuda a clareza.}
+\vfill\smallnote{Propriedades nominais • revisão • convolução}\clearpage
+\pagehead{MÓDULO 05 / OFICINA 06}{Supressão de redundância verdadeira}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Reformule “Realize a verificação da data que consta no formulário” e acrescente a conduta se o formulário estiver ausente, separando revisão de alteração.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{“Verifique a data do formulário.” Se não houver formulário, solicite-o. A condição é uma política de abstenção, não um elemento originalmente afirmado; registre-a como guardrail, não como reescrita equivalente (Bechara, 2009; Ilari, 2001).}
+\labelstyle{TRANSFERÊNCIA}
+Proponha uma frase sem repetição em que dois substantivos iguais em gênero tornem uma referência ambígua; corrija-a com repetição necessária.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Verbo direto; condição de ausência separada; não inventar dados.\par
+\exemploLeigo{“Crie um resumo breve e curto de forma resumida” tem três repetições! Basta escrever: “Crie um resumo curto” — e dizer o tamanho desejado (ex.: 5 linhas).}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 05.06}{Supressão de redundância verdadeira}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Ambíguo: “Revise a ata e a lista; arquive-a”. A ata e a lista são antecedentes femininos possíveis. Se somente a ata deve ser arquivada, escreva “Revise a ata e a lista; arquive a ata”. A repetição protege o objeto e não é redundância eliminável (Castilho, 2010; Cover; Thomas, 2006).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top card
+\fill[black!6,rounded corners=4pt] (0.55,3.34) rectangle (10.35,4.94);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.5,3.40) rectangle (10.3,5.00);
+\fill[navy,rounded corners=3pt] (0.5,4.56) rectangle (10.3,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (5.4,4.78) {Antecedente 1};
+\node[ink,font=\fontsize{9.8}{11.8}\selectfont,align=center,text width=9.2cm] at (5.4,3.96) {\nohyph Ata};
+
+% Left branch card
+\fill[black!6,rounded corners=4pt] (0.25,0.24) rectangle (5.15,2.44);
+\draw[teal,line width=1.1pt,fill=pale,rounded corners=4pt] (0.2,0.30) rectangle (5.1,2.50);
+\fill[teal,rounded corners=3pt] (0.2,2.06) rectangle (5.1,2.50);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (2.65,2.28) {Antecedente 2};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (2.65,1.18) {\nohyph Lista};
+
+% Right branch card
+\fill[black!6,rounded corners=4pt] (5.65,0.24) rectangle (10.55,2.44);
+\draw[copper,line width=1.1pt,fill=sand,rounded corners=4pt] (5.6,0.30) rectangle (10.5,2.50);
+\fill[copper,rounded corners=3pt] (5.6,2.06) rectangle (10.5,2.50);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.05,2.28) {Reparo};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (8.05,1.18) {\nohyph Arquive a ata};
+
+% Curved semantic arrows
+\draw[->,teal,line width=1.25pt] (3.7,3.40) to[out=-125,in=75] (2.65,2.54);
+\draw[->,copper,line width=1.25pt] (7.1,3.40) to[out=-55,in=105] (8.05,2.54);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Verbo direto; condição de ausência separada; não inventar dados.\par
+\vfill\smallnote{Lição 05.06 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{05.07 Nominalização e verbalização}{licao05.07}
+\pagehead{MÓDULO 05 / LIÇÃO 07}{Nominalização e verbalização}{Transformações CSSA}
+Nominalizações podem tornar texto formal, porém esconder quem faz o quê. Verbalizar uma ação frequentemente explicita o executor e reduz complexidade, desde que as relações não se percam. Algumas nominalizações, como nomes oficiais de procedimentos, são literais protegidos (Bechara, 2009; Castilho, 2010; Laranjeira, 2026).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Solicita-se a realização da conferência dos registros antes da exportação.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Confira os registros antes de exportá-los.}
+\labelstyle{ANÁLISE COMENTADA}
+O agente implícito é o destinatário da instrução; a sequência conferência antes da exportação permanece. Se o responsável pela conferência for outro, especificá-lo (Azeredo, 2008; Neves, 2000).\par
+\labelstyle{NOTA TÉCNICA}
+Nominalizações também podem indicar um produto ou procedimento registrado, não uma ação. Por isso, transformar todo substantivo abstrato em verbo não é adequado. Verificar se o requisito é produzir algo ou realizar uma etapa (Shannon, 1948; Perini, 1995).\par
+\dicaLeigo{Verbos diretos (“analise”, “compare”, “corrija”) costumam ser mais curtos e claros do que substantivos pesados (“faça uma análise de”).}
+\vfill\smallnote{Propriedades nominais • revisão • convolução}\clearpage
+\pagehead{MÓDULO 05 / OFICINA 07}{Nominalização e verbalização}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Transforme “proceder à atualização do cadastro após validação da chefia” em uma instrução, preservando o pré-requisito.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{“Atualize o cadastro após a validação pela chefia.” Não confundir “valide o cadastro e depois atualize”, que transfere a competência para quem recebe a instrução (Bechara, 2009; Ilari, 2001).}
+\labelstyle{TRANSFERÊNCIA}
+Compare “envie a avaliação” e “avalie”. Qual solicita um documento e qual solicita uma ação?\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Ação explícita; autoridade de validação; ordem.\par
+\exemploLeigo{Em vez de “Realize a verificação da ortografia do texto”, diga simplesmente “Verifique a ortografia do texto”: direto ao ponto.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 05.07}{Nominalização e verbalização}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+“Envie a avaliação” solicita encaminhar um produto já identificado (documento, registro ou resultado). “Avalie” solicita realizar a ação de avaliar. A substituição pode retirar o envio ou acrescentar uma avaliação nova; confirme o objeto e a etapa do fluxo (Castilho, 2010; Cover; Thomas, 2006).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top-left card
+\fill[black!6,rounded corners=4pt] (0.25,2.64) rectangle (5.15,4.94);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.2,2.70) rectangle (5.1,5.00);
+\fill[navy,rounded corners=3pt] (0.2,4.56) rectangle (5.1,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (2.65,4.78) {Envie a avaliação};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (2.65,3.62) {\nohyph Encaminhar resultado};
+
+% Top-right card
+\fill[black!6,rounded corners=4pt] (5.65,2.64) rectangle (10.55,4.94);
+\draw[copper,line width=1pt,fill=sand,rounded corners=4pt] (5.6,2.70) rectangle (10.5,5.00);
+\fill[copper,rounded corners=3pt] (5.6,4.56) rectangle (10.5,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.05,4.78) {Avalie};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (8.05,3.62) {\nohyph Realizar avaliação};
+
+% Bottom synthesis card
+\fill[black!6,rounded corners=4pt] (0.55,0.24) rectangle (10.35,1.88);
+\draw[teal,line width=1.15pt,fill=skybg,rounded corners=4pt] (0.5,0.30) rectangle (10.3,1.94);
+\fill[teal,rounded corners=3pt] (0.5,1.50) rectangle (10.3,1.94);
+\node[white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (5.4,1.72) {Decisão};
+\node[ink,font=\fontsize{9.6}{11.4}\selectfont,align=center,text width=9.2cm] at (5.4,0.88) {\nohyph Não são equivalentes por padrão};
+
+% Converging arrows
+\draw[->,navy,line width=1.2pt] (2.65,2.70) to[out=-90,in=130] (4.0,1.98);
+\draw[->,copper,line width=1.2pt] (8.05,2.70) to[out=-90,in=50] (6.8,1.98);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Ação explícita; autoridade de validação; ordem.\par
+\vfill\smallnote{Lição 05.07 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{05.08 Pronomes sob revisão}{licao05.08}
+\pagehead{MÓDULO 05 / LIÇÃO 08}{Pronomes sob revisão}{Transformações CSSA}
+A transformação de uma repetição nominal em pronome pode economizar texto. O efeito é seguro quando existe antecedente único e não há nova entidade entre as menções. Não generalizar a economia de um par para toda linguagem (Bechara, 2009; Castilho, 2010; Laranjeira, 2026).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Confira os registros. Depois, organize os registros por data.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Confira os registros; depois, organize-os por data.}
+\labelstyle{ANÁLISE COMENTADA}
+No corpus B03, a versão H teve 12 e C, 11 tokens. A anáfora é local e a ordem continua explícita. O texto original tinha 13 tokens (Azeredo, 2008; Neves, 2000).\par
+\labelstyle{NOTA TÉCNICA}
+A economia de um pronome frequentemente depende da tokenização da forma com hífen ou da colocação pronominal. O português permite diversas construções; respeitar registro e significado antes da medição (Shannon, 1948; Perini, 1995).\par
+\dicaLeigo{Só substitua um nome por pronome (“ele”, “nela”, “isso”) se não houver nenhuma outra palavra por perto capaz de causar confusão.}
+\vfill\smallnote{Propriedades nominais • revisão • convolução}\clearpage
+\pagehead{MÓDULO 05 / OFICINA 08}{Pronomes sob revisão}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Reformule “Compare os registros e os relatórios; arquive os relatórios por data”.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{“Compare os registros e os relatórios; arquive os relatórios por data.” Não usar “arquive-os”, pois há dois antecedentes possíveis. Se a referência estiver explícita em esquema separado, considerar revisão contextual (Bechara, 2009; Ilari, 2001).}
+\labelstyle{TRANSFERÊNCIA}
+Meça alternativas que usem “organize-os” e “organize os registros”, mantendo a mesma frase anterior. Registre pontuação e contexto.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Antecedente único; ordem de ações; economia apenas quando aprovada.\par
+\exemploLeigo{“Lave a panela, seque a tampa e guarde-\textbf{a}.” Guardar o quê? A panela ou a tampa? Escrever “guarde as duas” ou “guarde a tampa” mata a ambiguidade.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 05.08}{Pronomes sob revisão}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Com contexto “Há registros pendentes.”, as frases completas terminadas em “Organize-os.” e “Organize os registros.” ocupam 37 e 47 bytes UTF-8, respectivamente. A comparação preserva pontuação. O antecedente é único nesse exemplo; contagens no tokenizer de LLM ainda não foram medidas (Castilho, 2010; Cover; Thomas, 2006).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top-left card
+\fill[black!6,rounded corners=4pt] (0.25,2.64) rectangle (5.15,4.94);
+\draw[warnamber,line width=1pt,fill=warnbg,rounded corners=4pt] (0.2,2.70) rectangle (5.1,5.00);
+\fill[warnamber,rounded corners=3pt] (0.2,4.56) rectangle (5.1,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (2.65,4.78) {! Contexto};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (2.65,3.62) {\nohyph Há registros pendentes.};
+
+% Top-right card
+\fill[black!6,rounded corners=4pt] (5.65,2.64) rectangle (10.55,4.94);
+\draw[teal,line width=1pt,fill=skybg,rounded corners=4pt] (5.6,2.70) rectangle (10.5,5.00);
+\fill[teal,rounded corners=3pt] (5.6,4.56) rectangle (10.5,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.05,4.78) {Pronome};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (8.05,3.62) {\nohyph 37 bytes no texto completo};
+
+% Bottom synthesis card
+\fill[black!6,rounded corners=4pt] (0.55,0.24) rectangle (10.35,1.88);
+\draw[teal,line width=1.15pt,fill=skybg,rounded corners=4pt] (0.5,0.30) rectangle (10.3,1.94);
+\fill[teal,rounded corners=3pt] (0.5,1.50) rectangle (10.3,1.94);
+\node[white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (5.4,1.72) {Repetição};
+\node[ink,font=\fontsize{9.6}{11.4}\selectfont,align=center,text width=9.2cm] at (5.4,0.88) {\nohyph 47 bytes no texto completo};
+
+% Converging arrows
+\draw[->,warnamber,line width=1.2pt] (2.65,2.70) to[out=-90,in=130] (4.0,1.98);
+\draw[->,teal,line width=1.2pt] (8.05,2.70) to[out=-90,in=50] (6.8,1.98);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Antecedente único; ordem de ações; economia apenas quando aprovada.\par
+\vfill\smallnote{Lição 05.08 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{05.09 Termos raros como contraexemplo}{licao05.09}
+\pagehead{MÓDULO 05 / LIÇÃO 09}{Termos raros como contraexemplo}{Transformações CSSA}
+A economia de palavras pode se opor à economia de tokens e à clareza humana. No piloto, “áfilo” e “edêntulo” não venceram as alternativas familiares em B08 e B09. Vocabulário técnico continua valioso quando sua precisão é necessária, e seu uso não deve ser proscrito por custo (Bechara, 2009; Castilho, 2010; Laranjeira, 2026).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Identifique um arbusto sem folhas.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Identifique um arbusto áfilo.}
+\labelstyle{ANÁLISE COMENTADA}
+B08 apresentou H de 8 e C de 9 tokens. No contexto analisado, H venceu. O termo técnico poderá ganhar em outra codificação ou ser obrigatório em um glossário botânico (Azeredo, 2008; Neves, 2000).\par
+\labelstyle{NOTA TÉCNICA}
+Um adjetivo especializado pode ser preferível em um relatório científico, mesmo se o perfil IA escolha forma familiar em outro contexto. A regra não recomenda empobrecer o vocabulário; orienta decisão justificada (Shannon, 1948; Perini, 1995).\par
+\dicaLeigo{Trocar uma expressão comum por uma palavra rara e difícil só para economizar letras costuma sair pela culatra: tanto pessoas quanto a IA entendem pior.}
+\vfill\smallnote{Propriedades nominais • revisão • convolução}\clearpage
+\pagehead{MÓDULO 05 / OFICINA 09}{Termos raros como contraexemplo}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Formule duas versões para “animal de hábito noturno” e proponha uma análise de domínio.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{“Animal de hábito noturno” e “animal noturno”. Em um texto científico, confirmar que o segundo não altera o tipo de atividade descrita. Medir ambas em contexto completo, não apenas o termo (Bechara, 2009; Ilari, 2001).}
+\labelstyle{TRANSFERÊNCIA}
+Descreva uma situação em que o termo técnico seja requerido por glossário e outra em que a forma simples seja mais acessível.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Termo de domínio; contagem contextual; inteligibilidade.\par
+\exemploLeigo{Trocar “planta sem folhas” por “planta áfila” pode confundir leigos e até gastar o mesmo número de tokens (ou mais) porque palavras raras se quebram em vários pedaços.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 05.09}{Termos raros como contraexemplo}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Em laudo zoológico cujo glossário use “atividade noturna”, mantenha a expressão definida e seus critérios. Em material introdutório, “animal ativo à noite” pode aumentar a compreensão, desde que não implique atividade exclusivamente noturna. A preferência depende de público e definição (Castilho, 2010; Cover; Thomas, 2006).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top-left card
+\fill[black!6,rounded corners=4pt] (0.25,2.64) rectangle (5.15,4.94);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.2,2.70) rectangle (5.1,5.00);
+\fill[navy,rounded corners=3pt] (0.2,4.56) rectangle (5.1,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (2.65,4.78) {Laudo};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (2.65,3.62) {\nohyph Atividade noturna definida};
+
+% Top-right card
+\fill[black!6,rounded corners=4pt] (5.65,2.64) rectangle (10.55,4.94);
+\draw[copper,line width=1pt,fill=sand,rounded corners=4pt] (5.6,2.70) rectangle (10.5,5.00);
+\fill[copper,rounded corners=3pt] (5.6,4.56) rectangle (10.5,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.05,4.78) {Aula};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (8.05,3.62) {\nohyph Animal ativo à noite};
+
+% Bottom synthesis card
+\fill[black!6,rounded corners=4pt] (0.55,0.24) rectangle (10.35,1.88);
+\draw[warnamber,line width=1.15pt,fill=warnbg,rounded corners=4pt] (0.5,0.30) rectangle (10.3,1.94);
+\fill[warnamber,rounded corners=3pt] (0.5,1.50) rectangle (10.3,1.94);
+\node[white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (5.4,1.72) {! Limite};
+\node[ink,font=\fontsize{9.6}{11.4}\selectfont,align=center,text width=9.2cm] at (5.4,0.88) {\nohyph Não inferir exclusividade};
+
+% Converging arrows
+\draw[->,navy,line width=1.2pt] (2.65,2.70) to[out=-90,in=130] (4.0,1.98);
+\draw[->,copper,line width=1.2pt] (8.05,2.70) to[out=-90,in=50] (6.8,1.98);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Termo de domínio; contagem contextual; inteligibilidade.\par
+\vfill\smallnote{Lição 05.09 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{05.10 A matriz local de modificadores}{licao05.10}
+\pagehead{MÓDULO 05 / LIÇÃO 10}{A matriz local de modificadores}{Transformações CSSA}
+O estudo CSSA anterior ilustrou convolução sobre um vetor binário de propriedades locais. Para x = (0,0,1,1,1) e janela (1,1,1), a operação válida produz (1,2,3). Isso identifica densidade na janela, não semântica nem neuronalidade. A escolha de unidades é uma decisão metodológica (Bechara, 2009; Castilho, 2010; Laranjeira, 2026).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Vetor didático: 0,0,1,1,1.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Janela de tamanho três: soma 1,2,3.}
+\labelstyle{ANÁLISE COMENTADA}
+As posições 1–3, 2–4 e 3–5 têm, respectivamente, uma, duas e três marcas. Não chamar o resultado de prova de economia. Avaliar se as marcas representam propriedades reais (Azeredo, 2008; Neves, 2000).\par
+\labelstyle{NOTA TÉCNICA}
+A janela local conta ocorrências segundo uma codificação escolhida. Se as unidades forem palavras, sintagmas ou marcas manuais, os resultados mudam. A convolução é uma ferramenta descritiva de densidade (Shannon, 1948; Perini, 1995).\par
+\dicaLeigo{A matriz local de modificadores é um mapa simples que mostra qual característica está ligada a qual palavra — como setas coloridas ligando etiquetas aos objetos.}
+\vfill\smallnote{Propriedades nominais • revisão • convolução}\clearpage
+\pagehead{MÓDULO 05 / OFICINA 10}{A matriz local de modificadores}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Calcule a janela de três posições sobre (1,0,1,1,0,1). Explique o caso de comprimento menor que três.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Resultados: (2,2,2,2). Se o vetor tiver menos de três elementos, a convolução válida não fornece janela completa; padding seria uma decisão distinta. Registrar definição antes da medição (Bechara, 2009; Ilari, 2001).}
+\labelstyle{TRANSFERÊNCIA}
+Compare janela de tamanho dois e três sobre (0,1,1,0). Explique por que os vetores têm comprimentos diferentes.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Operação válida; janela explicitada; não confundir correlação.\par
+\exemploLeigo{Num pedido de compra “2 cadernos azuis e 1 caneta preta”, a matriz garante que o “2” e o “azul” fiquem presos a “cadernos”, sem vazar para a caneta.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 05.10}{A matriz local de modificadores}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Para x=(0,1,1,0), janela de dois uns: (1,2,1); janela de três: (2,2). A convolução válida de tamanho n com janela k gera n−k+1 posições. São densidades locais; não demonstram economia nem equivalência (Castilho, 2010; Cover; Thomas, 2006).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}
+
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\foreach \x/\v in {2/0,3.5/1,5/1,6.5/0}{
+\draw[rulegray,fill=pale] (\x,1.8) rectangle + (1.3,.7);\node at(\x+.65,2.15){\v};}
+\foreach \x/\w/\y/\l in {2/2.8/1.7/1,3.5/2.8/1.35/2,5/2.8/1.0/1}{\draw[teal,thick] (\x,\y)--+(\w,0);\node[teal,anchor=west] at(8.2,\y){soma \l};}
+\foreach \x/\w/\y in {2/4.3/.55,3.5/4.3/.2}{\draw[copper,thick] (\x,\y)--+(\w,0);\node[copper,anchor=west] at(8.2,\y){soma 2};}
+\node[anchor=east] at(1.9,1.35){k=2};\node[anchor=east] at(1.9,.4){k=3};
+\end{tikzpicture}
+\end{center}
+\smallnote{Vetor: 0  1  1  0 • Janela 2: 1  2  1 • Janela 3: 2  2}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Operação válida; janela explicitada; não confundir correlação.\par
+\vfill\smallnote{Lição 05.10 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+

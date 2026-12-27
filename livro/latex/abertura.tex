@@ -1,0 +1,103 @@
+% CAPA
+\pagecolor{navy}\color{white}\thispagestyle{empty}
+\vspace*{4mm}
+{\sffamily\bfseries\fontsize{10}{12}\selectfont\color{copper} LINGUAGEM CONTROLADA • ENGENHARIA DE PROMPTS}\par
+\vspace{9mm}
+{\sffamily\bfseries\fontsize{43}{45}\selectfont LPTC-IA\par}
+\vspace{4mm}
+{\sffamily\bfseries\fontsize{21}{25}\selectfont Português técnico para\\ inteligência artificial\par}
+\vspace{5mm}
+{\sffamily\fontsize{13.5}{17}\selectfont Da gramática básica à matemática aplicada,\\ economia de tokens e salvaguardas\par}
+\vspace{9mm}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\draw[white!18,line width=.4pt] (0,0) grid[step=0.5] (11,4.6);
+% Soft connecting curve
+\draw[copper,line width=1.8pt] (0.9,1.25)--(2.9,2.75)--(4.9,1.55)--(6.9,3.25)--(8.9,1.95)--(10.3,3.15);
+\foreach \x/\y/\lab/\sub in {
+  0.9/1.25/O/Pedido,
+  2.9/2.75/H/Clareza,
+  4.9/1.55/C/Enxuto,
+  6.9/3.25/R/Revisão,
+  8.9/1.95/T/Tokens,
+  10.3/3.15/I/Seguro
+}{
+  \fill[navy] (\x,\y) circle(0.32);
+  \draw[copper,line width=1.2pt] (\x,\y) circle(0.32);
+  \node[text=white,font=\sffamily\bfseries\small] at (\x,\y) {\lab};
+  \node[text=white!85,font=\sffamily\fontsize{7.2}{8.5}\selectfont] at (\x,\y-0.55) {\sub};
+}
+\node[anchor=west,text=copper!90,font=\sffamily\bfseries\fontsize{8}{9.5}\selectfont] at (0.2,4.2) {COMO VOCÊ FALA};
+\node[anchor=east,text=white!90,font=\sffamily\bfseries\fontsize{8}{9.5}\selectfont] at (10.8,4.2) {INSTRUÇÃO CLARA E VERIFICÁVEL};
+\end{tikzpicture}
+\end{center}
+\vfill
+{\sffamily\bfseries\fontsize{15}{18}\selectfont Marcelo Claro Laranjeira\par}
+\vspace{2mm}
+{\sffamily\fontsize{10}{13}\selectfont Obra única • Da gramática básica à matemática aplicada • 2026\par}
+\clearpage\nopagecolor\color{ink}
+% FOLHA DE ROSTO
+\thispagestyle{empty}\vspace*{16mm}
+{\sffamily\bfseries\fontsize{11}{14}\selectfont\color{teal} MARCELO CLARO LARANJEIRA\par}
+\vspace{9mm}
+{\sffamily\bfseries\fontsize{32}{35}\selectfont\color{navy} LPTC-IA\par}
+\vspace{4mm}
+{\sffamily\bfseries\fontsize{19}{23}\selectfont Português técnico para inteligência artificial\par}
+\vspace{7mm}
+{\large Da gramática básica à matemática aplicada, economia de tokens e salvaguardas\par}
+\vspace{10mm}
+\panel{pale}{PROPOSTA EDITORIAL}{Obra única de referência — estado da arte em Linguagem Portuguesa Técnica Controlada para Inteligência Artificial, integrando gramática básica do português, CSSA, matemática aplicada, teoria da informação e salvaguardas (LPTC-IA Guard).}
+\vfill
+Crateús, Ceará, Brasil\par
+26 de dezembro de 2026\par
+\smallnote{Obra única de referência — estado da arte da gramática básica à matemática aplicada e salvaguardas para IA.}
+\clearpage
+% CRÉDITOS
+\fronthead{Ficha editorial}{Obra única • Estado da arte}
+\labelstyle{OBRA}
+\textbf{LPTC-IA: português técnico para inteligência artificial.} Autor indicado pelo projeto: Marcelo Claro Laranjeira. ORCID informado: 0000-0001-8996-2887. Crateús, 2026. Obra única de 388 páginas diagramadas, 12 módulos, 120 lições e material complementar em Python.
+\labelstyle{NATUREZA E CRÉDITOS}
+Texto, exemplos, atividades, diagramas e organização editorial desta proposta foram preparados para o projeto de pesquisa LPTC-IA, com assistência de inteligência artificial. A revisão e a aprovação autoral final estão pendentes. Não há ISBN, editora, certificação ou parecer externo atribuído a esta minuta.
+\labelstyle{INSPIRAÇÃO E INDEPENDÊNCIA}
+O tratamento didático de salvaguardas dialoga com o capítulo 1 publicamente disponibilizado de Sandeco Macedo, \textit{Prompts em Ação}, vol. 2 (2025). O ASD-STE100 é referência de linguagem controlada. Este livro tem texto, capa, contracapa e identidade visual próprios; não é obra oficial, tradução ou reprodução do projeto gráfico de Macedo ou de ASD.
+\labelstyle{DADOS E SOFTWARE}
+Os exemplos inéditos são didáticos; as medições históricas identificadas vêm dos pilotos CSSA/LPTC-IA e das respectivas fixtures. Nenhum dado real de estudante é usado. A implementação de referência em Python acompanha a obra com fins científicos, didáticos e auditáveis.
+\labelstyle{EXPEDIENTE}
+Diagramação e compilação: XeLaTeX. Formato A5 em frente e verso (\texttt{twoside}), com margens espelhadas (lombada 18 mm, externa 12,5 mm) e paginação nos cantos externos. Fontes Liberation Serif, Sans e Mono. Referências organizadas em estilo autor–data e bibliografia final. Revisão científica e bibliográfica humana recomendada antes da publicação.
+\clearpage
+% PREFÁCIO
+\fronthead{Prefácio}{A gramática como instrumento de precisão}
+O estudo de modificadores nominais costuma aparecer em exercícios nos quais o aluno identifica uma função sintática. O problema proposto neste livro é ampliar essa aprendizagem: e se a mesma classificação ajudasse a construir uma instrução verificável para uma máquina, uma pessoa ou uma equipe de pesquisa (Bechara, 2009; Castilho, 2010)?
+\par
+Ao reformular “um relatório que seja técnico e que seja anual” como “um relatório técnico anual”, reduzimos estruturas repetidas, mas precisamos explicar por que as duas propriedades continuam presentes. Se a origem disser para não publicar informações pessoais, nenhuma redução que elimine a proibição será admissível. Assim, a gramática se conecta ao raciocínio, à informação, à engenharia de software e ao cuidado com consequências (Shannon, 1948; Ilari, 2001; Macedo, 2025).
+\par
+A LPTC-IA reúne dois perfis de escrita. O humano prioriza compreensão; o computacional busca economia textual condicionada à revisão. A arquitetura LPTC-IA Guard protege essa transição com verificações específicas, sem prometer que a máquina compreende tudo nem autorizar ações externas (ASD, 2025; OWASP, 2025; NIST, 2023).
+\par
+A leitura convida o estudante a formular hipóteses, testar casos, defender suas escolhas, ouvir críticas e revisar conclusões. Em vez de aprender uma lista de termos isolados, ele pode investigar como cada construção condiciona a precisão de uma tarefa. Esta é uma hipótese pedagógica a validar, não uma eficácia demonstrada (Aluísio; Gasperin, 2010; Kuhn, 2014).
+\panel{sand}{PRINCÍPIO DIRETOR}{O texto menor não é o objetivo final: o objetivo é um texto compreensível, verificável e fiel à intenção. Tokenização é uma métrica auxiliar, subordinada à admissibilidade (Shannon, 1948; Boyd; Vandenberghe, 2004).}
+\clearpage
+% GUIA
+\fronthead{Como usar este livro}{Uma trilha de estudo, prática e verificação}
+Cada módulo tem dez lições em três páginas: conceito e transformação, oficina prática e caderno de respostas ilustrado. Estude na ordem ou por trilha temática.
+\labelstyle{NOTAÇÃO}
+\begin{tabularx}{\linewidth}{>{\bfseries\color{teal}}p{14mm}X}
+O & texto original, recebido do usuário;\\
+H & alternativa de clareza humana;\\
+C & candidata de compactação;\\
+I & texto selecionado pelo host, quando admissível;\\
+A & conjunto de alternativas elegíveis;\\
+T & contagem de tokens no tokenizer identificado.
+\end{tabularx}
+\labelstyle{COMO INTERPRETAR OS EXEMPLOS}
+Um par ilustrativo não é um resultado medido, a menos que seu caso e contagem histórica sejam identificados. As situações hipotéticas permitem praticar cálculo e revisão; os pares do corpus estão no Apêndice A e nos arquivos JSON incluídos.
+\labelstyle{TRILHAS}
+\textbf{Professor:} módulos 1, 2, 3, 6 e 11.\par
+\textbf{Redator técnico:} módulos 2, 4, 5, 6 e 7.\par
+\textbf{Engenheiro de IA:} módulos 7, 8, 9, 10 e 12.
+\labelstyle{GUIA VISUAL PARA LEIGOS}
+{\fontsize{9.2}{11}\selectfont\textcolor{sky}{\textbf{Azul (Linguagem simples):}} analogia cotidiana \textbullet\ \textcolor{okgreen}{\textbf{$\checkmark$ Verde:}} seguro/claro \textbullet\ \textcolor{warnamber}{\textbf{! Amarelo:}} esclarecer \textbullet\ \textcolor{errred}{\textbf{$\times$ Vermelho:}} erro/risco.\par}
+\labelstyle{APRENDER FAZENDO}
+Resolva antes de consultar a resposta-modelo da terceira página. Compare a solução com a ilustração e os critérios. Bytes não são tokens de LLM.
+\clearpage
+% SUMÁRIO
+\fronthead{Sumário}{12 módulos de 30 páginas • 120 lições}

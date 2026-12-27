@@ -1,0 +1,537 @@
+% Módulo 03: Tokenização e economia textual
+\modulehead{03}{Tokenização e economia textual}\renewcommand{\runmod}{MÓDULO 03 • INTERMEDIÁRIO}
+\pdfbookmark[1]{03.01 O que é um token}{licao03.01}
+\pagehead{MÓDULO 03 / LIÇÃO 01}{O que é um token}{Tokenização e economia textual}
+Token é uma unidade produzida por uma codificação de texto. Pode corresponder a uma palavra, parte dela, pontuação ou outra sequência. Diferentes vocabulários e normalizações segmentam a mesma frase de modo diferente. Contar caracteres ou palavras não permite inferir a contagem exata de tokens (Sennrich; Haddow; Birch, 2016; Gage, 1994).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Identifique uma planta que não tenha folhas.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Identifique uma planta áfila.}
+\labelstyle{ANÁLISE COMENTADA}
+A segunda tem menos palavras, mas a segmentação depende do tokenizer. No piloto CSSA, um par relacionado, com a forma “sem folhas”, ficou em sete tokens em ambas as versões. Não usar esse valor para variantes não medidas (OpenAI, 2026; Jurafsky; Martin, 2024).\par
+\labelstyle{NOTA TÉCNICA}
+Em um tokenizador real, palavras frequentes podem receber segmentações mais compactas, mas a regularidade depende do vocabulário e do contexto. Pontuação e caracteres acentuados também podem ter comportamento próprio (Ahia et al., 2023; Shannon, 1948).\par
+\dicaLeigo{Pense nos tokens como peças de Lego: a IA não lê letras soltas nem palavras inteiras — ela quebra seu texto em pedacinhos padronizados.}
+\vfill\smallnote{Medição • custo • reprodutibilidade}\clearpage
+\pagehead{MÓDULO 03 / OFICINA 01}{O que é um token}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Escolha duas formulações de uma instrução sobre solo e conte palavras e caracteres; em seguida, utilize um tokenizador identificado para registrar a contagem real.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{A comparação deve incluir os textos exatamente como digitados, espaço e pontuação, nome da codificação e data. Registrar “não medido” quando o serviço estiver indisponível (Sennrich; Haddow; Birch, 2016; OpenAI, 2026).}
+\labelstyle{TRANSFERÊNCIA}
+Meça duas versões com e sem acento quando houver mudança real de palavra. Explique por que retirar acentos não é uma estratégia admissível automática.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Texto exato; tokenizer registrado; distinção palavra/token.\par
+\exemploLeigo{A palavra curta “sol” costuma virar 1 peça (1 token); já uma palavra rara ou técnica como “fotossintetizante” pode ser quebrada em 4 ou 5 pedacinhos diferentes.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 03.01}{O que é um token}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+“Pode medir o solo.” e “Pôde medir o solo.” têm quatro palavras e 18 caracteres cada. Na tokenização didática por byte UTF-8, são 18 e 19 unidades. O acento distingue presente de passado; não o remova. Contagem do tokenizer de LLM: não medida nesta atividade (Gage, 1994; Jurafsky; Martin, 2024).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Visual LEGO token blocks metaphor
+\draw[navy,line width=1pt,fill=softgray,rounded corners=4pt] (0.2,0.2) rectangle (10.6,5.0);
+\fill[navy,rounded corners=3pt] (0.2,4.58) rectangle (10.6,5.0);
+\node[white,font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont] at (5.4,4.79) {COMO A IA ENXERGA O TEXTO: PEÇAS DE LEGO (TOKENS)};
+
+% Human sentence
+\node[muted,font=\sffamily\bfseries\fontsize{8.2}{9.5}\selectfont,anchor=west] at (0.5,4.18) {COMO VOCÊ ESCREVE (1 frase com acento):};
+\draw[rulegray,fill=white,rounded corners=3pt] (0.5,3.45) rectangle (10.3,3.96);
+\node[ink,font=\fontsize{10.5}{12}\selectfont] at (5.4,3.70) {“Pôde medir o solo.” \quad vs. \quad “Pode medir o solo.”};
+
+% Token blocks (illustrative segmentation)
+\node[muted,font=\sffamily\bfseries\fontsize{8.2}{9.5}\selectfont,anchor=west] at (0.5,3.02) {COMO O TOKENIZADOR QUEBRA EM PEÇAS (exemplo ilustrativo):};
+
+\node[draw=teal,fill=pale,rounded corners=2pt,font=\ttfamily\bfseries\fontsize{9.5}{11}\selectfont,minimum height=0.68cm,inner xsep=6pt] at (1.35,2.42) {Pô};
+\node[draw=copper,fill=sand,rounded corners=2pt,font=\ttfamily\bfseries\fontsize{9.5}{11}\selectfont,minimum height=0.68cm,inner xsep=6pt] at (2.45,2.42) {de};
+\node[draw=sky,fill=skybg,rounded corners=2pt,font=\ttfamily\bfseries\fontsize{9.5}{11}\selectfont,minimum height=0.68cm,inner xsep=6pt] at (3.95,2.42) {\_medir};
+\node[draw=okgreen,fill=okbg,rounded corners=2pt,font=\ttfamily\bfseries\fontsize{9.5}{11}\selectfont,minimum height=0.68cm,inner xsep=6pt] at (5.45,2.42) {\_o};
+\node[draw=teal,fill=pale,rounded corners=2pt,font=\ttfamily\bfseries\fontsize{9.5}{11}\selectfont,minimum height=0.68cm,inner xsep=6pt] at (6.85,2.42) {\_solo};
+\node[draw=navy,fill=white,rounded corners=2pt,font=\ttfamily\bfseries\fontsize{9.5}{11}\selectfont,minimum height=0.68cm,inner xsep=6pt] at (8.1,2.42) {.};
+\node[muted,font=\sffamily\fontsize{8}{9.5}\selectfont,anchor=west] at (8.55,2.42) {$\rightarrow$ passado};
+
+% Warning banner at bottom
+\draw[errred,fill=errbg,rounded corners=3pt,line width=0.9pt] (0.5,0.45) rectangle (10.3,1.72);
+\node[errred,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont,anchor=west] at (0.75,1.42) {$\times$ REGRA DE OURO: NUNCA TIRE ACENTOS};
+\node[ink,font=\fontsize{9}{11}\selectfont,anchor=west,text width=9.3cm,align=left] at (0.75,0.85) {\nohyph Retirar o acento de \textbf{pôde} (passado) transforma a palavra em \textbf{pode} (presente). A economia real nunca pode alterar o sentido!};
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Texto exato; tokenizer registrado; distinção palavra/token.\par
+\vfill\smallnote{Lição 03.01 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{03.02 Vocabulário e segmentação}{licao03.02}
+\pagehead{MÓDULO 03 / LIÇÃO 02}{Vocabulário e segmentação}{Tokenização e economia textual}
+Métodos de segmentação baseados em subunidades permitem representar formas que não constam como palavras inteiras no vocabulário. O desempenho depende da distribuição usada no treinamento da codificação e da forma do texto. Não se presume uma vantagem automática para termos eruditos (Sennrich; Haddow; Birch, 2016; Jurafsky; Martin, 2024).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Descreva um animal sem dentes.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Descreva um animal edêntulo.}
+\labelstyle{ANÁLISE COMENTADA}
+No piloto B09, a alternativa humana “sem dentes” teve 8 tokens, e “edêntulo” 9. A palavra técnica pode ser apropriada para outro público; não é o menor candidato neste tokenizer (Shannon, 1948; Cover; Thomas, 2006).\par
+\labelstyle{NOTA TÉCNICA}
+Um termo médico ou botânico pode ser exigido pela precisão, mesmo que sua escrita seja mais custosa. A ferramenta escolhe entre variantes admissíveis ao domínio, não altera nomenclatura científica arbitrariamente (Ahia et al., 2023; OpenAI, 2026).\par
+\dicaLeigo{Cada modelo de IA tem seu próprio dicionário de peças: a mesma frase em português pode custar quantidades diferentes de tokens em modelos diferentes.}
+\vfill\smallnote{Medição • custo • reprodutibilidade}\clearpage
+\pagehead{MÓDULO 03 / OFICINA 02}{Vocabulário e segmentação}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Compare “sem água” com “anidro” em duas instruções equivalentes. Explique por que contexto químico e contexto cotidiano não são a mesma coisa.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Anidro pode ter sentido técnico específico, por exemplo ausência de água em um composto. “Sem água” pode se referir à ausência de água disponível. Primeiro validar sentido; só depois medir (Gage, 1994; Sennrich; Haddow; Birch, 2016).}
+\labelstyle{TRANSFERÊNCIA}
+Registre uma palavra especializada de seu domínio e uma definição simples. Identifique se o glossário permite substituição, explicação ou nenhuma das duas.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Domínio definido; equivalência revisada; evitar inferência lexical.\par
+\exemploLeigo{É como trocar reais por dólares ou euros em casas de câmbio diferentes: o valor da compra é o mesmo, mas o número de moedas muda conforme a tabela usada.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 03.02}{Vocabulário e segmentação}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Termo: fotossíntese. Definição didática: processo pelo qual organismos fotossintetizantes utilizam energia luminosa para produzir compostos orgânicos. No glossário de ciências, mantenha o termo e acrescente a explicação; “alimentação da planta” não é substituição técnica equivalente (Cover; Thomas, 2006; Ahia et al., 2023).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top card
+\fill[black!6,rounded corners=4pt] (0.55,3.34) rectangle (10.35,4.94);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.5,3.40) rectangle (10.3,5.00);
+\fill[navy,rounded corners=3pt] (0.5,4.56) rectangle (10.3,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (5.4,4.78) {Termo};
+\node[ink,font=\fontsize{9.8}{11.8}\selectfont,align=center,text width=9.2cm] at (5.4,3.96) {\nohyph Fotossíntese};
+
+% Left branch card
+\fill[black!6,rounded corners=4pt] (0.25,0.24) rectangle (5.15,2.44);
+\draw[teal,line width=1.1pt,fill=pale,rounded corners=4pt] (0.2,0.30) rectangle (5.1,2.50);
+\fill[teal,rounded corners=3pt] (0.2,2.06) rectangle (5.1,2.50);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (2.65,2.28) {Explicação};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (2.65,1.18) {\nohyph Energia luminosa e compostos orgânicos};
+
+% Right branch card
+\fill[black!6,rounded corners=4pt] (5.65,0.24) rectangle (10.55,2.44);
+\draw[copper,line width=1.1pt,fill=sand,rounded corners=4pt] (5.6,0.30) rectangle (10.5,2.50);
+\fill[copper,rounded corners=3pt] (5.6,2.06) rectangle (10.5,2.50);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.05,2.28) {Política};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (8.05,1.18) {\nohyph Manter termo + explicar};
+
+% Curved semantic arrows
+\draw[->,teal,line width=1.25pt] (3.7,3.40) to[out=-125,in=75] (2.65,2.54);
+\draw[->,copper,line width=1.25pt] (7.1,3.40) to[out=-55,in=105] (8.05,2.54);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Domínio definido; equivalência revisada; evitar inferência lexical.\par
+\vfill\smallnote{Lição 03.02 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{03.03 Reprodutibilidade da contagem}{licao03.03}
+\pagehead{MÓDULO 03 / LIÇÃO 03}{Reprodutibilidade da contagem}{Tokenização e economia textual}
+A medição precisa identificar o tokenizer, a versão, a interface, o texto integral e a data. Uma interface pública que agrupa famílias de modelos pode não revelar o identificador interno da codificação. Nesses casos, registrar a limitação em vez de presumir equivalência entre modelos (Sennrich; Haddow; Birch, 2016; Jurafsky; Martin, 2024).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Organize por data os documentos da pasta.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Organize os documentos da pasta por data.}
+\labelstyle{ANÁLISE COMENTADA}
+As variantes podem ter contagens iguais ou distintas. Se forem iguais, a prioridade definida de manutenção evita alteração gratuita; se o leitor compreender melhor uma das opções, isso pode favorecer o perfil H (Shannon, 1948; Cover; Thomas, 2006).\par
+\labelstyle{NOTA TÉCNICA}
+A conservação do texto completo evita um erro comum: medir um fragmento e atribuir o resultado à frase inteira. Segmentar o conjunto de mensagens depende de convenções específicas da API (Ahia et al., 2023; OpenAI, 2026).\par
+\dicaLeigo{Para comparar duas frases com honestidade, você precisa medir as duas na mesma balança (mesmo tokenizador) e anotar qual usou.}
+\vfill\smallnote{Medição • custo • reprodutibilidade}\clearpage
+\pagehead{MÓDULO 03 / OFICINA 03}{Reprodutibilidade da contagem}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Prepare um registro de medição para 4 frases, sem preencher números fictícios. Inclua campos que permitam repetir o procedimento.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Campos: id, texto, hash SHA-256, família, codificação/versão se disponível, data, fonte da contagem, tokens observados e observações. Conserve o texto original em local aprovado (Gage, 1994; Sennrich; Haddow; Birch, 2016).}
+\labelstyle{TRANSFERÊNCIA}
+Registre a mesma frase em dois arquivos e gere hashes. Altere um espaço de um deles e confirme que a identidade textual muda.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Data; versão; fonte; sem contagem inventada.\par
+\exemploLeigo{Dizer “economizei 20\%” sem informar qual ferramenta contou os tokens é como dizer “emagreci 5” sem dizer se a balança estava em quilos ou libras.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 03.03}{Reprodutibilidade da contagem}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Foram comparados “Gere o resumo.” e a mesma frase com um espaço final. SHA-256 no primeiro caso inicia por 1a1d8cd9ff33; no segundo, b3bced7e5162. O espaço muda os bytes e o hash. Registre a cadeia completa no arquivo de evidências; não atribua diferença a tokens sem medir (Cover; Thomas, 2006; Ahia et al., 2023).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top-left card
+\fill[black!6,rounded corners=4pt] (0.25,2.64) rectangle (5.15,4.94);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.2,2.70) rectangle (5.1,5.00);
+\fill[navy,rounded corners=3pt] (0.2,4.56) rectangle (5.1,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (2.65,4.78) {Texto A};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (2.65,3.62) {\nohyph Gere o resumo. → 1a1d8cd9…};
+
+% Top-right card
+\fill[black!6,rounded corners=4pt] (5.65,2.64) rectangle (10.55,4.94);
+\draw[copper,line width=1pt,fill=sand,rounded corners=4pt] (5.6,2.70) rectangle (10.5,5.00);
+\fill[copper,rounded corners=3pt] (5.6,4.56) rectangle (10.5,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.05,4.78) {Texto B};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (8.05,3.62) {\nohyph Espaço final → b3bced7e…};
+
+% Bottom synthesis card
+\fill[black!6,rounded corners=4pt] (0.55,0.24) rectangle (10.35,1.88);
+\draw[teal,line width=1.15pt,fill=skybg,rounded corners=4pt] (0.5,0.30) rectangle (10.3,1.94);
+\fill[teal,rounded corners=3pt] (0.5,1.50) rectangle (10.3,1.94);
+\node[white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (5.4,1.72) {Conclusão};
+\node[ink,font=\fontsize{9.6}{11.4}\selectfont,align=center,text width=9.2cm] at (5.4,0.88) {\nohyph Identidade textual diferente};
+
+% Converging arrows
+\draw[->,navy,line width=1.2pt] (2.65,2.70) to[out=-90,in=130] (4.0,1.98);
+\draw[->,copper,line width=1.2pt] (8.05,2.70) to[out=-90,in=50] (6.8,1.98);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Data; versão; fonte; sem contagem inventada.\par
+\vfill\smallnote{Lição 03.03 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{03.04 Espaços e pontuação}{licao03.04}
+\pagehead{MÓDULO 03 / LIÇÃO 04}{Espaços e pontuação}{Tokenização e economia textual}
+A segmentação pode incluir pontuação, quebras de linha e espaços. Para textos de produção, formatação de mensagens e instruções de sistema pode acrescentar tokens além do texto isolado. Um benchmark de frases não é uma medição do custo completo de uma conversa (Sennrich; Haddow; Birch, 2016; Jurafsky; Martin, 2024).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Confira os registros. Depois, organize os registros por data.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Confira os registros; depois, organize-os por data.}
+\labelstyle{ANÁLISE COMENTADA}
+No caso B03, H teve 12 tokens e C, 11. A redução decorre do texto medido como unidade, não da garantia de que ponto e vírgula sempre reduz tokens (Shannon, 1948; Cover; Thomas, 2006).\par
+\labelstyle{NOTA TÉCNICA}
+Um resultado de tokenizer costuma depender dos delimitadores ao redor de uma palavra. Por isso, comparar termos isolados é insuficiente quando o objetivo é reduzir a instrução inteira (Ahia et al., 2023; OpenAI, 2026).\par
+\dicaLeigo{Espaços extras, quebras de linha, aspas e emojis também viram tokens: a limpeza visual do texto afeta diretamente a conta.}
+\vfill\smallnote{Medição • custo • reprodutibilidade}\clearpage
+\pagehead{MÓDULO 03 / OFICINA 04}{Espaços e pontuação}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Meça a frase “Gere o resumo.” como texto simples, seguida de quebra de linha, e como campo de um objeto JSON. Diferencie texto de serialização.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Registrar as três entradas exatas e o tokenizer. A contagem do JSON pode incluir aspas, chaves e nomes de campos; a API pode usar estrutura de mensagens diferente da serialização exibida (Gage, 1994; Sennrich; Haddow; Birch, 2016).}
+\labelstyle{TRANSFERÊNCIA}
+Projete uma comparação palavra isolada versus a palavra dentro de uma frase com pontuação. Anote que são duas unidades experimentais diferentes.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Registrar pontuação; distinguir mensagem e representação; comparar apenas mesma base.\par
+\exemploLeigo{Colar um texto cheio de espaços duplos e linhas vazias do Word para a IA gasta tokens à toa — assim como mandar uma caixa grande cheia de papel amassado pelos Correios.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 03.04}{Espaços e pontuação}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+“resumo” ocupa 6 bytes UTF-8; “Gere o resumo.” ocupa 14 bytes. A frase com quebra de linha ocupa 15 e o JSON compacto com campo texto ocupa 26. São quatro entradas distintas. Essas contagens por bytes são reproduzíveis, mas não correspondem à tokenização de um LLM (Cover; Thomas, 2006; Ahia et al., 2023).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Spaces and punctuation count as visible tiles
+\draw[navy,line width=1pt,fill=softgray,rounded corners=4pt] (0.2,0.2) rectangle (10.6,5.0);
+\fill[navy,rounded corners=3pt] (0.2,4.58) rectangle (10.6,5.0);
+\node[white,font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont] at (5.4,4.79) {ESPAÇOS EXTRAS E PONTUAÇÃO TAMBÉM OCUPAM ESPAÇO};
+
+% Messy input
+\draw[errred,fill=errbg,rounded corners=3pt,line width=0.9pt] (0.5,2.85) rectangle (10.3,4.28);
+\node[errred,font=\sffamily\bfseries\fontsize{8.3}{9.5}\selectfont,anchor=west] at (0.75,3.98) {$\times$ TEXTO COM RUÍDO (espaços duplos e pontuação repetida)};
+\node[draw=navy!50,fill=white,rounded corners=2pt,font=\ttfamily\fontsize{8.8}{10}\selectfont] at (1.55,3.34) {Envie};
+\node[draw=errred,fill=errred!20,rounded corners=2pt,font=\ttfamily\bfseries\fontsize{8.8}{10}\selectfont] at (2.8,3.34) {$\cdot\cdot\cdot$};
+\node[draw=navy!50,fill=white,rounded corners=2pt,font=\ttfamily\fontsize{8.8}{10}\selectfont] at (3.75,3.34) {o};
+\node[draw=navy!50,fill=white,rounded corners=2pt,font=\ttfamily\fontsize{8.8}{10}\selectfont] at (5.15,3.34) {relatório};
+\node[draw=errred,fill=errred!20,rounded corners=2pt,font=\ttfamily\bfseries\fontsize{8.8}{10}\selectfont] at (6.65,3.34) {!!!};
+\node[draw=errred,fill=errred!20,rounded corners=2pt,font=\ttfamily\bfseries\fontsize{8.8}{10}\selectfont] at (7.85,3.34) {$\hookleftarrow$$\hookleftarrow$};
+\node[errred,font=\sffamily\fontsize{8}{9.5}\selectfont,anchor=west] at (8.45,3.34) {+ desperdício};
+
+% Clean input
+\draw[okgreen,fill=okbg,rounded corners=3pt,line width=0.9pt] (0.5,0.5) rectangle (10.3,2.3);
+\node[okgreen,font=\sffamily\bfseries\fontsize{8.3}{9.5}\selectfont,anchor=west] at (0.75,1.98) {$\checkmark$ TEXTO LIMPO E PADRONIZADO (mesmo sentido, menos ruído)};
+\node[draw=okgreen,fill=white,rounded corners=2pt,font=\ttfamily\fontsize{9}{10.5}\selectfont] at (1.75,1.34) {Envie};
+\node[draw=okgreen,fill=white,rounded corners=2pt,font=\ttfamily\fontsize{9}{10.5}\selectfont] at (2.85,1.34) {o};
+\node[draw=okgreen,fill=white,rounded corners=2pt,font=\ttfamily\fontsize{9}{10.5}\selectfont] at (4.4,1.34) {relatório};
+\node[draw=okgreen,fill=white,rounded corners=2pt,font=\ttfamily\fontsize{9}{10.5}\selectfont] at (5.75,1.34) {.};
+\node[okgreen,font=\sffamily\bfseries\fontsize{8.3}{9.5}\selectfont,anchor=west] at (6.3,1.34) {Limpo, fiel e reproduzível!};
+\node[muted,font=\fontsize{8.4}{10}\selectfont,anchor=west] at (0.75,0.78) {Dica: remova espaços duplos e quebras inúteis, mas preserve vírgulas que mudam o sentido.};
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Registrar pontuação; distinguir mensagem e representação; comparar apenas mesma base.\par
+\vfill\smallnote{Lição 03.04 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{03.05 Economia absoluta e relativa}{licao03.05}
+\pagehead{MÓDULO 03 / LIÇÃO 05}{Economia absoluta e relativa}{Tokenização e economia textual}
+A diferença absoluta é a contagem do original menos a da seleção. A diferença relativa divide essa diferença pelo original. As duas medidas respondem a perguntas distintas: volume economizado e proporção da entrada, respectivamente. A divisão por zero é indefinida (Sennrich; Haddow; Birch, 2016; Jurafsky; Martin, 2024).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Texto de origem hipotético com 20 tokens.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Alternativa aprovada hipotética com 15 tokens.}
+\labelstyle{ANÁLISE COMENTADA}
+Economia absoluta: 5 tokens. Economia proporcional: 100 × 5/20 = 25\%. Não são valores medidos de alguma frase deste livro (Shannon, 1948; Cover; Thomas, 2006).\par
+\labelstyle{NOTA TÉCNICA}
+Redução negativa significa aumento. Um corpus que exclui aumentos pode parecer mais eficaz que o conjunto real. Relate a distribuição assinada de diferenças, não somente casos favoráveis (Ahia et al., 2023; OpenAI, 2026).\par
+\dicaLeigo{Economia absoluta é quantos tokens você tirou (ex.: 4 tokens); economia relativa é o percentual sobre o tamanho original (ex.: 25\%).}
+\vfill\smallnote{Medição • custo • reprodutibilidade}\clearpage
+\pagehead{MÓDULO 03 / OFICINA 05}{Economia absoluta e relativa}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Compare dois casos hipotéticos: A: 10 para 5; B: 50 para 40. Qual economiza mais em número e em proporção?\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{A reduz 5 tokens, ou 50\%; B reduz 10 tokens, ou 20\%. A ganha proporcionalmente; B ganha em volume. Os critérios devem ser relatados separadamente (Gage, 1994; Sennrich; Haddow; Birch, 2016).}
+\labelstyle{TRANSFERÊNCIA}
+Calcule a economia relativa de 8 para 9 tokens e escreva o resultado com sinal. Explique que “economia” negativa é aumento.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Denominador correto; unidades explícitas; valores identificados como hipotéticos.\par
+\exemploLeigo{Tirar 2 tokens de uma frase de 10 reduz 20\%; tirar os mesmos 2 tokens de um texto de 200 reduz apenas 1\%. Mostrar os dois números evita ilusões.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 03.05}{Economia absoluta e relativa}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Economia relativa = (8 − 9)/8 × 100 = −12,5\%. A diferença absoluta é −1 token. Como o valor é negativo, ocorreu aumento de 12,5\% sobre a origem de 8 tokens, não economia. Declare sempre a base e a direção (Cover; Thomas, 2006; Ahia et al., 2023).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[black!5,rounded corners=4pt] (0.25,0.14) rectangle (10.60,3.03);
+\draw[navy,line width=0.9pt,fill=softgray,rounded corners=4pt] (0.20,0.20) rectangle (10.55,3.09);
+\fill[navy,rounded corners=3pt] (0.20,2.67) rectangle (10.55,3.09);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (5.38,2.88) {COMPARAÇÃO VISUAL DOS VALORES};
+\node[anchor=east,text=ink,font=\sffamily\bfseries\fontsize{8.3}{9.6}\selectfont,text width=2.75cm,align=right] at (3.08,2.24) {\nohyph Original};
+\fill[rulegray!45,rounded corners=2.5pt] (3.20,2.03) rectangle (8.75,2.45);
+\fill[navy,rounded corners=2.5pt] (3.20,2.03) rectangle (8.13,2.45);
+\node[anchor=west,text=navy,font=\sffamily\bfseries\fontsize{8.8}{10}\selectfont] at (8.92,2.24) {8};
+\node[anchor=east,text=ink,font=\sffamily\bfseries\fontsize{8.3}{9.6}\selectfont,text width=2.75cm,align=right] at (3.08,1.32) {\nohyph Candidata};
+\fill[rulegray!45,rounded corners=2.5pt] (3.20,1.11) rectangle (8.75,1.53);
+\fill[copper,rounded corners=2.5pt] (3.20,1.11) rectangle (8.75,1.53);
+\node[anchor=west,text=copper,font=\sffamily\bfseries\fontsize{8.8}{10}\selectfont] at (8.92,1.32) {9};
+\end{tikzpicture}
+\end{center}
+\smallnote{Origem: 8 tokens • Candidata: 9 tokens • Economia: −1 token; −12,5\%}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Denominador correto; unidades explícitas; valores identificados como hipotéticos.\par
+\vfill\smallnote{Lição 03.05 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{03.06 Média de percentuais e economia agregada}{licao03.06}
+\pagehead{MÓDULO 03 / LIÇÃO 06}{Média de percentuais e economia agregada}{Tokenização e economia textual}
+Somar tokens antes e depois e calcular a redução pondera textos pelo comprimento. A média simples de percentuais dá o mesmo peso a cada instrução. Nenhuma é intrinsecamente errada, mas devem ser rotuladas para evitar interpretação equivocada (Sennrich; Haddow; Birch, 2016; Jurafsky; Martin, 2024).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Dois textos hipotéticos somam 60 tokens: 10 e 50.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Duas alternativas somam 45 tokens: 5 e 40.}
+\labelstyle{ANÁLISE COMENTADA}
+Redução agregada: 15/60 = 25\%. Média simples de reduções: (50\% + 20\%)/2 = 35\%. A diferença vem dos pesos, não de erro aritmético (Shannon, 1948; Cover; Thomas, 2006).\par
+\labelstyle{NOTA TÉCNICA}
+Quando a origem de cada caso tem comprimento diferente, a razão agregada privilegia os maiores, de modo adequado à soma de processamento textual. A média de percentuais pode ajudar a descrever instruções individuais (Ahia et al., 2023; OpenAI, 2026).\par
+\dicaLeigo{Fazer a média de porcentagens de frases pequenas e grandes engana: o certo é somar todos os tokens antes e depois e só então calcular o percentual.}
+\vfill\smallnote{Medição • custo • reprodutibilidade}\clearpage
+\pagehead{MÓDULO 03 / OFICINA 06}{Média de percentuais e economia agregada}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Considere três observações originais 10, 20 e 30 e selecionadas 8, 16 e 27. Calcule ambas as métricas.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Economia total: 9 de 60 = 15\%. Percentuais individuais: 20\%, 20\% e 10\%; média = 16,67\%. Identifique qual indicador responde ao custo textual do conjunto (Gage, 1994; Sennrich; Haddow; Birch, 2016).}
+\labelstyle{TRANSFERÊNCIA}
+Construa dois casos hipotéticos com mesma economia absoluta, mas diferentes reduções proporcionais. Calcule média e agregação.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Soma correta; casos pareados; distinguir média de agregação.\par
+\exemploLeigo{Se você ganhou 50\% de desconto numa bala de R\$ 2 e 10\% numa TV de R\$ 2.000, seu desconto real na compra não foi 30\% — foi pouco mais de 10\%.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 03.06}{Média de percentuais e economia agregada}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Caso A: 10→8, diferença 2 e redução 20\%. B: 40→38, diferença 2 e redução 5\%. Média simples: (20+5)/2 = 12,5\%. Economia agregada: (2+2)/(10+40) = 8\%. A primeira pondera casos igualmente; a segunda, tokens de origem (Cover; Thomas, 2006; Ahia et al., 2023).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[black!5,rounded corners=4pt] (0.25,0.14) rectangle (10.60,4.87);
+\draw[navy,line width=0.9pt,fill=softgray,rounded corners=4pt] (0.20,0.20) rectangle (10.55,4.93);
+\fill[navy,rounded corners=3pt] (0.20,4.51) rectangle (10.55,4.93);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (5.38,4.72) {COMPARAÇÃO VISUAL DOS VALORES};
+\node[anchor=east,text=ink,font=\sffamily\bfseries\fontsize{8.3}{9.6}\selectfont,text width=2.75cm,align=right] at (3.08,4.08) {\nohyph A origem};
+\fill[rulegray!45,rounded corners=2.5pt] (3.20,3.87) rectangle (8.75,4.29);
+\fill[navy,rounded corners=2.5pt] (3.20,3.87) rectangle (4.59,4.29);
+\node[anchor=west,text=navy,font=\sffamily\bfseries\fontsize{8.8}{10}\selectfont] at (8.92,4.08) {10};
+\node[anchor=east,text=ink,font=\sffamily\bfseries\fontsize{8.3}{9.6}\selectfont,text width=2.75cm,align=right] at (3.08,3.16) {\nohyph A selecionada};
+\fill[rulegray!45,rounded corners=2.5pt] (3.20,2.95) rectangle (8.75,3.37);
+\fill[okgreen,rounded corners=2.5pt] (3.20,2.95) rectangle (4.31,3.37);
+\node[anchor=west,text=okgreen,font=\sffamily\bfseries\fontsize{8.8}{10}\selectfont] at (8.92,3.16) {8};
+\node[anchor=east,text=ink,font=\sffamily\bfseries\fontsize{8.3}{9.6}\selectfont,text width=2.75cm,align=right] at (3.08,2.24) {\nohyph B origem};
+\fill[rulegray!45,rounded corners=2.5pt] (3.20,2.03) rectangle (8.75,2.45);
+\fill[navy,rounded corners=2.5pt] (3.20,2.03) rectangle (8.75,2.45);
+\node[anchor=west,text=navy,font=\sffamily\bfseries\fontsize{8.8}{10}\selectfont] at (8.92,2.24) {40};
+\node[anchor=east,text=ink,font=\sffamily\bfseries\fontsize{8.3}{9.6}\selectfont,text width=2.75cm,align=right] at (3.08,1.32) {\nohyph B selecionada};
+\fill[rulegray!45,rounded corners=2.5pt] (3.20,1.11) rectangle (8.75,1.53);
+\fill[okgreen,rounded corners=2.5pt] (3.20,1.11) rectangle (8.47,1.53);
+\node[anchor=west,text=okgreen,font=\sffamily\bfseries\fontsize{8.8}{10}\selectfont] at (8.92,1.32) {38};
+\end{tikzpicture}
+\end{center}
+\smallnote{A: 10 → 8 = 20\% • B: 40 → 38 = 5\% • Métricas: 12,5\% média; 8\% agregado}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Soma correta; casos pareados; distinguir média de agregação.\par
+\vfill\smallnote{Lição 03.06 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{03.07 Custo de contexto e guardrails}{licao03.07}
+\pagehead{MÓDULO 03 / LIÇÃO 07}{Custo de contexto e guardrails}{Tokenização e economia textual}
+O ganho textual bruto pode desaparecer se cada candidato exigir mais chamadas, instruções de segurança e revisão. A medição líquida compara pipelines completos sob a mesma tarefa. Preço monetário depende de entrada, saída, cache e provedores, e não se deduz apenas de tokens de uma frase (Sennrich; Haddow; Birch, 2016; Jurafsky; Martin, 2024).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Pipeline original hipotético usa 165 tokens de texto.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Pipeline selecionado usa 136 tokens de texto e 40 tokens extras de proteção.}
+\labelstyle{ANÁLISE COMENTADA}
+Ganho bruto: 29. Ganho textual líquido nesse cenário: 29 menos 40 = -11 tokens. Não é medição de API; a sobrecarga de 40 é uma hipótese didática (Shannon, 1948; Cover; Thomas, 2006).\par
+\labelstyle{NOTA TÉCNICA}
+Custos de API podem diferenciar tokens de entrada, saída e cache; chamadas adicionais também introduzem latência. Modelar todos os custos em tokens é apenas uma aproximação de volume de texto (Ahia et al., 2023; OpenAI, 2026).\par
+\dicaLeigo{O texto do seu pedido custa tokens, mas a resposta errada da IA custa muito mais: às vezes vale gastar 5 tokens extras de segurança para economizar 500 na correção.}
+\vfill\smallnote{Medição • custo • reprodutibilidade}\clearpage
+\pagehead{MÓDULO 03 / OFICINA 07}{Custo de contexto e guardrails}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Se houver um custo fixo de contexto de 100 tokens e cada instrução economizar 8 tokens, em quantas instruções o ponto de equilíbrio é superado?\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{13 instruções economizam 104 tokens brutos, acima dos 100 hipotéticos. Só aplicar essa conta se o contexto for realmente compartilhado sem sobrecarga adicional (Gage, 1994; Sennrich; Haddow; Birch, 2016).}
+\labelstyle{TRANSFERÊNCIA}
+Liste um cenário em que a compactação melhora a entrada, mas piora o custo total por exigir duas respostas extras. Indique as grandezas a medir.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Custo adicional explicitado; ponto de equilíbrio; hipóteses documentadas.\par
+\exemploLeigo{Escrever “Responda em no máximo 3 tópicos curtos” acrescenta poucos tokens na entrada, mas impede a IA de devolver um textão enorme de 2 páginas.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 03.07}{Custo de contexto e guardrails}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Exemplo hipotético: a instrução passa de 100 para 80 tokens, mas gera duas chamadas extras de 50 tokens de entrada cada, sem contar saídas. Gasto de entrada: 180 contra 100. Meça entradas e saídas por chamada, revisão, cache, latência e sucesso, antes de atribuir benefício econômico (Cover; Thomas, 2006; Ahia et al., 2023).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[black!5,rounded corners=4pt] (0.25,0.14) rectangle (10.60,3.03);
+\draw[navy,line width=0.9pt,fill=softgray,rounded corners=4pt] (0.20,0.20) rectangle (10.55,3.09);
+\fill[navy,rounded corners=3pt] (0.20,2.67) rectangle (10.55,3.09);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (5.38,2.88) {COMPARAÇÃO VISUAL DOS VALORES};
+\node[anchor=east,text=ink,font=\sffamily\bfseries\fontsize{8.3}{9.6}\selectfont,text width=2.75cm,align=right] at (3.08,2.24) {\nohyph Sem revisão};
+\fill[rulegray!45,rounded corners=2.5pt] (3.20,2.03) rectangle (8.75,2.45);
+\fill[navy,rounded corners=2.5pt] (3.20,2.03) rectangle (6.28,2.45);
+\node[anchor=west,text=navy,font=\sffamily\bfseries\fontsize{8.8}{10}\selectfont] at (8.92,2.24) {100};
+\node[anchor=east,text=ink,font=\sffamily\bfseries\fontsize{8.3}{9.6}\selectfont,text width=2.75cm,align=right] at (3.08,1.32) {\nohyph Compactada + chamadas};
+\fill[rulegray!45,rounded corners=2.5pt] (3.20,1.11) rectangle (8.75,1.53);
+\fill[okgreen,rounded corners=2.5pt] (3.20,1.11) rectangle (8.75,1.53);
+\node[anchor=west,text=okgreen,font=\sffamily\bfseries\fontsize{8.8}{10}\selectfont] at (8.92,1.32) {180};
+\end{tikzpicture}
+\end{center}
+\smallnote{Original: 100 tokens • Compactada + revisões: 80 + 50 + 50 = 180 • Resultado: Entrada total aumenta 80}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Custo adicional explicitado; ponto de equilíbrio; hipóteses documentadas.\par
+\vfill\smallnote{Lição 03.07 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{03.08 Efeito multilíngue}{licao03.08}
+\pagehead{MÓDULO 03 / LIÇÃO 08}{Efeito multilíngue}{Tokenização e economia textual}
+Pesquisas sobre tokenização multilíngue, como Ahia et al. (2023), mostram que a mesma informação pode ter custos textuais diferentes por idioma e codificação. Isso não implica inferioridade de uma língua. O desenho do vocabulário e a tarefa alteram o resultado (Ahia et al., 2023; Sennrich; Haddow; Birch, 2016).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Use uma ferramenta feita de aço.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Use uma ferramenta de aço.}
+\labelstyle{ANÁLISE COMENTADA}
+A forma em português pode ter tokenização diferente de uma equivalente inglesa. A comparação justa exige traduções validadas, mesma família de tokenizer e cobertura de conteúdos comparáveis (Ahia et al., 2023; Castilho, 2010).\par
+\labelstyle{NOTA TÉCNICA}
+A análise multilingue deve evitar comparar uma tradução longa com uma paráfrase livre mais curta. Um revisor bilíngue e a mesma intenção são necessários para um desenho pareado (Jurafsky; Martin, 2024; Cover; Thomas, 2006).\par
+\dicaLeigo{Em geral, o português usa um pouco mais de tokens do que o inglês para a mesma ideia, porque muitos tokenizadores foram treinados sobretudo em inglês.}
+\vfill\smallnote{Medição • custo • reprodutibilidade}\clearpage
+\pagehead{MÓDULO 03 / OFICINA 08}{Efeito multilíngue}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Elabore um par equivalente em português e inglês para “Liste os registros por data”. Descreva como comparar sem concluir superioridade da língua.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Traduzir “List the records by date.”, revisar fidelidade, medir ambos no mesmo tokenizer e repetir com corpus estratificado. Relatar distribuição e limites, não resultado de um exemplo isolado (Ahia et al., 2023; Bechara, 2009).}
+\labelstyle{TRANSFERÊNCIA}
+Selecione um texto administrativo curto, traduza-o com revisão humana e proponha como testar dois tokenizadores sem misturar configurações.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Equivalência bilíngue; tokenizer comum; nenhuma generalização.\par
+\exemploLeigo{Palavras acentuadas (“ação”, “informação”) podem se dividir em mais peças. Isso não significa escrever sem acento — significa evitar palavras prolixas e repetitivas.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 03.08}{Efeito multilíngue}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+PT: “Compare os totais por turma.” EN: “Compare the totals by class.” Revisar class como turma no domínio escolar. Medir os dois textos nos tokenizadores A e B, registrando versões e quatro células separadas; não misturar A em português com B em inglês na mesma comparação (Ahia et al., 2023; OpenAI, 2026).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top card
+\fill[black!6,rounded corners=4pt] (0.55,3.34) rectangle (10.35,4.94);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.5,3.40) rectangle (10.3,5.00);
+\fill[navy,rounded corners=3pt] (0.5,4.56) rectangle (10.3,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (5.4,4.78) {Português};
+\node[ink,font=\fontsize{9.8}{11.8}\selectfont,align=center,text width=9.2cm] at (5.4,3.96) {\nohyph Compare os totais por turma.};
+
+% Left branch card
+\fill[black!6,rounded corners=4pt] (0.25,0.24) rectangle (5.15,2.44);
+\draw[teal,line width=1.1pt,fill=skybg,rounded corners=4pt] (0.2,0.30) rectangle (5.1,2.50);
+\fill[teal,rounded corners=3pt] (0.2,2.06) rectangle (5.1,2.50);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (2.65,2.28) {Inglês};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (2.65,1.18) {\nohyph Compare the totals by class.};
+
+% Right branch card
+\fill[black!6,rounded corners=4pt] (5.65,0.24) rectangle (10.55,2.44);
+\draw[okgreen,line width=1.1pt,fill=okbg,rounded corners=4pt] (5.6,0.30) rectangle (10.5,2.50);
+\fill[okgreen,rounded corners=3pt] (5.6,2.06) rectangle (10.5,2.50);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.05,2.28) {$\checkmark$ Plano};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (8.05,1.18) {\nohyph PT/EN × tokenizer A/B};
+
+% Curved semantic arrows
+\draw[->,teal,line width=1.25pt] (3.7,3.40) to[out=-125,in=75] (2.65,2.54);
+\draw[->,okgreen,line width=1.25pt] (7.1,3.40) to[out=-55,in=105] (8.05,2.54);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Equivalência bilíngue; tokenizer comum; nenhuma generalização.\par
+\vfill\smallnote{Lição 03.08 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{03.09 Contexto de instrução e resposta}{licao03.09}
+\pagehead{MÓDULO 03 / LIÇÃO 09}{Contexto de instrução e resposta}{Tokenização e economia textual}
+Sistemas de IA podem receber conteúdo de sistema, mensagens anteriores, documentos e ferramentas. A contagem de uma instrução não soma automaticamente esses elementos; também não prevê comprimento da resposta. Separar tokens de entrada, de saída e de operações auxiliares viabiliza auditoria (Sennrich; Haddow; Birch, 2016; Jurafsky; Martin, 2024).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Texto-base da consulta: “Resuma o documento”.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Consulta após incluir documento, esquema e validação.}
+\labelstyle{ANÁLISE COMENTADA}
+A segunda configuração não é corretamente comparada apenas pela frase da consulta. São necessárias métricas end-to-end de entradas e saídas e registro do que foi adicionado (Shannon, 1948; Cover; Thomas, 2006).\par
+\labelstyle{NOTA TÉCNICA}
+Em sistemas multiagente, a mesma mensagem pode ser replicada em várias chamadas; contabilizar apenas uma ocorrência subestima volume. O rastreamento por tarefa deve somar chamadas efetivamente realizadas (Ahia et al., 2023; OpenAI, 2026).\par
+\dicaLeigo{A janela de contexto da IA é como o tamanho de uma mesa de trabalho: nela cabem tanto a sua instrução quanto a resposta que a IA vai montar.}
+\vfill\smallnote{Medição • custo • reprodutibilidade}\clearpage
+\pagehead{MÓDULO 03 / OFICINA 09}{Contexto de instrução e resposta}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Projete uma planilha para medir 10 tarefas antes/depois com respostas de tamanho variável.\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Colunas: id, versão, tokens de instrução, contexto adicional, tokens de entrada totais observados, tokens de saída, número de chamadas, latência observada, condições de cache e avaliação da tarefa (Gage, 1994; Sennrich; Haddow; Birch, 2016).}
+\labelstyle{TRANSFERÊNCIA}
+Desenhe uma árvore hipotética com uma chamada de proposta, duas de revisão e uma de resposta. Quais entradas e saídas medir?\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Medir todas as chamadas; separar entrada e saída; não confundir resposta longa com falha.\par
+\exemploLeigo{Se você encher 90\% da mesa com arquivos colados sem necessidade, sobra pouco espaço para a IA organizar uma boa resposta e o custo da conversa sobe rápido.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 03.09}{Contexto de instrução e resposta}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+A árvore tem proposta, revisão 1, revisão 2 e resposta final. Para cada chamada, registrar tokens de entrada e saída, contexto adicional, versão, latência e custo. Some todas as chamadas, evitando dupla contagem de métricas já agregadas. Compare também a fidelidade da resposta (Cover; Thomas, 2006; Ahia et al., 2023).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\fill[black!5,rounded corners=4pt] (0.25,3.59) rectangle (10.60,4.83);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.20,3.63) rectangle (10.55,4.87);
+\fill[navy,rounded corners=2pt] (0.20,3.63) rectangle (0.38,4.87);
+\fill[navy] (0.95,4.25) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,4.25) {1};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=navy] at (1.42,4.25) {\nohyph Proposta};
+\draw[navy!35,line width=0.6pt] (4.05,3.81)--(4.05,4.69);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,4.25) {\nohyph Entrada + saída};
+\fill[black!5,rounded corners=4pt] (0.25,1.89) rectangle (10.60,3.13);
+\draw[teal,line width=1pt,fill=skybg,rounded corners=4pt] (0.20,1.93) rectangle (10.55,3.17);
+\fill[teal,rounded corners=2pt] (0.20,1.93) rectangle (0.38,3.17);
+\fill[teal] (0.95,2.55) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,2.55) {2};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=teal] at (1.42,2.55) {\nohyph Revisões 1 e 2};
+\draw[teal!35,line width=0.6pt] (4.05,2.11)--(4.05,2.99);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,2.55) {\nohyph Entrada + saída de cada};
+\fill[black!5,rounded corners=4pt] (0.25,0.19) rectangle (10.60,1.43);
+\draw[copper,line width=1pt,fill=sand,rounded corners=4pt] (0.20,0.23) rectangle (10.55,1.47);
+\fill[copper,rounded corners=2pt] (0.20,0.23) rectangle (0.38,1.47);
+\fill[copper] (0.95,0.85) circle (0.33);
+\node[white,font=\sffamily\bfseries\fontsize{10}{11}\selectfont] at (0.95,0.85) {3};
+\node[anchor=west,text width=2.55cm,align=left,font=\sffamily\bfseries\fontsize{8.8}{10.2}\selectfont,text=copper] at (1.42,0.85) {\nohyph Resposta final};
+\draw[copper!35,line width=0.6pt] (4.05,0.41)--(4.05,1.29);
+\node[anchor=west,text width=6.15cm,align=left,font=\fontsize{9.6}{11.4}\selectfont,text=ink] at (4.22,0.85) {\nohyph Entrada + saída; totalizar};
+\draw[->,navy,line width=1.2pt] (0.95,3.62)--(0.95,3.19);
+\draw[->,teal,line width=1.2pt] (0.95,1.92)--(0.95,1.49);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Medir todas as chamadas; separar entrada e saída; não confundir resposta longa com falha.\par
+\vfill\smallnote{Lição 03.09 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
+\pdfbookmark[1]{03.10 Contagem congelada e nova medição}{licao03.10}
+\pagehead{MÓDULO 03 / LIÇÃO 10}{Contagem congelada e nova medição}{Tokenização e economia textual}
+Um corpus com contagens congeladas permite reproduzir a lógica de seleção independentemente da API. Contudo, os valores podem mudar com o tokenizer. A repetição de cálculos não é reprodução independente da medição original; o estudo deve distinguir as duas atividades (Sennrich; Haddow; Birch, 2016; Jurafsky; Martin, 2024).\par
+\panel{pale}{ORIGEM / SITUAÇÃO DE PARTIDA}{Versão 0.1: uma instrução armazenada com seu texto e contagem.}
+\panel{sand}{CANDIDATA / CONTRASTE}{Versão futura: a mesma instrução medida em uma nova codificação.}
+\labelstyle{ANÁLISE COMENTADA}
+A medida antiga continua válida como registro histórico, não como verdade universal. Se a nova família mudar, atualizar a edição do corpus sem apagar a anterior (Shannon, 1948; Cover; Thomas, 2006).\par
+\labelstyle{NOTA TÉCNICA}
+Uma tabela de contagens congeladas é útil para testes determinísticos. Para validação científica, registre também um experimento novo e independente, incluindo mudanças da versão do tokenizer quando disponíveis (Ahia et al., 2023; OpenAI, 2026).\par
+\dicaLeigo{Contagem congelada é uma foto tirada numa data específica: se você alterar uma vírgula na frase, precisa tirar uma nova foto (medir de novo).}
+\vfill\smallnote{Medição • custo • reprodutibilidade}\clearpage
+\pagehead{MÓDULO 03 / OFICINA 10}{Contagem congelada e nova medição}{Problema, resolução e avaliação}
+\labelstyle{DESAFIO}
+Uma candidata tinha 8 tokens na família A e 10 na família B; H tinha 9 em ambas. Qual opção IA selecionar?\par
+\panel{pale}{RESOLUÇÃO COMENTADA}{Na família A, a candidata de 8 é a menor se aprovada; na família B, H de 9 vence. Os números são hipotéticos. Registrar a mudança de decisão por modelo (Gage, 1994; Sennrich; Haddow; Birch, 2016).}
+\labelstyle{TRANSFERÊNCIA}
+Se a contagem histórica divergir da atual, preserve ambos os registros e explique como reproduzir a política sem sobrescrever o dado antigo.\par
+\labelstyle{CRITÉRIOS DE AVALIAÇÃO}
+Controlar versão; reproduzir cálculo; preservar histórico.\par
+\exemploLeigo{Funciona como o orçamento de uma reforma: se você trocou o piso escolhido, o valor antigo não vale mais — é preciso refazer a conta antes de afirmar quanto custa.}
+\vfill\smallnote{Caderno de respostas preenchido e ilustração do exercício: página seguinte.}\clearpage
+\pagehead{CADERNO DE RESPOSTAS / 03.10}{Contagem congelada e nova medição}{Resposta-modelo, ilustração e conferência}
+\labelstyle{RESPOSTA-MODELO À TRANSFERÊNCIA}
+Mantenha duas linhas imutáveis: medição histórica e nova medição. Registre texto, hash, data, família, versão e fonte de cada uma. Reproduza a decisão antiga com a tabela original; gere nova decisão separada. Divergência não prova erro da medição anterior (Cover; Thomas, 2006; Ahia et al., 2023).\par
+\labelstyle{MODELO ILUSTRADO DO EXERCÍCIO}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+% Top-left card
+\fill[black!6,rounded corners=4pt] (0.25,2.64) rectangle (5.15,4.94);
+\draw[navy,line width=1pt,fill=pale,rounded corners=4pt] (0.2,2.70) rectangle (5.1,5.00);
+\fill[navy,rounded corners=3pt] (0.2,4.56) rectangle (5.1,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (2.65,4.78) {Histórico};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (2.65,3.62) {\nohyph Família A; C=8};
+
+% Top-right card
+\fill[black!6,rounded corners=4pt] (5.65,2.64) rectangle (10.55,4.94);
+\draw[copper,line width=1pt,fill=sand,rounded corners=4pt] (5.6,2.70) rectangle (10.5,5.00);
+\fill[copper,rounded corners=3pt] (5.6,4.56) rectangle (10.5,5.00);
+\node[white,font=\sffamily\bfseries\fontsize{8.4}{9.8}\selectfont] at (8.05,4.78) {Nova sessão};
+\node[ink,font=\fontsize{9.3}{11.2}\selectfont,align=center,text width=4.4cm] at (8.05,3.62) {\nohyph Família B; C=10};
+
+% Bottom synthesis card
+\fill[black!6,rounded corners=4pt] (0.55,0.24) rectangle (10.35,1.88);
+\draw[teal,line width=1.15pt,fill=skybg,rounded corners=4pt] (0.5,0.30) rectangle (10.3,1.94);
+\fill[teal,rounded corners=3pt] (0.5,1.50) rectangle (10.3,1.94);
+\node[white,font=\sffamily\bfseries\fontsize{8.6}{10}\selectfont] at (5.4,1.72) {Política};
+\node[ink,font=\fontsize{9.6}{11.4}\selectfont,align=center,text width=9.2cm] at (5.4,0.88) {\nohyph Recalcular sem sobrescrever histórico};
+
+% Converging arrows
+\draw[->,navy,line width=1.2pt] (2.65,2.70) to[out=-90,in=130] (4.0,1.98);
+\draw[->,copper,line width=1.2pt] (8.05,2.70) to[out=-90,in=50] (6.8,1.98);
+\end{tikzpicture}\end{center}
+\labelstyle{CONFERÊNCIA DA RESPOSTA}
+Controlar versão; reproduzir cálculo; preservar histórico.\par
+\vfill\smallnote{Lição 03.10 • Resposta-modelo; admitem-se soluções equivalentes.}\clearpage
+
